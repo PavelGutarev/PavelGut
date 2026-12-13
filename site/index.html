@@ -361,103 +361,38 @@ body:has(.dv-pop[open]){overflow:hidden}
 #kd-about .ap-mentor span{display:block;color:#cedaf7;font-size:.84em}
 #kd-about .ap-mentor p{font-size:.98em;color:#d9e3fa}
 #kd-about .ap-place{scroll-margin-top:106px}
-#kd-about .ap-view{font-size:clamp(14px,1.05vw,17px);line-height:1.4;letter-spacing:0;color:#e3ecff;--ap-rule:1px solid #819bd141}
-#kd-about .ap-bar,#kd-about .ap-switch,#kd-about .ap-bar button{display:flex;align-items:center;gap:.6em}
-#kd-about .ap-bar{justify-content:space-between;padding:0 0 1.15em}
+#kd-about .ap-view{font-size:clamp(14px,1.05vw,17px);line-height:1.4;letter-spacing:0;color:#e3ecff}
+#kd-about .ap-bar,#kd-about .ap-switch,#kd-about .ap-bar button,#kd-about .ap-tools{display:flex;align-items:center;gap:.6em}
+#kd-about .ap-bar{justify-content:space-between;margin-bottom:1em}
 #kd-about .ap-bar button{font-weight:bold;font-size:1.06em;min-height:44px}
-#kd-about .ap-switch button{padding:.75em 1.24em;border-radius:2em;border:1px solid #879ccd66;color:#c6d3ec}
+#kd-about .ap-switch button,#kd-about .ap-tools button{padding:.75em 1.24em;border-radius:2em;border:1px solid #879ccd66;color:#c6d3ec}
 #kd-about .ap-switch button[aria-pressed=true]{color:white;background:#2254cd;border-color:#82a8ff}
-#kd-about .ap-switch button[aria-pressed=false]:hover{background:#1b2b51}
-#kd-about .ap-bar svg,#kd-about .ap-archive svg{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#kd-about .ap-zoom{color:#b4ceff;font-size:1em}
+#kd-about .ap-switch button[aria-pressed=false]:hover,#kd-about .ap-tools button:not(:disabled):hover{background:#1b2b51}
+#kd-about .ap-bar svg{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#kd-about .ap-zoom{color:#b4ceff;font-size:1em;justify-content:center;min-width:44px}
 #kd-about .ap-zoom:hover{color:white}
-#kd-about .ap-window{display:grid;grid-template-columns:17% minmax(0,1fr);border-radius:20px;overflow:hidden;border:var(--ap-rule);background:#0d1426}
-#kd-about .ap-rail{display:flex;flex-direction:column;background:linear-gradient(170deg,#193a5f,#10243f);padding:1.4em .72em;border-right:var(--ap-rule);color:white}
-#kd-about .ap-rail>svg{width:78%;margin:.22em auto 2.25em}
-#kd-about .ap-eyebrow{font-size:.73em;letter-spacing:.085em;text-transform:uppercase;font-weight:bold;color:#b1ccf6}
-#kd-about .ap-rail .ap-eyebrow{padding:0 .7em 1em}
-#kd-about .ap-brand{border-top:var(--ap-rule);margin:auto .6em 0;padding-top:1em;font-size:.91em;font-weight:600}
-#kd-about .ap-stages{padding-bottom:2em}
-#kd-about .ap-view [hidden]{display:none}
-#kd-about .ap-window small{display:block;font-size:.87em;margin-top:.32em;font-weight:400;line-height:1.3}
-#kd-about .ap-rail small{color:#bdd2ef}
-#kd-about .ap-window button{display:flex;text-align:left;gap:.68em;align-items:center;line-height:1.3;width:100%;padding:1em .74em;font-size:1em;font-weight:600;border-radius:11px;border:1px solid transparent;min-width:0}
-#kd-about .ap-window button span{font-size:.9em;color:#9bcaff;font-variant-numeric:tabular-nums}
-#kd-about .ap-rail button{margin-bottom:.55em}
-#kd-about .ap-rail button[aria-pressed=true],#kd-about .ap-rail button:hover{background:#305887;border-color:#82b5f991}
-#kd-about .ap-body{display:flex;flex-direction:column;gap:1em;padding:1.14em;background:#0d1426;min-width:0}
-#kd-about .ap-goal{display:flex;align-items:center;gap:1.4em;border:var(--ap-rule);padding:1.28em;border-radius:12px;background:#193c5d;color:white}
-#kd-about .ap-goal b{font-size:1.12em;padding-left:1.14em;border-left:1px solid #adccfc66}
-#kd-about .ap-goal .ap-eyebrow{white-space:nowrap}
-#kd-about .ap-cols{display:grid;grid-template-columns:25% minmax(0,1fr);gap:1em;flex:1}
-#kd-about .ap-cols>div,#kd-about .ap-archive{border-radius:14px;color:#152f50;background:#fff;min-width:0;color-scheme:light}
-#kd-about .ap-cols button{padding:1.1em .74em;border-radius:10px}
-#kd-about .ap-cols button span{display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #8eb6ef;width:2em;height:2em;color:#0963ba;background:white;border-radius:50%}
-#kd-about .ap-cols button small{color:#4d6787}
-#kd-about .ap-cols button:hover{background:#f0f5fd}
-#kd-about .ap-cols button[aria-pressed=true]{background:#e2f0ff;border-color:#3a96ed;box-shadow:0 4px 12px #4777ad21}
-#kd-about .ap-cols button[aria-pressed=true] span{background:#266fe3;color:#fff}
-#kd-about .ap-weeks{padding:.68em;display:grid;gap:.5em;grid-template-rows:repeat(4,1fr)}
-#kd-about .ap-weeks button{background:#f4f7fc}
-#kd-about .ap-card,#kd-about .ap-book{padding:1.6em}
-#kd-about .ap-card>small,#kd-about .ap-book>small{font-weight:600;color:#285fb4;margin:0 0 .4em}
-#kd-about .ap-card>strong,#kd-about .ap-book>strong,#kd-about .ap-archive strong{font-size:1.53em;letter-spacing:-.025em;line-height:1.2;display:block}
-#kd-about .ap-sub{margin-top:.45em;color:#456280}
-#kd-about .ap-table{margin-top:1.4em}
-#kd-about .ap-tr{display:grid;grid-template-columns:1fr 25% 10%;padding:1em .75em;gap:.45em;align-items:center;border-bottom:1px solid #dce5ef;font-size:.95em}
-#kd-about .ap-tr div:first-child{display:flex;align-items:flex-start;gap:.65em}
-#kd-about .ap-tr span{font-size:.86em;font-weight:bold;flex:none;background:#e4eeff;color:#18549a;text-align:center;border-radius:50%;width:1.65em;line-height:1.65em}
-#kd-about .ap-head{background:#e9f0f8;color:#425d7d;font-size:.86em}
-#kd-about .ap-note{padding:1em;margin-top:1.4em;border-radius:10px;background:#edf5ff;color:#204468;font-size:.95em}
-#kd-about .ap-note b{display:block;color:#154985;margin-bottom:.3em}
-#kd-about .ap-show-books .ap-rail{display:none}
-#kd-about .ap-show-books .ap-window{display:block}
-#kd-about .ap-archive{display:flex;justify-content:space-between;align-items:center;padding:1.1em 1.4em;gap:1em}
-#kd-about .ap-archive label{display:flex;align-items:center;gap:.65em;padding:.65em 1em;min-width:27%;border:1px solid #b1c6df;border-radius:9px;color:#4f6b8d}
-#kd-about .ap-archive input{background:#fff;font:inherit;width:100%;min-width:0;padding:0;border:none;color:#142c46;outline:0}
-#kd-about .ap-archive label:focus-within,#kd-about .ap-cols button:focus-visible{outline:2px solid #286cf5;outline-offset:1px}
-#kd-about .ap-shelf{padding:.6em}
-#kd-about .ap-shelf button{margin:.25em 0}
-#kd-about .ap-shelf button small{margin:0 0 .3em}
-#kd-about .ap-shelf button span{border-radius:.5em;color:#136344;background:#dff4e8;border:none}
-#kd-about .ap-book table{width:100%;border-collapse:collapse;font-size:.95em;margin-top:1.18em;line-height:1.4}
-#kd-about .ap-book th,#kd-about .ap-book td{padding:.86em .8em;border:1px solid #d6e0ed;text-align:left}
-#kd-about .ap-book th{background:#182f55;color:white}
-#kd-about .ap-book td:first-child{width:23%;background:#e4eeff;font-weight:700;color:#193b70}
-#kd-about .ap-book td:last-child{width:28%}
-#kd-about .ap-book tr:nth-child(n+3) td:first-child{background:#fff0bd;color:#6b4904}
-#kd-about .ap-book tr:nth-child(n+5) td:first-child{background:#dcf4e8;color:#13634d}
-#kd-about .ap-empty{padding:1em}
-#kd-about .ap-foot{color:#a9bedb;font-size:.84em;margin-top:1em}
-#kd-about .ap-modal{background:#080b17;overflow:auto;overscroll-behavior:contain;margin:auto;inset:0;position:fixed;max-height:96dvh;max-width:none;width:97vw;padding:0 1vw 1vw;border:var(--ap-rule);border-radius:18px}
-#kd-about .ap-modal::backdrop{background:#010413dd}
-#kd-about .ap-modal .ap-bar{position:sticky;top:0;background:#080b17;padding-top:1em;z-index:2}
-#kd-about .ap-modal .ap-view{font-size:clamp(16px,1.25vw,23px)}
-@media(max-width:1250px){
- #kd-about .ap-window{display:block}
- #kd-about .ap-rail{padding:.75em}
- #kd-about .ap-rail>:not(.ap-stages){display:none}
- #kd-about .ap-stages{padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}
- #kd-about .ap-rail button{margin:0;padding:.65em}
- #kd-about .ap-cols{grid-template-columns:27% minmax(0,1fr)}
- #kd-about .ap-card,#kd-about .ap-book{padding:1.2em}
-}
+#kd-about .ap-shot{padding:0;border:0;background:#fff;cursor:zoom-in;display:block;width:100%;overflow:hidden;border-radius:15px;box-shadow:0 0 0 1px #7194c744}
+#kd-about .ap-shot[hidden]{display:none}
+#kd-about .ap-shot img{width:100%;display:block;height:auto}
+#kd-about .ap-foot{color:#a9bedb;font-size:.94em;margin-top:.88em}
+#kd-about .ap-modal{background:#080b17;color:#e8f2ff;overflow:hidden;overscroll-behavior:contain;margin:0;inset:0;position:fixed;max-height:none;max-width:none;width:100%;height:100dvh;padding:0;border:0}
+#kd-about .ap-modal[open]{display:flex;flex-direction:column}
+#kd-about .ap-modal::backdrop{background:#080b17}
+body:has(.ap-modal[open]){overflow:hidden}
+#kd-about .ap-tools{flex-wrap:wrap;justify-content:flex-end;gap:8px;font-size:16px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid #365277}
+#kd-about .ap-tools b{margin-right:auto}
+#kd-about .ap-tools button{min-width:44px;height:44px;font-weight:600;background:#111b34;padding:0 .9em;line-height:1;display:grid;place-items:center}
+#kd-about .ap-tools :is([data-less],[data-more]){font-size:23px;padding:0}
+#kd-about .ap-tools [data-close]{color:#fff;background:#1a55db}
+#kd-about .ap-tools button:disabled{opacity:.42;cursor:default}
+#kd-about .ap-canvas{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;padding:0 0 env(safe-area-inset-bottom)}
+#kd-about .ap-canvas img{flex:none;display:block;margin:auto;max-width:none;max-height:none;height:auto;align-self:flex-start;user-select:none;cursor:grab}
+#kd-about .ap-canvas img:active{cursor:grabbing}
 @media(max-width:960px){
  #kd-about .ap-intro{grid-template-columns:1fr;gap:24px}
- #kd-about .ap-bar svg{display:none}
- #kd-about .ap-zoom svg{display:block}
+ #kd-about .ap-switch svg{display:none}
  #kd-about .ap-switch button{font-size:14px;padding:.65em 1em}
- #kd-about .ap-rail small,#kd-about .ap-rail button span{display:none}
- #kd-about .ap-rail button{justify-content:center}
- #kd-about .ap-cols{display:flex;flex-direction:column}
- #kd-about .ap-weeks{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
- #kd-about .ap-weeks button span{display:none}
- #kd-about .ap-weeks button{align-items:flex-start}
- #kd-about .ap-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- #kd-about .ap-shelf button{padding:.6em;margin:0}
- #kd-about .ap-shelf button small{display:none}
- #kd-about .ap-archive{flex-wrap:wrap}
- #kd-about .ap-archive label{width:100%}
+ #kd-about .ap-place{scroll-margin-top:84px}
 }
 @media(max-width:680px){
  #kd-about .ap-intro h2{font-size:clamp(28px,7vw,39px)}
@@ -465,42 +400,35 @@ body:has(.dv-pop[open]){overflow:hidden}
  #kd-about .ap-mentor>div{gap:.7em}
  #kd-about .ap-mentor strong{font-size:1.12em}
  #kd-about .ap-mentor span{font-size:.77em;line-height:1.3}
- #kd-about .ap-mentor img{width:57px}
+ #kd-about .ap-mentor img{width:57px;height:57px}
  #kd-about .ap-switch{display:grid;grid-template-columns:1fr 1.22fr;gap:5px;width:100%}
  #kd-about .ap-switch button{line-height:1.15;padding:.58em .47em;font-size:13px;border-radius:12px;justify-content:center}
- #kd-about .ap-zoom{justify-content:center;min-width:36px}
- #kd-about .ap-zoom span{display:none}
- #kd-about .ap-modal .ap-zoom span{display:inline}
- #kd-about .ap-modal .ap-zoom svg{display:none}
- #kd-about .ap-modal .ap-zoom{font-size:12px}
- #kd-about .ap-bar{gap:.4em;padding-bottom:.65em}
- #kd-about .ap-stages,#kd-about .ap-weeks{grid-template-columns:1fr 1fr}
- #kd-about .ap-window{border-radius:14px}
- #kd-about .ap-window button{font-size:13px;padding:.65em .2em;justify-content:center;min-height:40px}
- #kd-about .ap-rail{padding:6px}
- #kd-about .ap-body,#kd-about .ap-weeks{padding:6px;gap:6px}
- #kd-about .ap-goal{display:block;padding:1em}
- #kd-about .ap-goal b{display:block;border:0;padding:0;margin-top:.32em;font-size:1em}
- #kd-about .ap-cols{gap:6px}
- #kd-about .ap-card,#kd-about .ap-book,#kd-about .ap-archive{padding:1em}
- #kd-about .ap-card>strong,#kd-about .ap-book>strong,#kd-about .ap-archive strong{font-size:1.3em}
- #kd-about .ap-tr{display:flex;flex-wrap:wrap;padding:.8em 0;gap:.45em;font-size:1em}
- #kd-about .ap-tr div:first-child{width:100%;font-weight:600}
- #kd-about .ap-tr div:nth-child(n+2){color:#345987;font-size:.95em}
- #kd-about .ap-tr div:nth-child(2){margin-left:2.2em}
- #kd-about .ap-tr div:last-child:before{content:"· ";margin-right:.16em}
- #kd-about .ap-head{display:none}
- #kd-about .ap-shelf button{justify-content:flex-start;padding:.6em}
- #kd-about .ap-window .ap-shelf button span{display:none}
- #kd-about .ap-empty{grid-column:1/-1}
- #kd-about .ap-book :is(table,tbody,tr,td){display:block;width:100%;font-size:1em}
- #kd-about .ap-book thead{display:none}
- #kd-about .ap-book tr{margin-bottom:10px}
- #kd-about .ap-book tr td:first-child,#kd-about .ap-book tr td:last-child{width:100%}
- #kd-about .ap-book td{padding:.62em .7em;border-bottom:0}
- #kd-about .ap-book td:last-child{border-bottom:1px solid #d6e0ed;color:#365a85}
- #kd-about .ap-modal{padding:0 6px 6px}
- #kd-about .ap-place{scroll-margin-top:76px}
+ #kd-about .ap-zoom span,#kd-about .ap-tools b{display:none}
+ #kd-about .ap-zoom{border-radius:11px;border:1px solid #405881;background:#101b32}
+ #kd-about .ap-bar{gap:.4em;margin-bottom:.65em}
+ #kd-about .ap-tools{font-size:14px;justify-content:space-between;gap:4px;padding-inline:8px}
+ #kd-about .ap-shot{border-radius:8px}
+}
+#kd-about .ap-path{border-radius:20px;overflow:hidden;border:1px solid #34517b;background:#0f192f;margin:0 0 clamp(26px,3vw,48px)}
+#kd-about .ap-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:12px;background:linear-gradient(115deg,#18395c,#122a47)}
+#kd-about .ap-flow button{border:1px solid transparent;text-align:left;display:flex;align-items:center;gap:.65em;padding:.95em .82em;color:#e3edff;border-radius:12px;min-height:54px;font-size:clamp(17px,1.42vw,24px);font-weight:700;letter-spacing:-.02em}
+#kd-about .ap-flow button:hover{background:#234565}
+#kd-about .ap-flow button[aria-pressed=true]{color:white;border-color:#76b3ff;background:#315984;box-shadow:inset 3px 0 #83c4ff}
+#kd-about .ap-flow button:focus-visible{outline:2px solid white;outline-offset:1px}
+#kd-about .ap-flow button span{font-size:.87em;color:#9bccff;letter-spacing:0;font-variant-numeric:tabular-nums}
+#kd-about .ap-explain{display:grid;padding:clamp(20px,2.1vw,32px)}
+#kd-about .ap-explain p{grid-area:1/1;max-width:none;line-height:1.55;font-size:clamp(16px,1.25vw,21px);margin:0;color:#d9e5fa}
+#kd-about .ap-explain [aria-hidden=true]{visibility:hidden}
+@media(max-width:960px){
+ #kd-about .ap-flow{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}
+ #kd-about .ap-flow button{padding:.75em}
+}
+@media(max-width:600px){
+ #kd-about .ap-path{border-radius:15px}
+ #kd-about .ap-flow{padding:6px;gap:3px}
+ #kd-about .ap-flow button{border-radius:9px;min-height:48px;gap:.4em;font-size:clamp(13px,3.8vw,17px);padding:.5em .4em}
+ #kd-about .ap-explain{padding:16px}
+ #kd-about .ap-explain p{line-height:1.48}
 }
 @media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-stat{padding:6%}}
 @media(max-width:560px){#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
@@ -580,6 +508,39 @@ body:has(.dv-pop[open]){overflow:hidden}
  #kd-about .ac-totals dd{min-width:2.6em}
  #kd-about .ac-pie{display:none}
 }
+#kd-about .ac-paper{scroll-margin-top:106px;overflow-anchor:none}
+#kd-about .ac-sample,#kd-about .ac-folded :is(.ac-sheet,.ac-note,.ac-basis){display:none}
+#kd-about .ac-folded .ac-scenario{grid-row:span 4}
+#kd-about .ac-folded .ac-sample{display:grid;margin:0;border-radius:10px;overflow:hidden;font-size:clamp(14px,1vw,16px);line-height:1.35;gap:2px}
+#kd-about .ac-sample div{display:flex;align-items:baseline;gap:1em;padding:.6em .9em;background:var(--tint)}
+#kd-about .ac-sample dt{font-weight:bold;font-variant-numeric:tabular-nums;color:#075941}
+#kd-about .ac-sample [data-kind=x] dt{color:#973021}
+#kd-about .ac-sample dd{margin:0}
+#kd-about .ac-fold{display:flex;align-items:center;justify-content:center;gap:.55em;width:100%;margin:1em 0 0;min-height:46px;font-weight:700;color:#134da8;background:#ebf3ff;border-radius:10px;border:1px solid #c9ddfa}
+#kd-about .ac-fold:hover{background:#dcecff}
+#kd-about .ac-fold[aria-expanded=true] svg{transform:rotate(180deg)}
+#kd-about .ac-sheet{font-size:clamp(14px,.95vw,15px)}
+#kd-about .ac-sheet :is(td,th){padding:.38em .53em}
+@media(min-width:1000px){
+ #kd-about .ac-folded .ac-sample{grid-row:span 3;grid-template-rows:subgrid}
+ #kd-about .ac-folded .ac-scenario{grid-row:span 6}
+ #kd-about .ac-paper{padding:clamp(18px,1.55vw,28px)}
+ #kd-about .ac-report-head{padding-bottom:.8em}
+ #kd-about .ac-compare{margin-top:.8em}
+ #kd-about .ac-result strong{font-size:clamp(32px,2.55vw,44px)}
+ #kd-about .ac-scenario small{margin-bottom:.82em}
+}
+@media(max-width:999px){
+ #kd-about .ac-paper{scroll-margin-top:84px}
+ #kd-about .ac-switch button{padding:.52em .25em}
+ #kd-about .ac-sample div{padding:.65em .7em;gap:.7em}
+}
+@media(max-width:650px){
+ #kd-about .ac-sheet{font-size:15px}
+ #kd-about .ac-sheet td{padding:0}
+ #kd-about .ac-folded .ac-sample{font-size:15px}
+ #kd-about .ac-folded .ac-scenario small{margin-bottom:.8em}
+}
 #kd-about .ac-log{position:fixed;inset:0;width:min(976px,96vw);height:auto;max-height:92dvh;max-width:none;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border-radius:18px;border:1px solid #445b87;background:#10172b;color:#dfebff;font-size:16px;line-height:1.42;scrollbar-color:#496086 #10172b}
 #kd-about .ac-log::backdrop{background:#040919dc}
 #kd-about .ac-log .wd-head{position:sticky;top:0;background:#142143;z-index:1;padding:14px 20px;box-shadow:0 6px 12px #070d1d24}
@@ -628,7 +589,7 @@ body:has(.ac-log[open]){overflow:hidden}
  <h2>Сколько времени менеджер <span>продаёт?</span></h2>
  <p>В 09:04 пришла заявка на 24 стола. Менеджер перезвонил в 10:12. За эти <strong>68 минут</strong> он нашёл машину на погрузку, договорился с мастером о сборке четырёх шкафов и согласовал доставку с заказчиком. Покупатель столов уже получил расчёт у конкурента.</p>
  <figure class="ac-fig">
-  <div class="ac-paper">
+  <div class="ac-paper ac-folded">
    <div class="ac-report-head">
     <strong>Рекомендация по структуре отдела продаж</strong>
     <small>Фотография рабочего дня менеджера на мебельной фабрике. Учебный пример.</small>
@@ -637,11 +598,12 @@ body:has(.ac-log[open]){overflow:hidden}
     <button type="button" aria-controls="ac-actual" aria-pressed="true">Как есть<b>≈40%</b></button>
     <button type="button" aria-controls="ac-plan" aria-pressed="false">Как должно быть<b>70%</b></button>
    </div>
-   <div class="ac-compare">
+   <div class="ac-compare" id="ac-schedules">
     <div id="ac-plan" class="ac-scenario">
      <div class="ac-result"><b>Как должно быть</b><strong>70%</strong></div>
      <b class="ac-role">МОП с фокусом на продажах</b>
      <small>336 из 480 минут на звонки, консультации и переговоры.</small>
+     <dl class="ac-sample"><div data-kind="s"><dt>09:04</dt><dd>Отвечает на новые заявки.</dd></div><div data-kind="s"><dt>09:35</dt><dd>Обсуждает предложение с закупщиком.</dd></div><div data-kind="s"><dt>10:12</dt><dd>Договаривается о встрече.</dd></div></dl>
      <div class="ac-sheet">
       <strong>План дня <span>08:30–17:00</span></strong>
       <table aria-label="Как должно быть. План рабочего дня"><thead><tr><th>Время</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
@@ -654,6 +616,7 @@ body:has(.ac-log[open]){overflow:hidden}
      <div class="ac-result"><b>Как есть</b><strong>≈40%</strong></div>
      <b class="ac-role">Многозадачный МОП</b>
      <small>167 из 415 минут на переговоры с покупателями и новые продажи.</small>
+     <dl class="ac-sample"><div data-kind="x"><dt>09:04</dt><dd>Ищет машину на погрузку.</dd></div><div data-kind="x"><dt>09:35</dt><dd>Согласовывает с клиентом доставку шкафов.</dd></div><div data-kind="s"><dt>10:12</dt><dd>Перезванивает по заявке спустя 68 минут.</dd></div></dl>
      <div class="ac-sheet">
       <strong>Утро менеджера <span>08:30–10:32</span></strong>
       <table aria-label="Как есть. Хронометраж утра"><thead><tr><th>Время</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
@@ -670,6 +633,7 @@ body:has(.ac-log[open]){overflow:hidden}
     </div>
    </div>
    <small class="ac-basis">Долю времени на продажи считаем без перерывов. Звонки по сборке и доставке относятся к сопровождению заказа.</small>
+   <button type="button" class="ac-fold" aria-expanded="false" aria-controls="ac-schedules"><span>Развернуть отчёт</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
   <figcaption>В Академии мы вместе с РОПом записываем рабочий день менеджера по минутам. Затем распределяем задачи между продавцом, производством и логистом, закрепляем ответственных в Битрикс24 и повторяем замер.</figcaption></figure>
  <dialog class="ac-log" aria-label="Рабочий день на мебельной фабрике">
@@ -741,35 +705,45 @@ body:has(.ac-log[open]){overflow:hidden}
     <p>Я сопровождаю вашу команду на всех этапах построения отдела. На очных встречах вместе проводим планёрки и разбираем переговоры. Онлайн проверяем задания, обсуждаем сложные сделки и корректируем план на следующую неделю.</p>
    </aside>
   </div>
+  <div class="ap-path">
+   <div class="ap-flow" role="group" aria-label="Этапы построения отдела продаж">
+    <button type="button" aria-controls="ap-phase-1" aria-pressed="true"><span>01.</span> Гравитация</button>
+    <button type="button" aria-controls="ap-phase-2" aria-pressed="false"><span>02.</span> Активация</button>
+    <button type="button" aria-controls="ap-phase-3" aria-pressed="false"><span>03.</span> Ускорение</button>
+    <button type="button" aria-controls="ap-phase-4" aria-pressed="false"><span>04.</span> Стабилизация</button>
+   </div>
+   <div class="ap-explain" aria-live="polite">
+    <p id="ap-phase-1" aria-hidden="false">Выстраиваем структуру отдела продаж, разрабатываем прозрачную систему мотивации, воронки продаж, единые стандарты работы и распределяем зоны ответственности. Каждый сотрудник понимает, что от него требуется, за какой результат он отвечает и как может увеличить свой доход.</p>
+    <p id="ap-phase-2" aria-hidden="true">Внедряем систему планирования, аналитики и управления командой. Настраиваем CRM, персональные планы, главные статистики и управленческие ритмы. Владелец и руководитель видят, за счёт чего будет выполнен план, где теряются деньги и на чём необходимо сфокусировать команду уже сегодня.</p>
+    <p id="ap-phase-3" aria-hidden="true">Разрабатываем технологию продаж под специфику бизнеса. Описываем свойства и выгоды продукта, создаём и тестируем скрипты, усиливаем коммерческие предложения, обучаем команду продавать ценность, работать с возражениями и доводить сделки до оплаты. Работаем над ростом конверсии, среднего чека и прибыли.</p>
+    <p id="ap-phase-4" aria-hidden="true">Закрепляем достигнутые результаты, создаём департамент качества, внедряем систему найма, адаптации, обучения и аттестации сотрудников. Усиливаем управленческие компетенции руководителя и создаём условия для самостоятельной работы отдела продаж и масштабирования бизнеса без постоянного операционного участия владельца.</p>
+   </div>
+  </div>
   <div class="ap-place" id="academy-demo">
    <div class="ap-view">
     <div class="ap-bar"><div class="ap-switch" role="group" aria-label="Разделы Академии">
      <button type="button" data-ap-mode="plan" aria-pressed="true" aria-controls="ap-plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>План по неделям</button>
      <button type="button" data-ap-mode="library" aria-pressed="false" aria-controls="ap-library"><svg viewBox="0 0 24 24"><path d="m3 5 4-1 5 2 5-2 4 1v15l-4-1-5 2-5-2-4 1zM12 6v15"/></svg>Библиотека Академии</button>
     </div><button class="ap-zoom" type="button" aria-haspopup="dialog"><span>Увеличить</span><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></button></div>
-    <div class="ap-window">
-     <div class="ap-rail">
-      <svg viewBox="0 0 1620 448" aria-label="КОМДИР AI" role="img"><use href="#komdir"/></svg>
-      <div class="ap-eyebrow">Программа внедрения</div>
-      <div class="ap-stages" role="group" aria-label="Этапы программы"></div>
-      <div class="ap-brand">Мебельная фабрика<small>Учебный пример</small></div>
-     </div>
-     <div id="ap-plan" class="ap-body">
-      <div class="ap-goal"><div class="ap-eyebrow">Цель этапа</div><b></b></div>
-      <div class="ap-cols">
-       <div class="ap-weeks" role="group" aria-label="Недели выбранного этапа"></div>
-       <div class="ap-card" aria-live="polite"></div>
-      </div>
-     </div>
-     <div id="ap-library" class="ap-body" hidden>
-      <div class="ap-archive"><div><strong>Архив материалов и примеров</strong><small>Из 1 800+ материалов подбираем подходящие для вашего отдела</small></div><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Найти учебный материал" placeholder="Найти материал"></label></div>
-      <div class="ap-cols"><div class="ap-shelf" role="group" aria-label="Примеры материалов"></div><div class="ap-book" aria-live="polite"></div></div>
-     </div>
-    </div>
+    <button id="ap-plan" type="button" class="ap-shot" aria-label="Увеличить план по неделям" aria-haspopup="dialog" data-caption="Неделя 2 · Архитектура продаж. Воронка, CRM, статистики, мотивация и стандарты.">
+     <img src="/kd-cb590ee4b0/academy/week.png" width="2048" height="1130" loading="lazy" decoding="async" alt="План месяца и шесть заданий второй недели. Подготовить ТЗ для CRM, описать действия в воронке, распорядок дня, стандарты и обязанности менеджера, оформить протокол. Пять заданий приняты.">
+    </button>
+    <button id="ap-library" type="button" class="ap-shot" aria-label="Увеличить библиотеку Академии" aria-haspopup="dialog" data-caption="Библиотека Академии · Пример описанной рабочей воронки. Для каждого этапа указаны действия менеджера, результат и срок." hidden>
+     <img src="/kd-cb590ee4b0/academy/funnel.png" width="2048" height="1383" loading="lazy" decoding="async" alt="Архив материалов и примеров. В таблице «Фронт-офис» показаны подготовка и отправка коммерческого предложения, согласование условий, подписание договора и спецификации.">
+    </button>
+    <div class="ap-foot" aria-live="polite"></div>
    </div>
   </div>
-  <dialog class="ap-modal" aria-label="Демонстрация Академии"></dialog>
-  <div class="ap-foot">Пример программы для мебельной фабрики. Состав заданий и сроки согласуем после диагностики.</div>
+  <dialog class="ap-modal" aria-label="Демонстрация Академии">
+   <div class="ap-tools">
+    <b></b>
+    <button type="button" data-less aria-label="Уменьшить">−</button>
+    <button type="button" data-more aria-label="Увеличить">+</button>
+    <button type="button" data-fit>Целиком</button>
+    <button type="button" data-close>Закрыть ×</button>
+   </div>
+   <div class="ap-canvas" tabindex="0" role="region" aria-label="Просмотр экрана Академии"><img draggable="false" alt=""></div>
+  </dialog>
  </section>
  <div class="ka-final"><strong>Обсудим ваш отдел продаж и покажем, с чего начать первую неделю работы.</strong><button class="ka-action" data-apply="academy" data-index="-1">Записаться на показ Академии →</button></div>
 </template>
@@ -1060,122 +1034,91 @@ if(document.documentElement.classList.contains('kd-product')){
   // Only public examples for the Academy preview. No client portal requests.
   const program=main.querySelector('#program');
   const get=selector=>program.querySelector(selector);
-  const view=get('.ap-view'), place=get('.ap-place'), lightbox=get('.ap-modal');
-  const steps=[
-    ['Гравитация','Роли и процессы','Определить, кому продаём и кто отвечает за каждый этап сделки',[
-     ['Команда и клиенты','Выяснить, какие заказы приносят прибыль и на что уходит время менеджеров.','Разобрать десять оплаченных заказов','Записать рабочий день по минутам','Разделить продажи и сопровождение заказов','Кто отвечает за заказ после предоплаты и когда продавец возвращается к новым заявкам?'],
-     ['Воронка продаж','Провести заказ от первой заявки до предоплаты и описать переходы в CRM.','Выбрать три сделки с разным исходом','Записать вопросы покупателя на каждом этапе','Согласовать этапы и обязательные поля CRM','Можно ли открыть сделку и сразу понять, о чём договорились с клиентом?'],
-     ['Запуск управления','Связать план по выручке с ежедневными действиями команды.','Разложить план на договоры, КП и звонки','Разделить сделки на категории A, B и C','Провести планёрку по плану и факту','Какие заказы можно довести до оплаты на этой неделе? У каждого должен быть ответственный и срок.'],
-     ['Итоги месяца','Проверить, как новые правила работают на реальных заказах.','Сверить оплаты с данными CRM','Проверить задачи по открытым сделкам','Утвердить правила передачи заказа в цех','Может ли производство начать работу без дополнительных звонков продавцу?']
-    ]],
-    ['Активация','Запуск в CRM','Настроить в CRM обработку заявок и контроль договорённостей',[
-     ['Входящие заявки','Собрать обращения из всех каналов в одной очереди.','Проверить путь заявки с сайта','Принять тестовый звонок и записать результат','Назначить ответственных за пропущенные обращения','Видит ли РОП, кто перезвонит клиенту и когда?'],
-     ['Расчёт и КП','Сократить время от запроса до отправки предложения.','Утвердить правила расчёта скидок','Рассчитать заказ на 24 стола','Сверить расчёт с коммерческим предложением','Учтены ли в предложении доставка, сборка и скидка?'],
-     ['Следующий шаг','Назначить действие и срок по каждой сделке.','Найти предложения без ответа','Созвониться с покупателями и согласовать следующий шаг','Проверить даты повторных звонков','Сколько сделок осталось без следующего контакта?'],
-     ['План и факт','Собрать недельный отчёт по лидам, сделкам и оплатам.','Выгрузить оплаты за неделю','Обновить суммы и этапы заказов','Найти самое большое отклонение от плана','Какое действие команды должно изменить результат следующей недели?']
-    ]],
-    ['Ускорение','Рост конверсии','Найти этап с наибольшими потерями и отработать его с командой',[
-     ['Потери в воронке','Определить, где чаще всего останавливается покупатель.','Сравнить конверсию по этапам','Разобрать пять сделок без ответа','Выбрать одну причину потерь для проверки','Подтверждается ли причина отказа записью звонка?'],
-     ['Защита КП','Научить команду обсуждать с клиентом полученное предложение.','Выбрать удачную запись переговоров','Провести три разговора по отправленным КП','Разобрать вопросы и возражения клиентов','Согласовал ли менеджер следующий шаг и дату решения?'],
-     ['Повторные продажи','Вернуть в работу покупателей, которые давно не заказывали мебель.','Выделить клиентов с паузой в закупках','Узнать планы по открытию новых офисов','Проверить новые сделки по клиентской базе','Есть ли у каждого предложения повод, связанный с покупкой клиента?'],
-     ['Прогноз оплат','Отделить подтверждённые оплаты от предварительных оценок.','Собрать прогноз недели','Уточнить даты платежей у покупателей','Сверить прогноз с поступлениями','Какие препятствия перед оплатой может снять руководитель?']
-    ]],
-    ['Стабилизация','Обучение команды','Закрепить правила работы, чтобы передавать опыт новым сотрудникам',[
-     ['Книга продаж','Собрать примеры, которыми команда пользуется каждый день.','Выбрать лучшие разговоры','Записать аргументы по основным продуктам','Проверить примеры и добавить их в книгу продаж','Понятно ли новичку, как объяснить разницу между двумя комплектациями?'],
-     ['Адаптация','Составить план первых самостоятельных продаж новичка.','Назначить куратора','Разыграть звонок и подготовить первое КП','Оценить разговор по чек-листу','Что сотрудник уже умеет делать самостоятельно?'],
-     ['Контроль качества','Передать РОПу проверку звонков и сделок.','Выбрать критерии оценки','Разобрать запись своего звонка','Дать обратную связь и назначить повторную проверку','Изменился ли следующий разговор после разбора?'],
-     ['Работа отдела','Проверить самостоятельную работу команды за неделю.','Согласовать план на следующий месяц','Зафиксировать ближайшие оплаты','Провести защиту плана перед владельцем','Понимает ли каждый сотрудник свою цель и задачи на завтра?']
-    ]]
-  ];
-  const books=[
-   ['Описание воронки продаж','Таблица','От заявки до предоплаты','Этап в CRM','Действие менеджера','Результат этапа',[
-     ['Новая заявка','Перезвонить, узнать, сколько нужно рабочих мест и когда открывается офис.','Согласованы объём и срок.'],
-     ['Подбор решения','Запросить план помещения. Уточнить размеры, цвет столешниц и условия сборки.','Клиент подтвердил комплектацию.'],
-     ['Расчёт и КП','Рассчитать 24 стола с доставкой и сборкой. Отправить два варианта и назначить звонок.','Покупатель получил расчёт.'],
-     ['Защита КП','Сравнить с клиентом комплектации. Обсудить разницу в цене и срок поставки.','Клиент выбрал вариант.'],
-     ['Договор','Сверить спецификацию, реквизиты и дату оплаты. Передать договор на подпись.','Договор подписан.'],
-     ['Предоплата','Проверить поступление денег и передать заказ координатору.','Заказ принят в производство.']
-   ]],
-   ['Расчёт заказа и КП','Калькулятор','Пример расчёта для офиса на 24 места','Позиция','Как считаем','Сумма',[
-     ['Столы','24 шт. × 12 000 ₽','288 000 ₽'],['Скидка','5% от стоимости столов','−14 400 ₽'],['Сборка','24 места × 800 ₽','19 200 ₽'],['Доставка','Один рейс до офиса','8 000 ₽'],['Итого','Заказ со сборкой и доставкой','300 800 ₽']
-   ]],
-   ['Разговор после отправки КП','Сценарий','Как обсудить расчёт с покупателем','Ситуация','Что спросить','Что выясняем',[
-     ['Начало разговора','«Какой из двух вариантов лучше подходит для вашего офиса?»','Что выбрал клиент.'],
-     ['Дорого','«В другом расчёте доставка и сборка уже входят в цену?»','Сопоставимы ли условия.'],
-     ['Нужно подумать','«Что ещё нужно уточнить перед встречей с директором?»','Чего не хватает для решения.'],
-     ['Договорённость','«Если я пришлю обновлённую смету к двум, сможем обсудить её в четыре?»','Следующий шаг и срок.']
-   ]],
-   ['Главные статистики','Отчёт','План и факт за неделю','Показатель','План / факт','На что обратить внимание',[
-     ['Новые заявки','50 / 55','План выполнен.'],['КП отправлены','30 / 32','Предложений хватает.'],['КП обсудили','24 / 14','Проверить, кому не перезвонили.'],['Счета выставлены','12 / 8','Выяснить, что мешает согласованию.'],['Предоплаты','8 / 5','Уточнить сроки по выставленным счетам.']
-   ]],
-   ['Первая неделя новичка','Чек-лист','От знакомства с продуктом до первого КП','День','Задание','Как проверить',[
-     ['Пн','Сравнить две модели столов.','Объясняет выгоду каждой модели.'],['Вт','Прослушать три успешных звонка.','Выделяет вопросы, которые помогли продаже.'],['Ср','Провести учебный разговор.','Уточняет бюджет и срок.'],['Чт','Подготовить предложение со сборкой.','Расчёт проверен куратором.'],['Пт','Позвонить клиенту вместе с РОПом.','В CRM есть итог и следующий шаг.']
-   ]]
-  ];
-  let stage=0,week=2,book=0;
-  const search=get('.ap-archive input');
-  const controls=(list,attribute,index,markup)=>list.map((v,i)=>`<button type="button" data-ap-${attribute}="${i}" aria-pressed="${index===i}">${markup(v,i)}</button>`).join('');
-  const press=(kind,n)=>program.querySelectorAll('[data-ap-'+kind+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute('data-ap-'+kind)===String(n)));
-  get('.ap-stages').innerHTML=controls(steps,'stage',stage,([title,sub],i)=>`<span>0${i+1}</span><div>${title}<small>${sub}</small></div>`);
-  function drawPlan(changeStage){
-    const [stageName,,goal,weeks]=steps[stage], [name,objective,first,second,third,review]=weeks[week];
-    get('.ap-goal b').textContent=goal;
-    press('stage',stage);
-    if(changeStage)get('.ap-weeks').innerHTML=controls(weeks,'week',week,([label],i)=>`<span>${i+1}</span><div>Неделя ${i+1}<small>${label}</small></div>`);
-    press('week',week);
-    const owners=[stage===0&&week===0?'Владелец':'РОП','Менеджер',week===3?'РОП и владелец':'РОП'];
-    get('.ap-card').innerHTML=`<small>${stageName} · Неделя ${week+1}</small><strong>${name}</strong><div class="ap-sub">${objective}</div>
-    <div class="ap-table"><div class="ap-tr ap-head"><b>Задания недели</b><b>Ответственный</b><b>Срок</b></div>
-    ${[first,second,third].map((task,i)=>`<div class="ap-tr"><div><span>${i+1}</span>${task}</div><div>${owners[i]}</div><div>${['Вт','Ср','Пт'][i]}</div></div>`).join('')}</div>
-    <div class="ap-note"><b>Разбор с наставником</b>${review}</div>`;
-  }
-  function drawBook(){
-    press('book',book);
-    const [name,type,title,a,b,c,lines]=books[book];
-    get('.ap-book').innerHTML=`<small>${type} · Учебный пример</small><strong>${name}</strong><div class="ap-sub">${title}</div>
-    <table><thead><tr><th>${a}</th><th>${b}</th><th>${c}</th></tr></thead><tbody>${lines.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  }
-  get('.ap-shelf').innerHTML=controls(books,'book',book,([name,type],i)=>`<span>${['X','%','W','X','✓'][i]}</span><div><small>${type}</small>${name}</div>`)+'<div class="ap-empty" hidden>Материал не найден. Попробуйте «воронка» или «КП».</div>';
-  function filterBooks(){
-    const term=search.value.toLowerCase().trim().replaceAll('ё','е');
-    const choices=[...program.querySelectorAll('[data-ap-book]')];
-    choices.forEach((item,i)=>{item.hidden=!books[i].slice(0,3).join(' ').toLowerCase().replaceAll('ё','е').includes(term)});
-    const match=choices.findIndex(item=>!item.hidden);
-    get('.ap-empty').hidden=match>=0;
-    get('.ap-book').hidden=match<0;
-    if(match>=0&&choices[book].hidden){book=match;drawBook()}
-  }
-  search.addEventListener('input',filterBooks);
-  function openMode(key){
-    const library=key==='library';
-    press('mode',key);
-    get('#ap-plan').hidden=library;
-    get('#ap-library').hidden=!library;
-    view.classList.toggle('ap-show-books',library);
-  }
-  const zoom=get('.ap-zoom');
-  function labelZoom(expanded){
-    zoom.querySelector('span').textContent=expanded?'Закрыть':'Увеличить';
-    zoom.setAttribute('aria-label',expanded?'Закрыть увеличенный экран':'Увеличить экран Академии');
-    zoom.querySelector('path').setAttribute('d',expanded?'M6 6l12 12M6 18 18 6':'M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7');
-  }
-  zoom.onclick=()=>{
-    if(lightbox.open){lightbox.close();return}
-    place.style.minHeight=view.offsetHeight+'px';
-    lightbox.append(view);
-    labelZoom(true);lightbox.showModal();lightbox.scrollTop=0;zoom.focus({preventScroll:true});
+  const stages=[...get('.ap-flow').querySelectorAll('button')];
+  for(const button of stages)button.onclick=()=>{
+   for(const stage of stages){
+    const active=stage===button;
+    stage.setAttribute('aria-pressed',String(active));
+    get('#'+stage.getAttribute('aria-controls')).setAttribute('aria-hidden',String(!active));
+   }
   };
-  lightbox.onclose=()=>{place.append(view);place.style.minHeight='';labelZoom(false);zoom.focus({preventScroll:true})};
-  view.addEventListener('click',event=>{
-    const button=event.target.closest('button');
-    if(!button)return;
-    const d=button.dataset;
-    if(d.apMode){openMode(d.apMode);if(['#library','#weeks'].includes(location.hash))history.replaceState(null,'',d.apMode==='library'?'#library':'#weeks')}
-    if(d.apStage!==undefined){stage=Number(d.apStage);week=0;openMode('plan');drawPlan(true)}
-    if(d.apWeek!==undefined){week=Number(d.apWeek);drawPlan(false)}
-    if(d.apBook!==undefined){book=Number(d.apBook);drawBook()}
+  const place=get('.ap-place'), lightbox=get('.ap-modal');
+  const tabs=[...get('.ap-switch').querySelectorAll('button')];
+  const canvas=get('.ap-canvas'), full=canvas.querySelector('img');
+  const less=get('[data-less]'), more=get('[data-more]'), fit=get('[data-fit]');
+  const column=key=>get('#ap-'+key);
+  let current='plan', scale=1, fullWidth=1;
+  function openMode(key){
+   current=key;
+   for(const tab of tabs){
+    const active=tab.dataset.apMode===key;
+    tab.setAttribute('aria-pressed',String(active));
+    column(tab.dataset.apMode).hidden=!active;
+   }
+   get('.ap-foot').textContent=column(key).getAttribute('data-caption');
+  }
+  for(const tab of tabs){
+   const key=tab.dataset.apMode;
+   tab.onclick=()=>{
+    openMode(key);
+    if(['#library','#weeks'].includes(location.hash))history.replaceState(null,'',key==='library'?'#library':'#weeks');
+   };
+   column(key).onclick=()=>openImage(key);
+  }
+  function resizePhoto(next,initial=false){
+   const {clientWidth:w,clientHeight:h}=canvas;
+   const src=column(current).querySelector('img');
+   const ratio=Number(src.getAttribute('width'))/Number(src.getAttribute('height'));
+   const prev=fullWidth;
+   const x=prev>w?(canvas.scrollLeft+w/2)/prev:.5;
+   const y=prev/ratio>h?(canvas.scrollTop+h/2)*ratio/prev:.5;
+   const base=Math.min(w,h*ratio);
+   const max=Math.max(2,4096/base);
+   scale=Math.min(max,Math.max(1,next));
+   fullWidth=base*scale;
+   full.style.width=fullWidth+'px';
+   full.style.height=(fullWidth/ratio)+'px';
+   canvas.scrollLeft=initial?0:fullWidth*x-w/2;
+   canvas.scrollTop=initial?0:fullWidth*y/ratio-h/2;
+   less.disabled=scale<=1;
+   more.disabled=scale>=max;
+  }
+  function openImage(key){
+   const source=column(key).querySelector('img');
+   full.src=source.src;
+   full.alt=source.alt;
+   get('.ap-tools b').textContent=tabs.find(tab=>tab.dataset.apMode===key).textContent.trim();
+   lightbox.showModal();
+   // On a phone, open at the tasks or spreadsheet, with a one-tap overview.
+   if(canvas.clientWidth<900){
+    const base=Math.min(canvas.clientWidth,canvas.clientHeight*source.getAttribute('width')/source.getAttribute('height'));
+    resizePhoto((key==='plan'?1536:1792)/base,true);
+    canvas.scrollLeft=fullWidth*(key==='plan'?658:784)/2048-6;
+    canvas.scrollTop=fullWidth*(key==='plan'?137:201)/2048-8;
+   }else resizePhoto(1,true);
+   canvas.focus({preventScroll:true});
+  }
+  get('.ap-zoom').onclick=()=>openImage(current);
+  less.onclick=()=>resizePhoto(scale/1.5);
+  more.onclick=()=>resizePhoto(scale*1.5);
+  fit.onclick=()=>resizePhoto(1,true);
+  get('[data-close]').onclick=()=>lightbox.close();
+  lightbox.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   if(e.key==='+'||e.key==='=')more.click();
+   if(e.key==='-')less.click();
+   if(e.key==='0')fit.click();
   });
-  labelZoom(false);drawPlan(true);drawBook();
+  let drag;
+  canvas.onpointerdown=e=>{
+   if(e.pointerType!=='mouse'||e.button!==0||e.target!==full)return;
+   drag={x:e.clientX+canvas.scrollLeft,y:e.clientY+canvas.scrollTop};
+   canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove=e=>{if(drag){canvas.scrollLeft=drag.x-e.clientX;canvas.scrollTop=drag.y-e.clientY}};
+  canvas.onlostpointercapture=()=>{drag=null};
+  window.addEventListener('resize',()=>{if(lightbox.open)resizePhoto(scale)});
+  openMode('plan');
   function focusAcademy(){
    if(location.hash==='#workday'){
     requestAnimationFrame(()=>main.querySelector('#workday').scrollIntoView({behavior:'instant',block:'start'}));
@@ -1183,7 +1126,6 @@ if(document.documentElement.classList.contains('kd-product')){
    }
    if(!['#library','#weeks'].includes(location.hash))return;
    openMode(location.hash==='#library'?'library':'plan');
-   if(location.hash==='#library'){search.value='';filterBooks();book=0;drawBook()}
    requestAnimationFrame(()=>place.scrollIntoView({behavior:'instant',block:'start'}));
   }
   window.addEventListener('hashchange',focusAcademy);
@@ -1200,6 +1142,15 @@ if(document.documentElement.classList.contains('kd-product')){
   modes.forEach((b,i)=>b.onclick=()=>showDay(i));
   // Build the two inline schedules from the full time logs, so each entry has one source.
   const day=main.querySelector('#workday');
+  const paper=day.querySelector('.ac-paper');
+  const fold=paper.querySelector('.ac-fold');
+  fold.onclick=()=>{
+   const collapsed=paper.classList.toggle('ac-folded');
+   fold.setAttribute('aria-expanded',String(!collapsed));
+   fold.querySelector('span').textContent=collapsed?'Развернуть отчёт':'Свернуть отчёт';
+   if(collapsed || paper.getBoundingClientRect().top<document.querySelector('#kd-about .ka-head').offsetHeight)
+    paper.scrollIntoView({block:'start',behavior:'instant'});
+  };
   const switchers=[...day.querySelectorAll('.ac-switch button')];
   const narrow=window.matchMedia('(max-width: 999px)');
   function compareDays(){
@@ -2591,7 +2542,7 @@ body .help-pavel{bottom:calc(68px + env(safe-area-inset-bottom))}
  #kd-about .co-nav{gap:4px 1.25em}
  #kd-about .co-panel .co-nav{margin-top:12px}
  #kd-about .dv-tabs button{font-size:14px}
- #kd-about input[type=search],#kd-about .ap-archive input{font-size:16px}
+ #kd-about input[type=search]{font-size:16px}
 }
 @media(max-width:760px){
  html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
