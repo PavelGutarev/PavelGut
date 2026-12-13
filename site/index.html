@@ -345,24 +345,92 @@ header .bar nav a{white-space:nowrap}
 #kd-about .ac-sheet tr:is(:first-child,:nth-child(6),:last-child) td{background:#e4ebf3}
 #kd-about .ac-sheet tr:nth-child(n+10) td{background:#ffefd1}
 #kd-about .ac-sheet>div:last-child{background:#e4f2eb;color:#174e3c;font-size:1em}
-#kd-about .ac-sheet.ac-right{display:grid;grid-template-columns:56% 40%;gap:3%;background:#cde2f4;width:92%;padding:.32em}
-#kd-about .ac-right>div{display:block;text-align:center;background:none;padding:0;color:#142536;font-size:.82em}
-#kd-about .ac-right table{font-size:.79em;background:white;border:1px solid #66809a}
-#kd-about .ac-right th{background:white;color:#b6262a}
-#kd-about .ac-right tr td{padding:.1em .3em;border:1px solid #6b819333;background:#fff}
-#kd-about .ac-right tr:nth-child(3n) td{background:#ffb8bc}
-#kd-about .ac-right>div table{font-size:1em;line-height:2.05}
-#kd-about .ac-right>div tr td:first-child{background:var(--ink)}
-#kd-about .ac-pie{display:block;margin:2.8em auto;width:75%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#4cdf31 0 33.67%,#fff154 33.67% 45.36%,#ffc089 45.36% 53.02%,#ff343c 53.02% 83.67%,#ed58e6 83.67%);transform:scaleY(.75);box-shadow:0 .72em 0 #b8a2ac}
 #kd-about .ac-paper>small{color:#43586d}
 #kd-about .ac-enlarge{display:inline-flex;font-weight:bold;color:#a8c7ff;padding:.8em 0}
 #kd-about .ac-view{padding:0;margin:auto;background:#111c3a;width:97vw;height:94dvh;max-width:none;max-height:none;overflow:auto;border:none;position:fixed;inset:0}
 #kd-about .ac-view::backdrop{background:#050a1bdc}
-#kd-about .ac-view button{background:#162755;color:white;display:block;position:sticky;top:0;left:0;padding:14px 24px;z-index:2;border-radius:10px}
+#kd-about .ac-view>button{background:#162755;color:white;display:block;position:sticky;top:0;left:0;padding:14px 24px;z-index:2;border-radius:10px}
 #kd-about .ac-view .ac-paper{width:max(1550px,100%);font-size:max(23px,1.48vw)}
 @media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-plan{grid-template-columns:1fr 1fr}#kd-about .ac-stat{padding:6%}#kd-about .ac-compare{grid-template-columns:1fr;gap:24px}#kd-about .ac-paper{padding:4%;font-size:clamp(14px,2.4vw,20px)}#kd-about .ac-paper>strong{font-size:1.75em}#kd-about .ac-view .ac-compare{grid-template-columns:1fr 1fr}#kd-about .ac-sheet{font-size:2.45vw;min-height:34em}#kd-about .ac-view .ac-sheet{font-size:.55em}}
 @media(max-width:560px){#kd-about .ac-plan{grid-template-columns:1fr}#kd-about .ac-sheet{font-size:1vw}#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
 @media(min-width:561px) and (max-width:940px){#kd-about .ac-sheet{font-size:1vw}}
+#kd-about .ac-compare{gap:2.6%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#kd-about .ac-compare>div{display:flex;flex-direction:column;min-width:0}
+#kd-about .ac-compare>div>small{line-height:1.35;min-height:3.5em}
+#kd-about .ac-sheet{min-height:0;font:normal clamp(13px,1vw,16px)/1.32 Arial,sans-serif;flex:1;margin:0 0 1.1em;background:#f1f5f9}
+#kd-about .ac-sheet table{font-variant-numeric:tabular-nums}
+#kd-about .ac-sheet :is(th,td){padding:.43em .5em}
+#kd-about .ac-sheet tr+tr td{border-top:1px solid #fff}
+#kd-about .ac-sheet>div{font-size:1em;justify-content:space-between}
+#kd-about .ac-sheet.ac-right>strong{background:#7f3b12}
+#kd-about .ac-right tr[data-kind] td,#kd-about .ac-log tr[data-kind] td{background:var(--tint)}
+#kd-about .ac-right td:first-child,#kd-about .ac-right td:nth-child(2){font-weight:bold;vertical-align:top}
+#kd-about .ac-right :is(td,th):nth-child(2){text-align:center}
+#kd-about .ac-right tr[data-kind=x] td:nth-child(2){color:#9e252c}
+#kd-about .ac-right>div.ac-totals{display:flex;align-items:center;justify-content:space-between;gap:7%;padding:.85em 1em;color:#173850;background:#f1f5f9}
+#kd-about .ac-totals dl{flex:1;margin:0}
+#kd-about .ac-totals dl>div{display:flex;align-items:center;gap:.45em;padding:.2em 0}
+#kd-about .ac-totals dt{margin-right:auto;display:flex;align-items:center;gap:.5em}
+#kd-about .ac-totals dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;min-width:3em}
+#kd-about .ac-totals dt:before{content:'';width:.7em;height:.7em;background:var(--swatch);border-radius:2px}
+#kd-about .ac-pie{display:block;width:22%;max-width:7.3em;aspect-ratio:1;border-radius:50%;background:conic-gradient(#21956c 0 40.24%,#ed6668 40.24% 76.87%,#efb644 76.87% 90.84%,#6a99d1 90.84%)}
+#kd-about [data-kind=s]{--tint:#e0f3e8;--swatch:#21956c}
+#kd-about [data-kind=x]{--tint:#ffe3e1;--swatch:#ed6668}
+#kd-about [data-kind=p]{--tint:#fff1cf;--swatch:#efb644}
+#kd-about [data-kind=d]{--tint:#e1eefa;--swatch:#6a99d1}
+#kd-about [data-kind=b]{--tint:#f0f3f6;--swatch:#a7b9cc}
+#kd-about .ac-read{padding:.85em .55em;background:#184fc6;color:white;font-size:1.07em;font-weight:700;min-height:44px}
+#kd-about .ac-read:hover{background:#123d9c}
+#kd-about .ac-read:focus-visible{outline:3px solid #b2d8ff;outline-offset:-4px}
+#kd-about .ac-log{position:fixed;inset:0;width:min(990px,96vw);height:auto;max-height:92dvh;max-width:none;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:0;border-radius:16px;background:white;color:#142a40;font:16px/1.45 Arial,sans-serif}
+#kd-about .ac-log::backdrop{background:#050a1bdc}
+#kd-about .ac-log>div{background:#142c46;color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;position:sticky;top:0;z-index:1}
+#kd-about .ac-log>div b{font-size:1.16em}
+#kd-about .ac-log button{white-space:nowrap;border:1px solid #8396ad;border-radius:8px;padding:8px 12px;color:white}
+#kd-about .ac-log table{width:100%;border-collapse:collapse;line-height:1.45;font:inherit}
+#kd-about .ac-log caption{text-align:left;padding:16px 20px;color:#364f6a}
+#kd-about .ac-log :is(td,th){padding:12px 16px;text-align:left;vertical-align:top;border-bottom:2px solid white}
+#kd-about .ac-log th{background:#e2ebf5}
+#kd-about .ac-log td:not(:last-child){white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
+#kd-about .ac-log td:nth-child(3){font-size:.92em}
+#kd-about .ac-view .ac-sheet{font-size:clamp(16px,1.15vw,19px)}
+@media(max-width:1100px){
+ #kd-about .ac-fig .ac-compare{grid-template-columns:1fr;gap:2em}
+ #kd-about .ac-fig .ac-paper{font-size:clamp(16px,2.1vw,21px)}
+ #kd-about .ac-fig .ac-compare>div>small{min-height:0;margin-bottom:1em}
+ #kd-about .ac-fig .ac-sheet{font-size:clamp(14px,1.8vw,16px)}
+}
+@media(max-width:750px){
+ #kd-about .ac-log{font-size:15px}
+ #kd-about .ac-log :is(table,tbody){display:block}
+ #kd-about .ac-log caption{display:block;padding:12px}
+ #kd-about .ac-log thead{display:none}
+ #kd-about .ac-log tr{display:flex;flex-wrap:wrap;background:var(--tint);padding:11px 12px;border-bottom:2px solid white;gap:5px 12px}
+ #kd-about .ac-log td{padding:0;border:none}
+ #kd-about .ac-log td:nth-child(2):after{content:' мин'}
+ #kd-about .ac-log td:last-child{width:100%}
+ #kd-about .ac-log>div{padding:10px 12px}
+ #kd-about .ac-log>div b{font-size:1em}
+ #kd-about .ac-log button{padding:8px}
+}
+@media(max-width:600px){
+ #kd-about .ac-fig .ac-sheet table,#kd-about .ac-fig .ac-sheet tbody{display:block}
+ #kd-about .ac-fig .ac-sheet thead{display:none}
+ #kd-about .ac-fig .ac-sheet tr{display:grid;grid-template-columns:auto auto 1fr;border-bottom:2px solid white}
+ #kd-about .ac-fig .ac-sheet td{padding:.22em .55em;border:none;font-weight:bold}
+ #kd-about .ac-fig .ac-sheet td:last-child{grid-column:1/-1;font-weight:400;padding-bottom:.55em}
+ #kd-about .ac-fig .ac-sheet td:nth-last-child(2):after{content:' мин'}
+ #kd-about .ac-fig .ac-sheet:not(.ac-right) td:nth-child(2):before{content:'– ';margin-left:-1em}
+ #kd-about .ac-fig .ac-right tr{grid-template-columns:auto 1fr}
+ #kd-about .ac-fig .ac-right td:nth-child(2){text-align:left}
+ #kd-about .ac-fig .ac-totals{gap:0;padding:.6em}
+ #kd-about .ac-fig .ac-pie{display:none}
+}
+#kd-about .ac-right>div.ac-all{background:#e1ebf6;color:#173850;padding:.6em 1em}
+#kd-about .ac-log>div b span{display:inline-block;font-size:.92em;color:#bedaff;white-space:nowrap;margin-left:.4em}
+#kd-about .ac-read.ac-shortcut{background:none;color:#a8c7ff;font-size:1em;padding:.9em 0 0}
+#kd-about .ac-read.ac-shortcut:hover{text-decoration:underline}
+@media(max-width:600px){#kd-about .ac-log>div b span{display:block;margin-left:0}}
 </style>
 <div class="ac-cover">
  <div><div class="ka-label">Мы продажники</div>
@@ -375,23 +443,70 @@ header .bar nav a{white-space:nowrap}
 <div class="ac-part" id="workday">
  <div class="ka-label">Практикум Академии</div>
  <h2>Сколько времени менеджер <span>продаёт?</span></h2>
- <p>Утром он ищет договор, днём согласует доставку, вечером вспоминает про покупателя. Начинаем с фотографии рабочего дня. Отмечаем, что отнимает время у продаж, какие задачи можно автоматизировать и кому передать сопровождение заказа.</p>
+ <p>В 09:04 с сайта пришла заявка на 24 стола. Менеджер перезвонил в 10:12. За эти 68 минут он нашёл машину, договорился с цехом о сборке и согласовал с клиентом доставку уже проданных шкафов. А покупатель столов успел получить расчёт у конкурента.</p>
+ <button class="ac-read ac-shortcut" aria-haspopup="dialog">Посмотреть хронометраж смены →</button>
  <figure class="ac-fig"><div class="ac-paper">
  <strong>Рекомендация по структуре отдела продаж</strong>
- Когда менеджер в течение дня переключается между переговорами, договорами и производством, у него остаётся меньше времени на новых клиентов и закрытие сделок.
+ Учебный пример мебельной фабрики. Сравните, как проходит день, когда у продавца есть помощники и когда он сам отвечает за отгрузку.
  <div class="ac-compare">
  <div><b>МОП с фокусом на продажах</b><strong>70%</strong><small>336 из 480 минут на звонки, консультации и переговоры до 15:00.</small>
  <div class="ac-sheet"><strong>Фото дня менеджера по продажам</strong>
  <div><span>70% на продажи</span><span>336 минут</span><span>До 15:00 · звонки и переговоры</span></div>
- <table><thead><tr><th>Начало</th><th>Конец</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody><tr><td>08:30</td><td>08:54</td><td>24</td><td>Выбрать приоритетные сделки и составить план</td></tr><tr><td>08:54</td><td>09:30</td><td>36</td><td>Ответить на заявки и назначить следующий шаг</td></tr><tr><td>09:30</td><td>10:30</td><td>60</td><td>Пригласить участников вебинара на обучение</td></tr><tr><td>10:30</td><td>11:30</td><td>60</td><td>Позвонить в школы и найти ответственных</td></tr><tr><td>11:30</td><td>12:30</td><td>60</td><td>Провести консультации и подобрать программу</td></tr><tr><td>12:30</td><td>13:00</td><td>30</td><td>Обед</td></tr><tr><td>13:00</td><td>13:50</td><td>50</td><td>Обсудить предложение и ответить на вопросы</td></tr><tr><td>13:50</td><td>14:30</td><td>40</td><td>Связаться с клиентами, отложившими решение</td></tr><tr><td>14:30</td><td>15:00</td><td>30</td><td>Подтвердить регистрацию и сроки оплаты</td></tr><tr><td>15:00</td><td>15:30</td><td>30</td><td>Сверить оплаты, передать данные на зачисление</td></tr><tr><td>15:30</td><td>15:50</td><td>20</td><td>Разобрать вопросы слушателей</td></tr><tr><td>15:50</td><td>16:10</td><td>20</td><td>Обработать почту и чаты</td></tr><tr><td>16:10</td><td>16:30</td><td>20</td><td>Передать вопросы преподавателям</td></tr><tr><td>16:30</td><td>16:40</td><td>10</td><td>Согласовать расписание</td></tr><tr><td>16:40</td><td>17:00</td><td>20</td><td>Проверить задачи и наметить приоритеты</td></tr></tbody></table>
- <div>Факт · день 1 — 40%　　Факт · день 2 — 54%　　План — 70%</div></div>
- Менеджер отвечает за предоплаты от новых клиентов. До 15:00 он ведёт переговоры, затем занимается документами и внутренними задачами.</div>
- <div><b>Многозадачный МОП</b><strong>≈40%</strong><small>167 из 415 минут без перерывов на общение с клиентами.</small>
- <div class="ac-sheet ac-right"><table><thead><tr><th colspan="2">ФОТО ПЕРВОГО ДНЯ СОТРУДНИКА</th></tr></thead><tbody><tr><td>01</td><td>Проверка почты</td></tr><tr><td>02</td><td>Ответ на заявку</td></tr><tr><td>03</td><td>Подготовка договора</td></tr><tr><td>04</td><td>Проверка оплаты</td></tr><tr><td>05</td><td>Запрос в бухгалтерию</td></tr><tr><td>06</td><td>Звонок слушателю</td></tr><tr><td>07</td><td>Отправка программы</td></tr><tr><td>08</td><td>Обработка писем</td></tr><tr><td>09</td><td>Подготовка счёта</td></tr><tr><td>10</td><td>Уточнение условий</td></tr><tr><td>11</td><td>Вопрос по договору</td></tr><tr><td>12</td><td>Отправка материалов</td></tr><tr><td>13</td><td>Входящий звонок</td></tr><tr><td>14</td><td>Изменения в заявке</td></tr><tr><td>15</td><td>Проверка регистрации</td></tr><tr><td>16</td><td>Консультация</td></tr><tr><td>17</td><td>Заполнение CRM</td></tr><tr><td>18</td><td>Подготовка реестра</td></tr><tr><td>19</td><td>Звонок участнику</td></tr><tr><td>20</td><td>Согласование даты</td></tr><tr><td>21</td><td>Переписка по оплате</td></tr><tr><td>22</td><td>Сверка данных</td></tr><tr><td>23</td><td>Звонок по заявке</td></tr><tr><td>24</td><td>Консультация</td></tr><tr><td>25</td><td>Подготовка документов</td></tr><tr><td>26</td><td>Работа с почтой</td></tr><tr><td>27</td><td>Вопрос по расписанию</td></tr><tr><td>28</td><td>Проверка счёта</td></tr><tr><td>29</td><td>Перенос встречи</td></tr><tr><td>30</td><td>Подготовка отчёта</td></tr><tr><td>31</td><td>План на завтра</td></tr></tbody></table><div><table><thead><tr><th colspan="3">РАСШИФРОВКА ФОТО ДНЯ</th></tr></thead><tbody><tr style="--ink:#4cdf31"><td>Продажи</td><td>167</td><td>33.7%</td></tr><tr style="--ink:#fff154"><td>Подготовка</td><td>58</td><td>11.7%</td></tr><tr style="--ink:#ffc089"><td>Документы</td><td>38</td><td>7.7%</td></tr><tr style="--ink:#ff7770"><td>Сопровождение</td><td>152</td><td>30.6%</td></tr><tr style="--ink:#ed85e6"><td>Перерывы</td><td>81</td><td>16.3%</td></tr><tr style="--ink:white"><td>Всего</td><td>496</td><td>100.0%</td></tr></tbody></table><span class="ac-pie" aria-hidden="true"></span></div></div>
- Менеджер сам ищет клиентов, продаёт, проверяет договоры, решает вопросы с производством и уточняет сроки доставки.</div>
- </div><small>Пример из образовательных продаж. Если учесть 81 минуту перерывов, на активные продажи пришлось 33,67% всего дня.</small></div>
+ <table><thead><tr><th>Начало</th><th>Конец</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody><tr><td>08:30</td><td>08:54</td><td>24</td><td>Выбрать приоритетные сделки и составить план</td></tr><tr><td>08:54</td><td>09:30</td><td>36</td><td>Ответить на заявки и назначить следующий шаг</td></tr><tr><td>09:30</td><td>10:30</td><td>60</td><td>Обсудить с закупщиками отправленные предложения и договориться о встречах</td></tr><tr><td>10:30</td><td>11:30</td><td>60</td><td>Позвонить компаниям, которые открывают новые офисы, и выйти на закупщиков</td></tr><tr><td>11:30</td><td>12:30</td><td>60</td><td>Подобрать мебель под планировку и согласовать с клиентом комплектацию</td></tr><tr><td>12:30</td><td>13:00</td><td>30</td><td>Обед</td></tr><tr><td>13:00</td><td>13:50</td><td>50</td><td>Обсудить предложение и ответить на вопросы</td></tr><tr><td>13:50</td><td>14:30</td><td>40</td><td>Связаться с клиентами, отложившими решение</td></tr><tr><td>14:30</td><td>15:00</td><td>30</td><td>Согласовать с покупателями условия договора и дату предоплаты</td></tr><tr><td>15:00</td><td>15:30</td><td>30</td><td>Проверить предоплаты и передать подтверждённые заказы координатору</td></tr><tr><td>15:30</td><td>15:50</td><td>20</td><td>Сверить с координатором изменения в заказах</td></tr><tr><td>15:50</td><td>16:10</td><td>20</td><td>Обработать почту и чаты</td></tr><tr><td>16:10</td><td>16:30</td><td>20</td><td>Проверить спецификации перед отправкой в производство</td></tr><tr><td>16:30</td><td>16:40</td><td>10</td><td>Подтвердить время замеров на завтра</td></tr><tr><td>16:40</td><td>17:00</td><td>20</td><td>Проверить задачи и наметить приоритеты</td></tr></tbody></table>
+ <div>План на день · 336 минут на продажи из 480 рабочих минут</div></div>
+ <span><b>Как освободить время.</b> После предоплаты координатор ведёт заказ до отгрузки. Мастер подтверждает готовность, логист ищет машину. Менеджер отвечает на новые заявки и договаривается об оплате.</span></div>
+ <div><b>Многозадачный МОП</b><strong>≈40%</strong><small>167 из 415 рабочих минут на переговоры с покупателями и новые продажи.</small>
+ <div class="ac-sheet ac-right"><strong>Утро менеджера · 08:30–10:32</strong>
+ <table aria-label="Хронометраж утра"><thead><tr><th>Начало</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
+ <div class="ac-all">Итоги дня · 415 рабочих минут</div>
+ <div class="ac-totals"><dl aria-label="Итоги дня за 415 рабочих минут">
+ <div data-kind="s"><dt>Продажи</dt><dd>167 мин</dd><dd>40%</dd></div>
+ <div data-kind="x"><dt>Сопровождение</dt><dd>152 мин</dd><dd>37%</dd></div>
+ <div data-kind="p"><dt>Подготовка</dt><dd>58 мин</dd><dd>14%</dd></div>
+ <div data-kind="d"><dt>Документы</dt><dd>38 мин</dd><dd>9%</dd></div>
+ </dl><span class="ac-pie" aria-hidden="true"></span></div>
+ <button type="button" class="ac-read" aria-haspopup="dialog">Весь день по минутам · 32 записи</button></div>
+ <span><b>2 часа 32 минуты</b> ушли на сопровождение проданных заказов. К концу дня менеджер так и не позвонил двум покупателям, которые обещали сегодня дать ответ по предложению.</span></div>
+ </div><small>В обеих колонках доля продаж рассчитана без перерывов. Звонки по сборке и доставке относятся к сопровождению заказа.</small></div>
  <button class="ac-enlarge">Увеличить таблицы ↗</button>
- <figcaption>Фотография рабочего дня менеджера по продажам (МОП). Слева — план распределения времени, справа — пример замера. Задачи в таблицах приведены для иллюстрации. Цель в этом примере — выделить 70% рабочего времени на продажи.</figcaption></figure>
+ <figcaption>В Академии мы вместе с РОПом записываем рабочий день менеджера по минутам. Затем распределяем задачи между продавцом, производством и логистом, закрепляем ответственных в Битрикс24 и повторяем замер.</figcaption></figure>
+ <dialog class="ac-log" aria-label="Рабочий день менеджера на мебельной фабрике">
+ <div><b>Многозадачный МОП <span>08:30–16:46</span></b><button type="button" autofocus>Закрыть ×</button></div>
+ <table><caption>Учебный пример мебельной фабрики. Из 415 рабочих минут на продажи ушло 167, на сопровождение заказов — 152, на подготовку и документы — 96. Ещё 81 минута пришлась на перерывы.</caption>
+ <thead><tr><th>Время</th><th>Мин.</th><th>Задача</th><th>Что делает менеджер</th></tr></thead><tbody>
+ <tr data-kind="p"><td>08:30–08:40</td><td>10</td><td>Подготовка</td><td>Открывает CRM. Отмечает три предложения, по которым покупатели обещали дать ответ сегодня.</td></tr>
+ <tr data-kind="s"><td>08:40–08:58</td><td>18</td><td>Продажи</td><td>Звонит закупщику по заказу на 40 стульев. Согласовывает ткань и обещает прислать счёт до обеда.</td></tr>
+ <tr data-kind="p"><td>08:58–09:04</td><td>6</td><td>Подготовка</td><td>Открывает вчерашний расчёт для офиса. Сверяет размеры столов с планом помещения перед звонком.</td></tr>
+ <tr data-kind="x"><td>09:04–09:23</td><td>19</td><td>Сопровождение</td><td>В CRM приходит заявка на 24 стола. В этот момент водитель отменяет рейс. Менеджер обзванивает трёх перевозчиков и находит машину на погрузку к 14:00.</td></tr>
+ <tr data-kind="x"><td>09:23–09:35</td><td>12</td><td>Сопровождение</td><td>Идёт в цех узнать, успеют ли к погрузке. Из 20 шкафов готовы 16. Вместе с мастером проверяет, какие фасады ещё нужно навесить.</td></tr>
+ <tr data-kind="x"><td>09:35–09:44</td><td>9</td><td>Сопровождение</td><td>Звонит заказчику. «Сегодня привезём 16 шкафов, ещё четыре завтра. Сможете принять двумя партиями?» Заказчик просит привезти всё сразу.</td></tr>
+ <tr data-kind="x"><td>09:44–09:57</td><td>13</td><td>Сопровождение</td><td>Возвращается к мастеру. Согласовывает, кто закончит сборку четырёх шкафов и во сколько склад заберёт их на упаковку.</td></tr>
+ <tr data-kind="x"><td>09:57–10:12</td><td>15</td><td>Сопровождение</td><td>Договаривается с водителем о погрузке в 16:00. Уточняет у клиента, до скольких работает склад, и подтверждает доставку.</td></tr>
+ <tr data-kind="s"><td>10:12–10:32</td><td>20</td><td>Продажи</td><td>Перезванивает по заявке на 24 стола. Прошло 68 минут. Покупатель уже получил первый расчёт у конкурента. Договариваются сравнить комплектации после обеда.</td></tr>
+ <tr data-kind="b"><td>10:32–10:44</td><td>12</td><td>Перерыв</td><td>Перерыв.</td></tr>
+ <tr data-kind="d"><td>10:44–10:58</td><td>14</td><td>Документы</td><td>Выставляет счёт на 40 стульев. Вручную переносит из переписки артикул ткани и сверяет реквизиты покупателя.</td></tr>
+ <tr data-kind="s"><td>10:58–11:21</td><td>23</td><td>Продажи</td><td>Возвращается к расчёту для офиса. Обсуждает с директором расстановку столов и договаривается о встрече в четверг.</td></tr>
+ <tr data-kind="p"><td>11:21–11:36</td><td>15</td><td>Подготовка</td><td>Подбирает для заявки на 24 стола два варианта опор. Считает стоимость с доставкой и сборкой, готовит предложение к звонку.</td></tr>
+ <tr data-kind="x"><td>11:36–11:47</td><td>11</td><td>Сопровождение</td><td>Снабженец пишет, что нужного цвета кромки нет на складе. Менеджер ищет в переписке, какой образец утвердил заказчик по другому заказу.</td></tr>
+ <tr data-kind="s"><td>11:47–12:08</td><td>21</td><td>Продажи</td><td>Звонит двум клиентам, которые в прошлом году открывали офисы. У одного новый филиал. Просит план помещения и назначает созвон с закупщиком.</td></tr>
+ <tr data-kind="b"><td>12:08–12:53</td><td>45</td><td>Перерыв</td><td>Обед.</td></tr>
+ <tr data-kind="x"><td>12:53–13:07</td><td>14</td><td>Сопровождение</td><td>Фотографирует два образца кромки в цехе. Отправляет клиенту, получает согласие на замену и передаёт мастеру новый артикул.</td></tr>
+ <tr data-kind="p"><td>13:07–13:19</td><td>12</td><td>Подготовка</td><td>Открывает предложение конкурента по 24 столам. Отмечает, где в сметах разная толщина столешницы и у кого в цену входит сборка.</td></tr>
+ <tr data-kind="s"><td>13:19–13:41</td><td>22</td><td>Продажи</td><td>Вместе с покупателем сравнивает обе сметы. Обсуждает цену комплекта со сборкой и договаривается отправить договор на согласование.</td></tr>
+ <tr data-kind="d"><td>13:41–13:53</td><td>12</td><td>Документы</td><td>Вносит в договор адрес доставки и условия предоплаты. Переносит в спецификацию размеры, количество столов и стоимость сборки.</td></tr>
+ <tr data-kind="s"><td>13:53–14:12</td><td>19</td><td>Продажи</td><td>Созванивается с владельцем кафе по вчерашней смете. Выясняет, почему отложили заказ, и согласовывает поставку мебели в два этапа.</td></tr>
+ <tr data-kind="x"><td>14:12–14:30</td><td>18</td><td>Сопровождение</td><td>На складе не находят комплект ручек для четырёх шкафов. Менеджер сверяет накладную с кладовщиком, идёт на участок сборки и находит коробку у мастера.</td></tr>
+ <tr data-kind="b"><td>14:30–14:42</td><td>12</td><td>Перерыв</td><td>Перерыв.</td></tr>
+ <tr data-kind="x"><td>14:42–14:52</td><td>10</td><td>Сопровождение</td><td>Водитель просит оформить пропуск. Менеджер записывает номер машины, передаёт его охране и отправляет водителю схему проезда к воротам.</td></tr>
+ <tr data-kind="s"><td>14:52–15:09</td><td>17</td><td>Продажи</td><td>Перезванивает закупщику по счёту на стулья. Уточняет, кто подписывает платёж, и договаривается о предоплате на завтра.</td></tr>
+ <tr data-kind="x"><td>15:09–15:21</td><td>12</td><td>Сопровождение</td><td>Звонит в цех. Последний шкаф уже собрали. Уточняет у упаковщика число мест и согласовывает с кладовщиком порядок погрузки.</td></tr>
+ <tr data-kind="d"><td>15:21–15:33</td><td>12</td><td>Документы</td><td>Покупатель просит изменить плательщика в договоре на 24 стола. Менеджер правит реквизиты, заново собирает приложения и отправляет документы.</td></tr>
+ <tr data-kind="b"><td>15:33–15:45</td><td>12</td><td>Перерыв</td><td>Перерыв.</td></tr>
+ <tr data-kind="s"><td>15:45–16:00</td><td>15</td><td>Продажи</td><td>Обсуждает с новым клиентом комплектацию переговорной. Договаривается о замере и записывает, кто встретит замерщика.</td></tr>
+ <tr data-kind="x"><td>16:00–16:19</td><td>19</td><td>Сопровождение</td><td>Водитель стоит у соседних ворот. Менеджер встречает его, проводит к рампе, сверяет с кладовщиком все 20 шкафов и сообщает клиенту время выезда.</td></tr>
+ <tr data-kind="s"><td>16:19–16:31</td><td>12</td><td>Продажи</td><td>Возвращается к покупателю 24 столов. Уточняет, остались ли вопросы по договору, и договаривается созвониться завтра после согласования с директором.</td></tr>
+ <tr data-kind="p"><td>16:31–16:46</td><td>15</td><td>Подготовка</td><td>Заносит в CRM итоги звонков. Переносит на завтра два звонка по вчерашним предложениям, до которых сегодня так и не дошёл.</td></tr>
+ </tbody></table></dialog>
  <dialog class="ac-view" aria-label="Сравнение рабочего дня менеджеров"><button>Закрыть ×</button></dialog>
  </div>
  <div class="ac-part"><div class="ka-label">Что такое Академия КОМДИР AI</div>
@@ -576,6 +691,18 @@ if(document.documentElement.classList.contains('kd-product')){
   const cta=document.querySelector('.ka-head [data-apply]');
   cta.dataset.apply='academy';cta.textContent='Показ Академии →';
   const big=main.querySelector('.ac-view');
+  const log=main.querySelector('.ac-log');
+  const morning=main.querySelector('.ac-right tbody');
+  for(const entry of Array.from(log.querySelectorAll('tbody tr')).slice(0,9)){
+   const row=entry.cloneNode(true);
+   row.cells[0].textContent=row.cells[0].textContent.split('–')[0];
+   row.deleteCell(2);
+   morning.append(row);
+  }
+  log.querySelector('button').onclick=()=>log.close();
+  main.addEventListener('click',event=>{
+   if(event.target.closest('.ac-read')){log.showModal();log.scrollTop=0;}
+  });
   big.append(main.querySelector('.ac-paper').cloneNode(true));
   main.querySelector('.ac-enlarge').onclick=()=>big.showModal();
   big.querySelector('button').onclick=()=>big.close();
