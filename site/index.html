@@ -28,7 +28,7 @@ html.kd-product body>:not(#kd-about):not(svg):not(dialog){display:none!important
 </style>
 <script>
 const kdView=new URLSearchParams(location.search).get('page');
-if(['product','developers','academy'].includes(kdView)){
+if(['product','developers','academy','company'].includes(kdView)){
  document.documentElement.classList.add('kd-product');
  document.title='Что такое КОМДИР AI? — О продукте';
  document.querySelector('meta[name=theme-color]').content='#080b17';
@@ -43,6 +43,10 @@ if(['product','developers','academy'].includes(kdView)){
  if(kdView==='academy'){
   document.title='Академия КОМДИР AI — как построить отдел продаж';
   document.querySelector('meta[name=description]').content='Практика построения отдела продаж. Больше 1 800 материалов, шаблоны, калькуляторы, воронки, сценарии и инструменты для Битрикс24.';
+ }
+ if(kdView==='company'){
+  document.title='О компании — КОМДИР AI и IT NIKA';
+  document.querySelector('meta[name=description]').content='Павел Гутарев и Ника Такниашвили о построении и автоматизации отдела продаж. Команда КОМДИР AI, студия IT NIKA, контакты, адрес офиса в Самаре и реквизиты.';
  }
  document.head.append(link);
 }
@@ -87,7 +91,7 @@ header .bar nav a{white-space:nowrap}
 
 <header class="day"><div class="bar">
 <a class="brand-pair" href="#top" aria-label="ИТ-НИКА и КОМДИР AI, в начало страницы"><span class="wordmark it-nika"><img src="/kd-cb590ee4b0/it-nika.png" alt="ИТ-НИКА"></span><i aria-hidden="true"></i><span class="wordmark komdir-ai"><svg viewBox="0 0 1620 448" role="img" aria-label="КОМДИР AI"><use href="#komdir"/></svg></span></a>
-<nav><a href="#demo" data-how>Как это работает?</a><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><button data-view="crm">Битрикс24</button></nav>
+<nav><a href="#demo" data-how>Как это работает?</a><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><a href="/?page=company">О компании</a></nav>
 <div class="top-actions"><button data-view="contact" class="talk">Связаться</button><button data-view="product" data-i="8" class="contact">Диагностика</button></div>
 <button data-view="menu" class="menu" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header><div class="site">
@@ -194,7 +198,7 @@ header .bar nav a{white-space:nowrap}
 <h2>С чего начать</h2>
 <p class="lead">Вместе разбираем одну зависшую сделку и определяем, где нужны изменения в работе команды, а где поможет автоматизация.</p>
 <div class="products">
-<article id="crm"><div class="picture db"></div><small>Внедрение и ежемесячное сопровождение</small><h3>Битрикс24</h3><p>Заявки теряются между почтой, телефоном и мессенджерами? Объединим обращения в CRM, настроим воронки, задачи и контроль сроков.</p><button data-view="bitlist">Выбрать отрасль <svg class="icon" style="display:inline-block;vertical-align:middle" aria-hidden="true"><use href="#up"/></svg></button></article>
+<article id="department-audit"><div class="picture db"></div><small>Павел Гутарев и Ника Такниашвили</small><h3>Диагностика отдела</h3><p>Разберём путь клиента от заявки до оплаты. Покажем, где застревают сделки и какие задачи можно снять с менеджеров.</p><button type="button" data-apply="audit" data-index="8">Записаться на диагностику <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></article>
 <article id="ai"><div class="picture funnel"></div><small>Подписка и настройка под ваш отдел</small><h3>КОМДИР AI</h3><p>Сделок много, а прогноз оплат приходится собирать вручную? Настроим план дня для менеджеров и сигналы для руководителя.</p><button data-view="ai">Выбрать отрасль <svg class="icon" style="display:inline-block;vertical-align:middle" aria-hidden="true"><use href="#up"/></svg></button></article>
 </div>
 <button class="all" data-view="list">Все 12 ситуаций <svg class="icon"><use href="#next"/></svg></button>
@@ -691,6 +695,112 @@ header .bar nav a{white-space:nowrap}
  </section>
  <div class="ka-final"><strong>Обсудим ваш отдел продаж и покажем, с чего начать первую неделю работы.</strong><button class="ka-action" data-apply="academy" data-index="-1">Записаться на показ Академии →</button></div>
 </template>
+<template id="company-template">
+<style>
+#kd-about .co{width:min(100%,1120px);margin:auto;position:relative;padding:clamp(44px,6vw,104px) 0}
+#kd-about .co:before{content:'';position:absolute;inset:0 -50vw auto;height:540px;pointer-events:none;z-index:-1;background:linear-gradient(#99bcff0c 1px,transparent 1px),linear-gradient(90deg,#99bcff0c 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(black,transparent)}
+#kd-about .co h1 span{display:inline}
+#kd-about .co h2{font-size:clamp(30px,3vw,48px);margin-bottom:.67em}
+#kd-about .co h3{font-size:clamp(21px,1.9vw,29px);line-height:1.15;letter-spacing:-.03em}
+#kd-about .co .co-intro{font-size:clamp(19px,1.58vw,26px);max-width:71ch;color:#d4def2;line-height:1.48}
+#kd-about .co p{max-width:82ch}
+#kd-about .co-block{margin-top:clamp(48px,5vw,84px);scroll-margin-top:114px}
+#kd-about .co a{color:#8fbdff}
+#kd-about .co a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#kd-about .co-nav{display:flex;flex-wrap:wrap;gap:.8em 1.65em;margin-top:1.4em;font-weight:600;font-size:.95em}
+#kd-about .co-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#kd-about .co-panel{background:linear-gradient(140deg,#171f38d9,#0d1222);border:1px solid #97b6ff38;border-radius:22px;overflow:hidden;padding:clamp(19px,2.1vw,32px)}
+#kd-about .co-panel:has(.co-photo){display:flex;flex-direction:column}#kd-about .co-panel p{flex:1}
+#kd-about .co-photo{display:flex;align-items:center;gap:clamp(16px,1.6vw,28px)}
+#kd-about .co-photo img{width:clamp(86px,8.5vw,130px);border-radius:50%;border:1px solid #9dbefe66;background:linear-gradient(150deg,#2c529d,#1c243d);height:auto;flex-shrink:0}
+#kd-about .co-photo small{display:block;color:#9ebcf9;line-height:1.45;margin:.45em 0 0;font-size:.87em}
+#kd-about .co-panel p{font-size:.97em}
+#kd-about .co-info{padding:1.25em 1.5em;margin-top:1.5em;border-radius:0 16px 16px 0;border-left:3px solid #598fff;background:linear-gradient(95deg,#172448,#11182d82);font-size:.95em;color:#d8e1f7}
+#kd-about .co-info a{display:inline-block;margin-top:.7em}
+#kd-about .co-list{list-style:none;padding:0;display:grid;gap:.87em;color:#c5cfe3;margin:1.45em 0 0}
+#kd-about .co-list li{position:relative;padding-left:2.1em}
+#kd-about .co-list li:before{content:'✓';position:absolute;left:0;top:.12em;border-radius:50%;font-weight:600;font-size:.85em;color:#98baff;background:#1a2851;width:1.48em;text-align:center;line-height:1.48}
+#kd-about .co-list strong{color:#f4f8ff}
+#kd-about .co-tags b{color:#a5bde6;font-size:.75em;text-transform:uppercase;letter-spacing:.13em;display:block;margin-bottom:1.4em}
+#kd-about .co-tags div{display:flex;gap:.6em;flex-wrap:wrap}
+#kd-about .co-tags span{font-size:.91em;border-radius:2em;padding:.43em .93em;background:#d6e5ff0a;border:1px solid #cfe3ff36;color:#dce7ff}
+#kd-about .co dl{padding:0;margin:0;font-size:.99em}
+#kd-about .co dl div{display:grid;grid-template-columns:36% 1fr;gap:1em;padding:1.05em 1.5em}
+#kd-about .co dl div+div{border-top:1px solid #96b5fe25}
+#kd-about .co dt{color:#acbbd7}
+#kd-about .co dd{margin:0;color:#e9f0ff;overflow-wrap:anywhere;line-height:1.53}
+#kd-about .co .ka-action{margin-top:1.7em;font-size:1em}
+@media(max-width:850px){#kd-about .co-pair{grid-template-columns:1fr}#kd-about .co-panel{border-radius:18px}#kd-about .co dl div{grid-template-columns:1fr;gap:.25em;padding:1em 1.14em}#kd-about .co dt{font-size:.87em}#kd-about .co-photo img{width:78px}}
+@media(max-width:410px){#kd-about .co-photo{gap:12px}#kd-about .co-photo img{width:66px}#kd-about .co-info{padding:1em}#kd-about .co h3{font-size:20px}}
+</style>
+<div class="co">
+ <div class="ka-label">КОМДИР AI &nbsp;×&nbsp; IT NIKA</div>
+ <h1>О <span>компании</span></h1>
+ <p class="co-intro">Мы строим и автоматизируем отделы продаж. Вместе с собственником и руководителем отдела разбираем, где теряются клиенты, настраиваем работу в CRM и учим команду доводить сделки до оплаты.</p>
+ <div class="co-nav"><a href="#founders">Команда ↓</a><a href="#company-contacts">Контакты ↓</a><a href="#company-details">Реквизиты ↓</a></div>
+ <div class="co-block" id="founders">
+  <h2>Кто создал КОМДИР AI</h2>
+  <div class="co-pair">
+   <div class="co-panel"><div class="co-photo"><img src="/kd-cb590ee4b0/pavel.png" width="160" height="160" alt="Павел Гутарев"><div><h3>Павел Гутарев</h3><small>Сооснователь КОМДИР AI<br>Управление продажами</small></div></div>
+    <p>17 лет в продажах, более 7 лет в управлении командами. Помогает собственнику и РОПу разложить план по выручке на сделки, звонки и встречи. Ведёт внедрение как наставник Академии.</p>
+    <div class="co-nav"><a href="tel:+79397551007">+7 939 755-10-07</a><a href="https://t.me/PAVELGUT63" target="_blank" rel="noopener">Telegram <svg class="icon" style="display:inline-block;width:1em;height:1em;vertical-align:-.16em" aria-hidden="true"><use href="#up"/></svg></a></div>
+   </div>
+   <div class="co-panel"><div class="co-photo"><img src="/kd-cb590ee4b0/nika.png" width="160" height="160" alt="Ника Такниашвили"><div><h3>Ника Такниашвили</h3><small>Сооснователь КОМДИР AI<br>CRM и автоматизация</small></div></div>
+    <p>Руководит студией автоматизации IT NIKA. Вместе с командой настраивает воронки, связывает CRM с телефонией и 1С, автоматизирует расчёты и подготовку документов по сделке.</p>
+    <div class="co-nav"><a href="tel:+79033017046">+7 903 301-70-46</a><a href="https://t.me/itnika" target="_blank" rel="noopener">Telegram <svg class="icon" style="display:inline-block;width:1em;height:1em;vertical-align:-.16em" aria-hidden="true"><use href="#up"/></svg></a></div>
+   </div>
+  </div>
+ </div>
+ <div class="co-block">
+  <h2>Студия автоматизации <span>IT NIKA</span></h2>
+  <p>Студия работает на рынке 8 лет и имеет статус платинового партнёра Битрикс24. По данным нашей команды, IT NIKA входит в топ-10 партнёров Битрикс24 в России по размеру абонентской базы и продажам лицензий.</p>
+  <div class="co-info">В 2025 году IT NIKA заняла <strong>1-е место</strong> в Приволжском федеральном округе по коробочной версии Битрикс24 и <strong>2-е место</strong> по облачной.<br><a href="https://www.bitrix24.ru/partners/partner/6142615/" target="_blank" rel="noopener">Профиль студии на сайте Битрикс24 <svg class="icon" style="display:inline-block;width:1em;height:1em;vertical-align:-.16em" aria-hidden="true"><use href="#up"/></svg></a></div>
+ </div>
+ <div class="co-block">
+  <h2>Наш продукт — <span>КОМДИР AI</span></h2>
+  <p>КОМДИР AI — помощник руководителя отдела продаж. В начале месяца РОП согласует с владельцем план по выручке или прибыли. Система рассчитывает, сколько лидов, предложений и договоров понадобится команде.</p>
+  <p>Каждое утро РОП видит, где отстаёт отдел. Например, менеджер провёл все запланированные встречи, но не отправил расчёт трём покупателям. Руководитель открывает эти сделки, даёт поручения и проверяет результат.</p>
+  <div class="co-nav"><a href="/?page=product">О продукте →</a><a href="/#demo">Как это работает →</a><a href="/?page=academy">Академия КОМДИР AI →</a></div>
+ </div>
+ <div class="co-block"><h2>Чем мы занимаемся</h2>
+  <ul class="co-list">
+   <li><strong>Проводим диагностику.</strong> Изучаем сделки и звонки, замеряем, сколько времени менеджеры тратят на продажи, документы и сопровождение заказов.</li>
+   <li><strong>Выстраиваем работу отдела.</strong> Распределяем обязанности, описываем этапы воронки, вводим планёрки и показатели для каждой роли.</li>
+   <li><strong>Автоматизируем продажи.</strong> Подключаем каналы заявок, настраиваем расчёт КП, договоры и напоминания о следующем контакте.</li>
+   <li><strong>Обучаем команду.</strong> Подбираем материалы Академии под ваш продукт, разбираем переговоры и помогаем новичкам провести первые сделки.</li>
+  </ul>
+ </div>
+ <div class="co-block"><h2>Технологии и интеграции</h2>
+  <div class="co-pair">
+   <div class="co-panel co-tags"><b>CRM и учёт</b><div><span>Битрикс24</span><span>amoCRM</span><span>1С</span></div></div>
+   <div class="co-panel co-tags"><b>Обращения клиентов</b><div><span>Телефония</span><span>Почта</span><span>Мессенджеры</span><span>Формы сайта</span></div></div>
+   <div class="co-panel co-tags"><b>Аналитика и ИИ</b><div><span>Анализ звонков</span><span>Прогноз оплат</span><span>План и факт</span><span>ABC и RFM</span></div></div>
+   <div class="co-panel co-tags"><b>Работа со сделкой</b><div><span>Калькуляторы КП</span><span>Шаблоны договоров</span><span>Подсказки менеджеру</span></div></div>
+  </div>
+ </div>
+ <div class="co-block" id="company-contacts"><h2>Контакты и адрес офиса</h2>
+  <dl class="co-panel">
+   <div><dt>КОМДИР AI</dt><dd><a href="tel:+79397551007">+7 939 755-10-07</a><br><a href="mailto:pavel.gut63@gmail.com">pavel.gut63@gmail.com</a></dd></div>
+   <div><dt>Офис IT NIKA</dt><dd>Самара, ул. Ново-Садовая, 160Л, к. 1<br><a href="https://yandex.ru/maps/51/samara/?text=Самара%20Ново-Садовая%20160Л%20к1" rel="noopener" target="_blank">Показать на карте <svg class="icon" style="display:inline-block;width:1em;height:1em;vertical-align:-.16em" aria-hidden="true"><use href="#up"/></svg></a></dd></div>
+   <div><dt>Телефоны студии</dt><dd><a href="tel:+78006005870">8 800 600-58-70</a><br><a href="tel:+79033011637">+7 903 301-16-37</a></dd></div>
+   <div><dt>Почта и сайт IT NIKA</dt><dd><a href="mailto:info@it-nika.ru">info@it-nika.ru</a><br><a href="https://it-nika.ru/" rel="noopener" target="_blank">it-nika.ru <svg class="icon" style="display:inline-block;width:1em;height:1em;vertical-align:-.16em" aria-hidden="true"><use href="#up"/></svg></a></dd></div>
+  </dl>
+ </div>
+ <div class="co-block" id="company-details"><h2>Реквизиты</h2>
+  <dl class="co-panel">
+   <div><dt>Полное наименование</dt><dd>Индивидуальный предприниматель Гутарев Павел Григорьевич</dd></div>
+   <div><dt>Сокращённое наименование</dt><dd>ИП Гутарев П. Г.</dd></div>
+   <div><dt>ИНН</dt><dd>631704348987</dd></div>
+   <div><dt>ОГРНИП</dt><dd>325632700126622</dd></div>
+   <div><dt>Основной код ОКВЭД</dt><dd>70.22 — Консультирование по вопросам коммерческой деятельности и управления</dd></div>
+  </dl>
+ </div>
+ <div class="co-block"><h2>Как формируется стоимость</h2>
+  <p>Цена зависит от размера отдела, количества воронок, необходимых интеграций и формата работы с наставником. Оставьте заявку. Мы свяжемся с вами, уточним задачи и подготовим расчёт для вашей компании.</p>
+  <button type="button" class="ka-action" data-inquiry="estimate">Узнать цену →</button>
+ </div>
+</div>
+</template>
 <template id="ka-template"><style>
 #kd-about{background:radial-gradient(ellipse 52% 650px at 79% 245px,#192a6b80,transparent 90%),#080b17;color:#f8faff;font-family:Arial,Helvetica,sans-serif;isolation:isolate;overflow:clip;line-height:1.45;letter-spacing:-.012em;font-size:clamp(16px,1.22vw,21px)}
 #kd-about .ka-width{width:min(88%,1460px);margin:auto}
@@ -855,6 +965,11 @@ header .bar nav a{white-space:nowrap}
 <script>
 if(document.documentElement.classList.contains('kd-product')){
  document.body.append(document.getElementById('ka-template').content);
+ if(kdView==='company'){
+  document.querySelector('#kd-about [role=main]').replaceChildren(document.getElementById('company-template').content);
+  const cta=document.querySelector('.ka-head [data-apply]');
+  cta.outerHTML='<a class="ka-action" href="#company-contacts">Связаться ↓</a>';
+ }
  if(kdView==='academy'){
   const main=document.querySelector('#kd-about [role=main]');
   main.replaceChildren(document.getElementById('school-template').content);
@@ -1663,6 +1778,8 @@ choose('month');
  document.querySelector('.kd-links [data-view="list"]')?.remove();
  const how=document.querySelector('nav [data-how]');
  document.querySelector('.kd-links')?.prepend(how.cloneNode(true),source.cloneNode(true));
+ const aboutLink=document.querySelector('.bar nav a[href="/?page=company"]');
+ document.querySelector('.kd-links a[href="/?page=product"]')?.after(aboutLink.cloneNode(true));
  document.addEventListener('click',e=>{
   if(!e.target.closest('[data-how]'))return;
   e.preventDefault();
@@ -1675,6 +1792,14 @@ choose('month');
  document.addEventListener('click',event=>{
   if(!event.target.closest('[data-view="menu"]'))return;
   document.querySelector('dialog .body [data-view="list"]')?.remove();
+  const crm=document.querySelector('dialog .body [data-view="crm"]');
+  if(crm){
+   const company=aboutLink.cloneNode(true);
+   company.className='item';
+   const arrow=crm.querySelector('svg');
+   if(arrow)company.append(arrow.cloneNode(true));
+   crm.replaceWith(company);
+  }
   const first=document.querySelector('dialog .body .item');
   if(!first || first.parentNode.querySelector('a[href="/?page=product"]'))return;
   const link=source.cloneNode(true);
