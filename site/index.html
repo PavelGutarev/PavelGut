@@ -1337,14 +1337,14 @@ root.innerHTML = `
  .wrap .links:has(:only-child){display:flex}
  .wrap .links button:only-child{padding-inline:15px}
  dialog[open]{display:flex;flex-direction:column;height:98dvh;max-height:98dvh;max-width:98vw}
- dialog .top{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr repeat(3,1fr);height:auto;grid-template-rows:auto 44px;gap:6px 5px;padding:8px;align-items:center}
+ dialog .top{display:grid;grid-template-columns:1.24fr .65fr .64fr 1.25fr 1fr 1fr 1.25fr;height:auto;grid-template-rows:auto 44px;gap:6px 5px;padding:8px;align-items:center}
  dialog .top strong{grid-row:1;grid-column:1/7;font-size:15px;line-height:1.25;padding-left:4px}
  dialog .top #close{grid-row:1;grid-column:7}
  dialog .top button{width:100%;min-width:0}
  dialog .top #fit{min-width:0;font-size:14px}
- dialog .top :is([data-step],#minus,#plus,#fit){grid-row:2}
- dialog .top #minus{grid-column:5}
- dialog .top #fit{grid-column:6}
+ dialog .top :is([data-step],#minus,#plus,#fit){grid-row:2}dialog .top [data-step="1"]{grid-column:2/4}
+ dialog .top #minus{grid-column:4}
+ dialog .top #fit{grid-column:5/7;font-size:13px} dialog .top #fit:after{content:"Целиком";font-size:11px;color:#c6d9fc}
  dialog .top #plus{grid-column:7}
  dialog .top span{display:none}
  dialog .pane{flex:1;min-height:0}
@@ -1701,6 +1701,8 @@ function scale(){
  big.style.width=Math.floor(w)+'px';big.style.height=Math.floor(w*1200/2048)+'px';
  big.firstElementChild.style.transform='scale('+w/2048+')';
  q('#fit').textContent=Math.round(100*zoom)+'%';
+ q('#fit').setAttribute('aria-label','Показать весь отчёт');
+ q('#fit').title='Показать весь отчёт';
  q('#minus').disabled=zoom<=1;q('#plus').disabled=zoom>=6;
 }
 function choose(k){
@@ -1727,7 +1729,12 @@ function choose(k){
 function enlarge(){
  if(!dialog.open)dialog.showModal();
  big.innerHTML=shot.innerHTML;big.setAttribute('aria-label',screens[key][1]);big.setAttribute('role','img');
- zoom=1;scale();pane.scrollTo(0,0);
+ const portrait=pane.clientWidth<720&&pane.clientHeight>pane.clientWidth;
+ const mapScreen=key==='strategy'||key==='geo'||key==='zones';
+ zoom=portrait&&!mapScreen?Math.max(1.6,Math.min(4.6,pane.clientHeight*2048/(1200*pane.clientWidth))):1;
+ scale();
+ const side=key==='deal' ? .58 : .13;
+ pane.scrollTo(zoom>1 ? Math.floor(big.clientWidth*side) : 0,0);
 }
 function adjust(factor){
  const cx=(pane.scrollLeft+pane.clientWidth/2)/big.offsetWidth,cy=(pane.scrollTop+pane.clientHeight/2)/big.offsetHeight;
