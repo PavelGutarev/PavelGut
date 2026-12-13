@@ -2,6 +2,7 @@
 .site .try-now{margin:0 auto 2em}
 .site .intro,.site .problem-title{position:relative;pointer-events:none}
 .site .intro h1,.site .intro p{pointer-events:auto}
+.site .intro h1{color:#173761}
 .hero-scenario{display:block;position:absolute;right:0;top:0;width:40vw;height:28vw;overflow:hidden;text-align:left;font-size:1vw;color:#08274d;opacity:.94;mask-image:linear-gradient(to bottom,#000 0%,#000 47%,transparent 100%),linear-gradient(to right,transparent,#000 20%);mask-composite:intersect}
 .sc-frame{background:linear-gradient(110deg,#f1f8ff,#c9e2fa);position:absolute;inset:11% 3% -19% 2%;display:grid;grid-template-columns:22% 1fr;transform:perspective(63em) rotateY(-16deg) rotateZ(-5deg) skewX(-6deg);border-radius:1em;overflow:hidden;box-shadow:0 .3em 2em #0564aa35;transition:transform .4s;line-height:1.2;letter-spacing:-.025em}
 .hero-scenario:is(:hover,:focus-visible){opacity:1;mask-image:linear-gradient(to bottom,#000 64%,transparent)}
