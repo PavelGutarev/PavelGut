@@ -419,6 +419,35 @@ if(document.documentElement.classList.contains('kd-product')){
  if (document.getElementById('kd-about')) return;
  const topics = [
   {
+   art:9, problem:'На план не хватает сделок', caption:'КОМДИР AI · План-факт по сделкам',
+   risks:[
+    ['Пустая воронка','Менеджер дожимает те же сделки. Даже если все оплатят, план не выполнить.','План и факт','КОМДИР AI покажет, сколько сделок категорий А и Б нужно добавить в воронку.',0],
+    ['Нет новых клиентов','РОП учит менеджера закрывать сделки. А за неделю тот не нашёл ни одного клиента.','Поиск клиентов','Система покажет, сколько нужно новых лидов и кому из базы позвонить сегодня.',1]
+   ],
+   headline:'Хватит ли сделок, чтобы выполнить план?',
+   summary:'Менеджер снова звонит тем, кто уже получил предложение. РОП разбирает с ним возражения. Но даже если все эти клиенты оплатят заказ, денег до плана не хватит. КОМДИР AI показывает нехватку сделок по категориям.',
+   sampleTitle:'Пример · План и факт мебельной фабрики',
+   plan:[
+    ['Категория А','План — 8 сделок, в работе — 5. Не хватает 3 сделок.'],
+    ['Категория Б','План — 12 сделок, в работе — 7. Не хватает 5 сделок.'],
+    ['На сегодня','Менеджеру нужно найти новые проекты и связаться с салонами, которым пора пополнить запасы. РОП проверит, сколько новых сделок категорий А и Б появилось в воронке.']
+   ],
+   result:'Теперь РОП видит, где нужен разбор переговоров, а где команде пора заняться поиском клиентов.',
+   group:0, screen:'pay', label:'Открыть прогноз поступлений'
+  },
+  {
+   art:6, problem:'Покупатель не дозвонился', caption:'КОМДИР AI · Контроль звонков',
+   risks:[
+    ['Пропущенный звонок','Покупатель хотел записаться на показ. К вечеру ему так и не перезвонили.','Контроль звонков','КОМДИР AI напомнит менеджеру о звонке и покажет РОПу просрочку.',0],
+    ['Нет контакта','Менеджер набрал номер один раз. Клиент не ответил, а задачу уже закрыли.','Повторный контакт','КОМДИР AI выделит заявки без разговора и подскажет, кому позвонить ещё раз.',1]
+   ],
+   headline:'С кем из покупателей так и не поговорили?',
+   summary:'КОМДИР AI сопоставляет входящие обращения, попытки дозвона и состоявшиеся разговоры. Менеджер видит, кто всё ещё ждёт ответа.',
+   example:'Покупатель позвонил в салон насчёт замера кухни. Менеджер перезвонил во время совещания клиента и не дозвонился. Система выделит эту заявку для повторного звонка.',
+   result:'На планёрке РОП видит обращения без ответа, назначает ответственных и проверяет, с кем команда установила контакт.',
+   group:4, screen:'quality', label:'Открыть проверку CRM'
+  },
+  {
    art:8, problem:'Ручная работа съедает время', caption:'КОМДИР AI · Свыше 50 калькуляторов',
    risks:[
     ['Ручной расчёт','Пока менеджер считает заказ вручную и собирает КП, клиент ждёт цену.','Автоматический расчёт','В КОМДИР AI свыше 50 видов калькуляторов. Итог расчёта сразу попадает в КП.',0],
@@ -500,6 +529,12 @@ if(document.documentElement.classList.contains('kd-product')){
   }
  ];
  const detail = more.onclick;
+ const updateOverlay=statusOverlay;
+ statusOverlay=function(){
+  updateOverlay();
+  const t=topics.find(topic=>topic.art===data[active].art);
+  if(t)more.setAttribute('aria-label','Подробнее — '+t.problem);
+ };
  for (const topic of topics) {
   const idx=data.findIndex(row=>row.art===topic.art);
   if(idx<0)continue;
@@ -551,6 +586,84 @@ if(document.documentElement.classList.contains('kd-product')){
   modal.scrollTop=0;
   $('.close').focus({preventScroll:true});
  };
+
+ // The public service catalogue retains its original indices and links.
+ const order = data.map((row,i)=>i).filter(i=>data[i].art!==7);
+ cards.forEach((card,i)=>{if(!order.includes(i))card.remove()});
+ const count=order.length;
+ const mod=i=>((i%count)+count)%count;
+ const wrap=v=>v-count*Math.floor(v/count+.5);
+ const idxAt=slot=>order[mod(-Math.round(slot))];
+ $('.progress > span:last-child').textContent=String(count);
+render = function(){
+ const {view,w,phone,span,pitch,sideWidth}=geom;
+ const half=span/(2*pitch),k=phone?.046:.037, focal=3.45*w;
+ for(let rank=0;rank<count;rank++){
+  const i=order[rank];
+  const b=cards[i],d=wrap(rank+pos),a=Math.abs(d);
+  const front=i===active?zoom:0;
+  // Make room on both sides as the selected panel grows in place.
+  const center=d*pitch+(i===active?0:Math.sign(d)*zoom*(w-span)/2);
+  const hidden=Math.abs(center)>view/2+span*.57;
+  if(b.hidden!==hidden)b.hidden=hidden;
+  if(hidden)continue;
+  const layoutWidth=b.classList.contains('live')?w:sideWidth;
+  const hL=1+k*(d*d-2*half*d),hR=1+k*(d*d+2*half*d);
+  const skew=(hR-hL)/(hR+hL)*(1-front);
+  const width=span+(w-span)*front;
+  const height=(2*hL*hR/(hL+hR))*(1-front)/1.30+front;
+  const angle=Math.atan(2*skew*focal/(width*(1-skew*skew)));
+  const sx=width*(1-skew*skew)/(layoutWidth*Math.cos(angle));
+  const x=center-width*skew*.5;
+  b.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(3)+'px,0,0) perspective('+focal+'px) rotateY('+(-angle).toFixed(6)+'rad) scale('+sx.toFixed(6)+','+height.toFixed(6)+')';
+  const slot=Math.round(d),layer=front>0?10:7-Math.round(a);
+  if(b.dataset.d!==String(slot))b.dataset.d=slot;
+  if(+b.style.zIndex!==layer)b.style.zIndex=layer;
+ }
+};
+focusCard = function(slot){
+ const former=cards[active];
+ const keyboard=former===document.activeElement&&former.matches(':focus-visible');
+ former.tabIndex=-1;former.classList.remove('live');
+ active=idxAt(slot);elapsed=0;example=0;
+ const b=cards[active];b.classList.add('live');b.tabIndex=0;
+ cards.forEach((card,j)=>card.setAttribute('aria-pressed',j===active));
+ statusOverlay();hideNote(!!journey);
+ const page=mod(Math.round(slot)+2)+1;
+ prog.textContent=String(page).padStart(2,'0');bar.style.width=page/count*100+'%';
+ if(keyboard)b.focus({preventScroll:true});
+};
+settle = function(target){
+ if(catalogueIndex!==null){
+  const rank=order.indexOf(catalogueIndex);
+  if(rank<0)return;
+  target=-rank;
+ }
+ pos=mod(target);zoom=1;journey=null;
+ if(active!==idxAt(pos)||!cards[active].classList.contains('live'))focusCard(pos);
+ hideNote(false);render();
+};
+chooseCard = function(i){
+ pinCard();
+ // Use the signed distance on the visible arc, including across the last/first seam.
+ const offset=wrap(order.indexOf(i)+pos);
+ if(Math.abs(offset)<.0001&&!journey){
+  elapsed=0;statusOverlay();hideNote(false);wake();return
+ }
+ go(pos-offset)
+};
+
+ // A jump from the service catalogue uses the service ID, not its new position.
+ const openSection=selectSection;
+ let catalogueIndex=null;
+ selectSection=function(idx,...args){
+  catalogueIndex=idx;
+  try{return openSection(idx,...args)}
+  finally{catalogueIndex=null}
+ };
+ data.find(row=>row.art===7).problem='Передача заказа в производство';
+ focusCard(0);
+ render();
 })();
 </script>
 </body></html>
