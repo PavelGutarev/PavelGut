@@ -337,7 +337,13 @@ body:has(.dv-pop[open]){overflow:hidden}
 <template id="school-template"><style>
 #kd-about .ac-cover{display:grid;grid-template-columns:1.26fr 1fr;gap:6%;align-items:center;padding:clamp(48px,6.3vw,115px) 0}
 #kd-about .ac-cover .ka-action{margin-top:1.6em}
-#kd-about .ac-cover h1{font-size:clamp(41px,5.25vw,90px)}
+#kd-about .ac-cover h1{font-size:clamp(41px,4.65vw,78px)}
+#kd-about .ac-intro h1 span{display:block}
+#kd-about .ac-intro p{font-size:clamp(16px,1.22vw,21px);line-height:1.5;text-wrap:pretty}
+#kd-about .ac-intro .ka-lead{width:100%;max-width:none;font-size:clamp(19px,1.62vw,28px);line-height:1.32}
+#kd-about .ac-intro .ka-lead strong{font-weight:700}
+@media(min-width:941px){#kd-about .ac-cover{grid-template-columns:1.43fr 1fr;gap:5%;padding:clamp(42px,4.3vw,75px) 0 clamp(60px,6.3vw,110px)}}
+@media(max-width:600px){#kd-about .ac-intro .ka-action{display:flex;justify-content:center;min-height:48px}}
 #kd-about .ac-stat{position:relative;background:linear-gradient(130deg,#283fa878,#14234660),repeating-linear-gradient(90deg,transparent 0 55px,#7297ff13 55px 56px),repeating-linear-gradient(0deg,transparent 0 55px,#7297ff13 55px 56px);border:1px solid #6f98fa66;border-radius:26px;padding:9%;box-shadow:0 40px 90px #02103561}
 #kd-about .ac-stat b{display:block;color:white;font-size:clamp(58px,7vw,125px);line-height:1.1;letter-spacing:-.07em}
 #kd-about .ac-stat p{margin:0 0 1.5em;color:#d0defe}
@@ -498,21 +504,82 @@ body:has(.dv-pop[open]){overflow:hidden}
 }
 @media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-stat{padding:6%}}
 @media(max-width:560px){#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
-#kd-about .wd-case{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:5%;margin-top:1.6em}
-#kd-about .wd-story h3{line-height:1.16;font-size:clamp(23px,2.1vw,36px);letter-spacing:-.03em}
-#kd-about .wd-story p{font-size:1.05em;line-height:1.5;margin-top:.85em}
-#kd-about .wd-story strong{color:#f4f8ff}
-#kd-about .wd-viz{background:linear-gradient(120deg,#172446,#10172a);border:1px solid #364a70;border-radius:22px;padding:clamp(19px,2.1vw,33px)}
-#kd-about .wd-bar{--accent:#ffba76}
-#kd-about .wd-bar+.wd-bar{margin-top:1.1em;--accent:#6acaff}
-#kd-about .wd-bar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.24}
-#kd-about .wd-bar b{color:var(--accent);font-size:clamp(26px,2.1vw,40px);letter-spacing:-.045em}
-#kd-about .wd-bar i{display:block;width:100%;height:8px;margin:.45em 0 .28em;background:#344563;border-radius:8px}
-#kd-about .wd-bar i:after{display:block;content:'';height:100%;width:var(--pct);background:var(--accent);border-radius:8px}
-#kd-about .wd-bar small{font-size:.87em;color:#bbcae7}
-#kd-about .wd-viz .ac-read{display:flex;align-items:center;justify-content:center;gap:10px;color:#e5f1ff;background:#28457c;border:1px solid #5276b4;border-radius:99px;min-height:44px;font-weight:bold;font-size:.95em;padding:.7em 1.15em;margin-top:1.4em}
-#kd-about .wd-viz .ac-read:hover{background:#275bc6}
-#kd-about #workday p.wd-end{margin-top:1.4em;max-width:96ch;color:#aabbd9;font-size:.91em}
+#kd-about #workday>p strong{color:#f3f7ff}
+#kd-about .ac-fig{margin:1.55em 0 0}
+#kd-about .ac-fig figcaption{font-size:.94em;color:#bbc8e2;max-width:90ch;margin-top:1.1em;line-height:1.55}
+#kd-about .ac-paper{padding:clamp(22px,2.1vw,36px);border-radius:20px;background:#fff;color:#152e46;font-size:clamp(15px,1.08vw,18px);letter-spacing:0;color-scheme:light}
+#kd-about .ac-report-head{padding-bottom:1.18em;border-bottom:1px solid #d6e0e9}
+#kd-about .ac-report-head strong{display:block;color:#10243d;font-size:clamp(24px,2.35vw,40px);line-height:1.12;letter-spacing:-.04em}
+#kd-about .ac-paper small{display:block;color:#455e75;line-height:1.4;margin-top:.4em;font-size:1em}
+#kd-about .ac-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:1.2em}
+#kd-about .ac-scenario{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;min-width:0}
+#kd-about .ac-scenario[hidden],#kd-about .ac-switch{display:none}
+#kd-about .ac-result{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.12;margin-bottom:.5em}
+#kd-about .ac-result b{font-size:clamp(24px,1.85vw,33px);letter-spacing:-.04em}
+#kd-about .ac-result strong{font-size:clamp(36px,3vw,52px);letter-spacing:-.055em;color:#047051}
+#kd-about #ac-actual .ac-result strong{color:#ac500c}
+#kd-about .ac-role{font-size:1.15em;line-height:1.25;letter-spacing:-.02em}
+#kd-about .ac-scenario small{font-size:.95em;margin:.2em 0 1.18em}
+#kd-about .ac-sheet{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#f0f5fa;color:#122c42;font:clamp(14px,1vw,16px)/1.34 Arial,Helvetica,sans-serif}
+#kd-about .ac-sheet>strong,#kd-about .ac-all{display:flex;justify-content:space-between;align-items:center;gap:8px;color:white;background:#163653;font-size:1.12em;padding:.7em .83em}
+#kd-about .ac-sheet>strong span{font-size:.9em;color:#d4e5f7;white-space:nowrap;font-variant-numeric:tabular-nums}
+#kd-about .ac-sheet table{width:100%;border-collapse:collapse;flex:1;font:inherit;color:inherit}
+#kd-about .ac-sheet :is(td,th){text-align:left;padding:.48em .62em;vertical-align:top}
+#kd-about .ac-sheet th{background:#e5edf6;font-size:.92em;color:#314960}
+#kd-about .ac-sheet td{background:var(--tint,#f0f4f8);border-top:2px solid #fff}
+#kd-about .ac-sheet :is(td,th):not(:last-child){white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;width:1%}
+#kd-about .ac-sheet :is(td,th):nth-child(2){text-align:center}
+#kd-about .ac-paper [data-kind=s]{--tint:#e1f4ec;--swatch:#159269}
+#kd-about .ac-paper [data-kind=x]{--tint:#ffe6e0;--swatch:#ec7563}
+#kd-about .ac-paper [data-kind=p]{--tint:#fff2d6;--swatch:#eeb340}
+#kd-about .ac-paper [data-kind=d]{--tint:#e8f1ff;--swatch:#588ddd}
+#kd-about .ac-sheet [data-kind=x] td:nth-child(2){color:#9e342b}
+#kd-about .ac-all{background:#e3edf6;color:#163653;font-size:1em;border-top:2px solid #fff;font-weight:bold}
+#kd-about #ac-plan .ac-all{background:#d7eee6;color:#075941}
+#kd-about .ac-totals{display:flex;align-items:center;justify-content:space-between;gap:8%;padding:.85em 1em;color:#173850}
+#kd-about .ac-totals dl{flex:1;margin:0}
+#kd-about .ac-totals dl>div{display:flex;align-items:center;gap:.45em;padding:.17em 0}
+#kd-about .ac-totals dt{margin-right:auto;display:flex;align-items:center;gap:.5em}
+#kd-about .ac-totals dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;min-width:3em;font-weight:600}
+#kd-about .ac-totals dt:before{content:'';width:.7em;height:.7em;background:var(--swatch);border-radius:2px}
+#kd-about .ac-pie{display:block;width:22%;max-width:6.7em;aspect-ratio:1;border-radius:50%;background:conic-gradient(#159269 0 40.24%,#ec7563 40.24% 76.87%,#eeb340 76.87% 90.84%,#588ddd 90.84%)}
+#kd-about .ac-read{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;color:white;background:#184fc6;padding:.85em .55em;font-weight:bold}
+#kd-about .ac-read:hover{background:#103d9e}
+#kd-about .ac-paper button:focus-visible{outline:3px solid #508bff;outline-offset:-4px}
+#kd-about .ac-note{margin-top:1em;line-height:1.47}
+#kd-about .ac-paper .ac-basis{font-size:.88em;border-top:1px solid #d6e0e9;padding-top:1em;margin-top:1.35em}
+@media(max-width:999px){
+ #kd-about .ac-compare{grid-template-columns:minmax(0,1fr);margin-top:1em}
+ #kd-about .ac-scenario{display:block}
+ #kd-about .ac-report-head{border:0;padding:0}
+ #kd-about .ac-result{display:none}
+ #kd-about .ac-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:1em}
+ #kd-about .ac-switch button{font-weight:bold;padding:.7em .3em;font-size:1em;color:#334c66;background:#f1f5fb;border-radius:10px;display:grid;align-content:center;justify-items:center;line-height:1.25;border:1px solid #dae3ef}
+ #kd-about .ac-switch b{display:block;font-size:1.7em;color:#a64800;margin-top:.1em;letter-spacing:-.04em}
+ #kd-about .ac-switch button+button b{color:#046346}
+ #kd-about .ac-switch button[aria-pressed=true]{border-color:#2664dc;background:#e8f1ff;box-shadow:inset 0 0 0 1px #2664dc;color:#113e8c}
+ #kd-about .ac-sheet{font-size:15px}
+}
+@media(max-width:650px){
+ #kd-about .ac-fig{margin-top:20px}
+ #kd-about .ac-paper{padding:17px 13px;border-radius:15px}
+ #kd-about .ac-report-head strong{font-size:clamp(21px,5.75vw,26px)}
+ #kd-about .ac-report-head small{font-size:14px}
+ #kd-about .ac-switch button{font-size:clamp(12px,3.55vw,15px)}
+ #kd-about .ac-sheet table,#kd-about .ac-sheet tbody{display:block}
+ #kd-about .ac-sheet thead{display:none}
+ #kd-about .ac-sheet tr{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;background:var(--tint,#f0f4f8);padding:10px 12px;border-top:2px solid white}
+ #kd-about .ac-sheet td{padding:0;border:0;line-height:1.4}
+ #kd-about .ac-sheet td:not(:last-child){width:auto;font-size:14px}
+ #kd-about .ac-sheet td:last-child{width:100%}
+ #kd-about .ac-sheet td:nth-child(2):after{content:' мин'}
+ #kd-about .ac-sheet>strong,#kd-about .ac-all{font-size:14px;padding:12px 10px}
+ #kd-about .ac-sheet>strong span{font-size:13px}
+ #kd-about .ac-read{font-size:14px}
+ #kd-about .ac-totals{font-size:14px;padding:.65em}
+ #kd-about .ac-totals dd{min-width:2.6em}
+ #kd-about .ac-pie{display:none}
+}
 #kd-about .ac-log{position:fixed;inset:0;width:min(976px,96vw);height:auto;max-height:92dvh;max-width:none;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border-radius:18px;border:1px solid #445b87;background:#10172b;color:#dfebff;font-size:16px;line-height:1.42;scrollbar-color:#496086 #10172b}
 #kd-about .ac-log::backdrop{background:#040919dc}
 #kd-about .ac-log .wd-head{position:sticky;top:0;background:#142143;z-index:1;padding:14px 20px;box-shadow:0 6px 12px #070d1d24}
@@ -534,12 +601,6 @@ body:has(.dv-pop[open]){overflow:hidden}
 #kd-about .ac-log td:nth-child(3){color:var(--accent);font-size:.92em}
 body:has(.ac-log[open]){overflow:hidden}
 @media(max-width:800px){
- #kd-about .wd-case{grid-template-columns:100%;gap:19px;margin-top:1.25em}
- #kd-about .wd-story p{font-size:16px;margin-top:.62em}
- #kd-about .wd-viz{border-radius:17px}
- #kd-about .wd-viz .ac-read{width:100%;margin-top:1.05em}
- #kd-about .wd-bar+.wd-bar{margin-top:.95em}
- #kd-about .wd-bar small,#kd-about #workday p.wd-end{font-size:14px}
  #kd-about .ac-log{font-size:15px}
  #kd-about .ac-log :is(table,tbody){display:block}
  #kd-about .ac-log caption{display:block;padding:14px}
@@ -554,33 +615,67 @@ body:has(.ac-log[open]){overflow:hidden}
 }
 </style>
 <div class="ac-cover">
- <div><div class="ka-label">Мы продажники</div>
- <h1>Академия<br><span>КОМДИР AI</span></h1>
- <p class="ka-lead">Учимся строить отдел продаж на сделках вашей компании.</p>
- <p>Вместе с руководителем распределяем роли, настраиваем воронку и учим команду доводить сделки до оплаты. В Академии у каждого шага есть задание, образец и понятный результат.</p>
+ <div class="ac-intro">
+ <h1>Академия <span>КОМДИР AI</span></h1>
+ <p class="ka-lead"><strong>Выстраиваем систему продаж в вашей компании, используя 16 лет практического опыта и технологии из десятков отраслей бизнеса.</strong></p>
+ <p>Мы строили отделы продаж и увеличивали прибыль компаний в строительстве, производстве мебели, продажах оборудования, медицине, IT, сфере услуг, лизинге, оптовой торговле, производстве строительных материалов, металлообработке, продаже спецтехники, автомобильном бизнесе</p>
+ <p>Лучшие технологии, инструменты и наработки из реализованных проектов мы адаптируем под специфику вашего бизнеса и вместе с вашей командой внедряем в ежедневную работу.</p>
  <a href="#program" class="ka-action">Посмотреть программу ↓</a></div>
  <div class="ac-stat"><b>1 800+</b><p>рабочих материалов из разных отраслей</p><em>Презентации, прайсы и калькуляторы КП</em><em>Сценарии продаж и стандарты работы</em><em>Воронки и инструменты для Битрикс24</em><em>Отчёты и планы адаптации новичков</em></div>
 </div>
 <div class="ac-part" id="workday">
  <div class="ka-label">Практикум Академии</div>
- <h2>Сколько времени остаётся <span>на продажи?</span></h2>
- <div class="wd-case">
-  <div class="wd-story">
-   <h3>Клиент ждал звонка 68 минут</h3>
-   <p>В 09:04 пришла заявка на 24 стола. Менеджер искал машину для отгрузки шкафов, уточнял сроки в цехе и согласовывал доставку. В 10:12 он перезвонил. Покупатель уже получил расчёт от конкурента.</p>
-   <p><strong>Что меняем.</strong> Машину ищет логист, готовность заказа проверяет мастер. Менеджер сразу звонит покупателю.</p>
+ <h2>Сколько времени менеджер <span>продаёт?</span></h2>
+ <p>В 09:04 пришла заявка на 24 стола. Менеджер перезвонил в 10:12. За эти <strong>68 минут</strong> он нашёл машину на погрузку, договорился с мастером о сборке четырёх шкафов и согласовал доставку с заказчиком. Покупатель столов уже получил расчёт у конкурента.</p>
+ <figure class="ac-fig">
+  <div class="ac-paper">
+   <div class="ac-report-head">
+    <strong>Рекомендация по структуре отдела продаж</strong>
+    <small>Фотография рабочего дня менеджера на мебельной фабрике. Учебный пример.</small>
+   </div>
+   <div class="ac-switch" role="group" aria-label="Как проходит рабочий день">
+    <button type="button" aria-controls="ac-actual" aria-pressed="true">Как есть<b>≈40%</b></button>
+    <button type="button" aria-controls="ac-plan" aria-pressed="false">Как должно быть<b>70%</b></button>
+   </div>
+   <div class="ac-compare">
+    <div id="ac-plan" class="ac-scenario">
+     <div class="ac-result"><b>Как должно быть</b><strong>70%</strong></div>
+     <b class="ac-role">МОП с фокусом на продажах</b>
+     <small>336 из 480 минут на звонки, консультации и переговоры.</small>
+     <div class="ac-sheet">
+      <strong>План дня <span>08:30–17:00</span></strong>
+      <table aria-label="Как должно быть. План рабочего дня"><thead><tr><th>Время</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
+      <div class="ac-all">На продажи до 15:00 <b>5 ч 36 мин</b></div>
+      <button type="button" class="ac-read" aria-haspopup="dialog" aria-controls="wd-second">Открыть план дня · 15 записей <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+     </div>
+     <div class="ac-note"><b>Как освободить время.</b> После предоплаты координатор ведёт заказ до отгрузки. Мастер подтверждает готовность, логист ищет машину. Менеджер отвечает на новые заявки и договаривается об оплате.</div>
+    </div>
+    <div id="ac-actual" class="ac-scenario">
+     <div class="ac-result"><b>Как есть</b><strong>≈40%</strong></div>
+     <b class="ac-role">Многозадачный МОП</b>
+     <small>167 из 415 минут на переговоры с покупателями и новые продажи.</small>
+     <div class="ac-sheet">
+      <strong>Утро менеджера <span>08:30–10:32</span></strong>
+      <table aria-label="Как есть. Хронометраж утра"><thead><tr><th>Время</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
+      <div class="ac-all">Итоги дня <b>415 рабочих минут</b></div>
+ <div class="ac-totals"><dl aria-label="Итоги дня за 415 рабочих минут">
+ <div data-kind="s"><dt>Продажи</dt><dd>167 мин</dd><dd>40%</dd></div>
+ <div data-kind="x"><dt>Сопровождение</dt><dd>152 мин</dd><dd>37%</dd></div>
+ <div data-kind="p"><dt>Подготовка</dt><dd>58 мин</dd><dd>14%</dd></div>
+ <div data-kind="d"><dt>Документы</dt><dd>38 мин</dd><dd>9%</dd></div>
+ </dl><span class="ac-pie" aria-hidden="true"></span></div>
+      <button type="button" class="ac-read" aria-haspopup="dialog" aria-controls="wd-first">Весь день по минутам · 32 записи <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+     </div>
+     <div class="ac-note"><b>2 часа 32 минуты</b> ушли на сопровождение проданных заказов. К концу дня менеджер так и не позвонил двум покупателям, которые обещали дать ответ по предложению.</div>
+    </div>
+   </div>
+   <small class="ac-basis">Долю времени на продажи считаем без перерывов. Звонки по сборке и доставке относятся к сопровождению заказа.</small>
   </div>
-  <div class="wd-viz">
-   <div class="wd-bar"><div><strong>Менеджер сам ведёт отгрузку</strong><b>40%</b></div><i style="--pct:40%"></i><small>167 из 415 минут на продажи</small></div>
-   <div class="wd-bar"><div><strong>План с поддержкой логиста</strong><b>70%</b></div><i style="--pct:70%"></i><small>336 из 480 минут на продажи</small></div>
-   <button type="button" class="ac-read ac-shortcut" aria-haspopup="dialog">Сравнить по минутам <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
-  </div>
- </div>
- <p class="wd-end">Пример мебельной фабрики. В Академии мы вместе с РОПом замеряем время до и после перераспределения задач.</p>
+  <figcaption>В Академии мы вместе с РОПом записываем рабочий день менеджера по минутам. Затем распределяем задачи между продавцом, производством и логистом, закрепляем ответственных в Битрикс24 и повторяем замер.</figcaption></figure>
  <dialog class="ac-log" aria-label="Рабочий день на мебельной фабрике">
  <div class="wd-head">
   <div><b>День менеджера</b><button type="button" class="wd-close" autofocus>Закрыть ×</button></div>
-  <div class="wd-pick" role="group" aria-label="Сценарий рабочего дня"><button type="button" aria-pressed="true" aria-controls="wd-first">С отгрузкой · 40%</button><button type="button" aria-pressed="false" aria-controls="wd-second">С логистом · 70%</button></div>
+  <div class="wd-pick" role="group" aria-label="Сценарий рабочего дня"><button type="button" aria-pressed="true" aria-controls="wd-first">Как есть · ≈40%</button><button type="button" aria-pressed="false" aria-controls="wd-second">Как должно быть · 70%</button></div>
  </div>
  <table id="wd-first"><caption>Смена с 08:30 до 16:46. 32 записи. Из 415 рабочих минут на продажи ушло 167, на сопровождение заказов — 152, на подготовку и документы — 96. Ещё 81 минута пришлась на перерывы.</caption>
  <thead><tr><th>Время</th><th>Мин.</th><th>Задача</th><th>Что делает менеджер</th></tr></thead><tbody>
@@ -1082,6 +1177,10 @@ if(document.documentElement.classList.contains('kd-product')){
   });
   labelZoom(false);drawPlan(true);drawBook();
   function focusAcademy(){
+   if(location.hash==='#workday'){
+    requestAnimationFrame(()=>main.querySelector('#workday').scrollIntoView({behavior:'instant',block:'start'}));
+    return;
+   }
    if(!['#library','#weeks'].includes(location.hash))return;
    openMode(location.hash==='#library'?'library':'plan');
    if(location.hash==='#library'){search.value='';filterBooks();book=0;drawBook()}
@@ -1099,7 +1198,34 @@ if(document.documentElement.classList.contains('kd-product')){
    log.scrollTop=0;
   }
   modes.forEach((b,i)=>b.onclick=()=>showDay(i));
-  main.querySelector('.ac-read').onclick=()=>{log.showModal();showDay(0)};
+  // Build the two inline schedules from the full time logs, so each entry has one source.
+  const day=main.querySelector('#workday');
+  const switchers=[...day.querySelectorAll('.ac-switch button')];
+  const narrow=window.matchMedia('(max-width: 999px)');
+  function compareDays(){
+   switchers.forEach(b=>{
+    day.querySelector('#'+b.getAttribute('aria-controls')).hidden=narrow.matches && b.getAttribute('aria-pressed')!=='true';
+   });
+  }
+  switchers.forEach(b=>b.onclick=()=>{
+   switchers.forEach(tab=>tab.setAttribute('aria-pressed',String(tab===b)));
+   compareDays();
+  });
+  narrow.addEventListener('change',compareDays);
+  compareDays();
+  for(const trigger of day.querySelectorAll('.ac-read')){
+   const source=log.querySelector('#'+trigger.getAttribute('aria-controls'));
+   const inline=trigger.closest('.ac-sheet').querySelector('tbody');
+   const entries=Array.from(source.tBodies[0].rows);
+   const actual=source.id==='wd-first';
+   for(const entry of actual?entries.slice(0,9):entries){
+    const row=entry.cloneNode(true);
+    row.cells[0].title=row.cells[2].textContent;
+    row.deleteCell(2);
+    inline.append(row);
+   }
+   trigger.onclick=()=>{showDay(actual?0:1);log.showModal();log.scrollTop=0};
+  }
   log.querySelector('.wd-close').onclick=()=>log.close();
  }
  if(kdView==='developers'){
