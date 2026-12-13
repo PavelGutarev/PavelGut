@@ -28,7 +28,7 @@ html.kd-product body>:not(#kd-about):not(svg):not(dialog){display:none!important
 </style>
 <script>
 const kdView=new URLSearchParams(location.search).get('page');
-if(['product','developers','academy','company'].includes(kdView)){
+if(['product','developers','academy','company','trial'].includes(kdView)){
  document.documentElement.classList.add('kd-product');
  document.title='Что такое КОМДИР AI? — О продукте';
  document.querySelector('meta[name=theme-color]').content='#080b17';
@@ -47,6 +47,10 @@ if(['product','developers','academy','company'].includes(kdView)){
  if(kdView==='company'){
   document.title='О компании — КОМДИР AI и IT NIKA';
   document.querySelector('meta[name=description]').content='Павел Гутарев и Ника Такниашвили о построении и автоматизации отдела продаж. Команда КОМДИР AI, студия IT NIKA, контакты, адрес офиса в Самаре и реквизиты.';
+ }
+ if(kdView==='trial'){
+  document.title='Бесплатный тест-драйв и демо КОМДИР AI';
+  document.querySelector('meta[name=description]').content='Посмотрите КОМДИР AI на демо или проверьте на своих сделках бесплатно в течение 14 дней.';
  }
  document.head.append(link);
 }
@@ -117,8 +121,10 @@ dialog .body .kd-builders.item{border-radius:11px;padding-left:10px;padding-righ
 <div class="intro">
 <h1><span>Выведем ваш отдел продаж</span> <span><b>на 100%</b> <b>выполнения плана</b></span> <span>с помощью AI</span></h1>
 <p>Внедрим систему управления продажами, которая выявляет потери выручки, прогнозирует поступление денег и ежедневно направляет команду на выполнение плана.</p>
-
-
+<div class="first-steps" aria-label="Знакомство с КОМДИР AI">
+ <a class="first-test" href="/?page=trial">Тест-драйв <span>14 дней бесплатно</span></a>
+ <a class="first-demo" href="/?page=trial&amp;format=demo">Записаться на демо <span aria-hidden="true"><svg class="icon"><use href="#up"/></svg></span></a>
+</div>
 </div>
 </main>
 <h2 class="problem-title" id="problem-title">Что мешает выполнить план продаж?</h2>
@@ -206,28 +212,6 @@ dialog .body .kd-builders.item{border-radius:11px;padding-left:10px;padding-righ
 <button type="button" class="show-experience" aria-controls="experience-nika experience-pavel" aria-expanded="false">Опыт экспертов</button>
 </div>
 </section>
-<section class="flow block" id="flow">
-<h2>Как проверить<br>прогноз оплаты</h2>
-<p class="lead">Битрикс24 хранит историю переговоров. КОМДИР AI показывает руководителю, где нужна его помощь. Посмотрите, как это работает на примере продажи квартиры.</p>
-<div class="tabs steps"><button>Заявка</button><button>Бронь</button><button>Сигнал РОПу</button><button>Прогноз оплат</button></div>
-<div class="story" aria-live="polite"></div>
-</section>
-<section class="block" id="tools">
-<h2>С чего начать</h2>
-<p class="lead">Вместе разбираем одну зависшую сделку и определяем, где нужны изменения в работе команды, а где поможет автоматизация.</p>
-<div class="products">
-<article id="department-audit"><div class="picture db"></div><small>Павел Гутарев и Ника Такниашвили</small><h3>Диагностика отдела</h3><p>Разберём путь клиента от заявки до оплаты. Покажем, где застревают сделки и какие задачи можно снять с менеджеров.</p><button type="button" data-apply="audit" data-index="8">Записаться на диагностику <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></article>
-<article id="ai"><div class="picture funnel"></div><small>Подписка и настройка под ваш отдел</small><h3>КОМДИР AI</h3><p>Сделок много, а прогноз оплат приходится собирать вручную? Настроим план дня для менеджеров и сигналы для руководителя.</p><button data-view="ai">Выбрать отрасль <svg class="icon" style="display:inline-block;vertical-align:middle" aria-hidden="true"><use href="#up"/></svg></button></article>
-</div>
-<button class="all" data-view="list">Все 12 ситуаций <svg class="icon"><use href="#next"/></svg></button>
-</section>
-<section class="block calc">
-<div><small>Проверка прогноза</small><h2>Сколько денег под вопросом?</h2><p>Сравните сумму, которую команда включила в план на неделю, с суммой счетов, по которым клиенты подтвердили срок оплаты.</p></div>
-<div class="calculator">
-<label>Прогноз на неделю, ₽<input type="number" min="0" max="999999999999" step="any" value="12000000" id="plan" inputmode="decimal"></label>
-<label>Клиенты подтвердили, ₽<input type="number" min="0" max="999999999999" step="any" value="8400000" id="confirmed" inputmode="decimal"></label>
-<div class="meter"><div></div></div><output aria-live="polite"></output>
-</div></section>
 <section class="block faq" id="faq" tabindex="-1" aria-label="Частые вопросы"></section>
 </div>
 <section class="end"></section>
@@ -512,112 +496,62 @@ body:has(.dv-pop[open]){overflow:hidden}
  #kd-about .ap-modal{padding:0 6px 6px}
  #kd-about .ap-place{scroll-margin-top:76px}
 }
-#kd-about .ac-fig{margin:2em 0 0}
-#kd-about .ac-fig figcaption{font-size:.91em;color:#b9c9e6;max-width:86ch;margin-top:1em}
-#kd-about .ac-paper{border-radius:16px;background:white;color:#1a2934;font-family:Georgia,'Times New Roman',serif;padding:2%;font-size:min(1.34vw,22px);line-height:1.32;letter-spacing:0}
-#kd-about .ac-paper>strong{font-size:2.2em;line-height:1.08;display:block;margin-bottom:.5em;color:#0a0a0a}
-#kd-about .ac-compare{display:grid;grid-template-columns:1fr 1fr;gap:3%;margin:1em 0;font-size:.96em}
-#kd-about .ac-compare>div>b{display:block;font-size:1.32em;color:#173850}
-#kd-about .ac-compare>div>strong{font:bold 2em Arial;display:block;color:#006c53;margin:.25em 0 .11em}
-#kd-about .ac-compare>div+div>strong{color:#a75302}
-#kd-about .ac-compare>div>small{font: .85em Arial;display:block;min-height:2.7em}
-#kd-about .ac-sheet{min-height:34em;font:normal .55em/1.2 Arial,sans-serif;margin:0 0 1.25em;display:flex;flex-direction:column;background:#e8eef5;overflow:hidden;color:#0f2239}
-#kd-about .ac-sheet>strong,#kd-about .ac-sheet>div{background:#142c46;color:white;padding:.37em .65em;font-weight:bold}
-#kd-about .ac-sheet>strong{font-size:1.25em}
-#kd-about .ac-sheet>div{display:flex;justify-content:space-around;align-items:center;background:#12634d;font-size:1.16em;padding:.7em}
-#kd-about .ac-sheet table{width:100%;font:inherit;border-collapse:collapse;flex:1}
-#kd-about .ac-sheet :is(td,th){text-align:left;padding:.21em .35em}
-#kd-about .ac-sheet thead{background:#18344c;color:white}
-#kd-about .ac-sheet tr td{background:#e0f3e8}
-#kd-about .ac-sheet tr:is(:first-child,:nth-child(6),:last-child) td{background:#e4ebf3}
-#kd-about .ac-sheet tr:nth-child(n+10) td{background:#ffefd1}
-#kd-about .ac-sheet>div:last-child{background:#e4f2eb;color:#174e3c;font-size:1em}
-#kd-about .ac-paper>small{color:#43586d}
-#kd-about .ac-enlarge{display:inline-flex;font-weight:bold;color:#a8c7ff;padding:.8em 0}
-#kd-about .ac-view{padding:0;margin:auto;background:#111c3a;width:97vw;height:94dvh;max-width:none;max-height:none;overflow:auto;border:none;position:fixed;inset:0}
-#kd-about .ac-view::backdrop{background:#050a1bdc}
-#kd-about .ac-view>button{background:#162755;color:white;display:block;position:sticky;top:0;left:0;padding:14px 24px;z-index:2;border-radius:10px}
-#kd-about .ac-view .ac-paper{width:max(1550px,100%);font-size:max(23px,1.48vw)}
-@media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-stat{padding:6%}#kd-about .ac-compare{grid-template-columns:1fr;gap:24px}#kd-about .ac-paper{padding:4%;font-size:clamp(14px,2.4vw,20px)}#kd-about .ac-paper>strong{font-size:1.75em}#kd-about .ac-view .ac-compare{grid-template-columns:1fr 1fr}#kd-about .ac-sheet{font-size:2.45vw;min-height:34em}#kd-about .ac-view .ac-sheet{font-size:.55em}}
-@media(max-width:560px){#kd-about .ac-sheet{font-size:1vw}#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
-@media(min-width:561px) and (max-width:940px){#kd-about .ac-sheet{font-size:1vw}}
-#kd-about .ac-compare{gap:2.6%;grid-template-columns:repeat(2,minmax(0,1fr))}
-#kd-about .ac-compare>div{display:flex;flex-direction:column;min-width:0}
-#kd-about .ac-compare>div>small{line-height:1.35;min-height:3.5em}
-#kd-about .ac-sheet{min-height:0;font:normal clamp(13px,1vw,16px)/1.32 Arial,sans-serif;flex:1;margin:0 0 1.1em;background:#f1f5f9}
-#kd-about .ac-sheet table{font-variant-numeric:tabular-nums}
-#kd-about .ac-sheet :is(th,td){padding:.43em .5em}
-#kd-about .ac-sheet tr+tr td{border-top:1px solid #fff}
-#kd-about .ac-sheet>div{font-size:1em;justify-content:space-between}
-#kd-about .ac-sheet.ac-right>strong{background:#7f3b12}
-#kd-about .ac-right tr[data-kind] td,#kd-about .ac-log tr[data-kind] td{background:var(--tint)}
-#kd-about .ac-right td:first-child,#kd-about .ac-right td:nth-child(2){font-weight:bold;vertical-align:top}
-#kd-about .ac-right :is(td,th):nth-child(2){text-align:center}
-#kd-about .ac-right tr[data-kind=x] td:nth-child(2){color:#9e252c}
-#kd-about .ac-right>div.ac-totals{display:flex;align-items:center;justify-content:space-between;gap:7%;padding:.85em 1em;color:#173850;background:#f1f5f9}
-#kd-about .ac-totals dl{flex:1;margin:0}
-#kd-about .ac-totals dl>div{display:flex;align-items:center;gap:.45em;padding:.2em 0}
-#kd-about .ac-totals dt{margin-right:auto;display:flex;align-items:center;gap:.5em}
-#kd-about .ac-totals dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;min-width:3em}
-#kd-about .ac-totals dt:before{content:'';width:.7em;height:.7em;background:var(--swatch);border-radius:2px}
-#kd-about .ac-pie{display:block;width:22%;max-width:7.3em;aspect-ratio:1;border-radius:50%;background:conic-gradient(#21956c 0 40.24%,#ed6668 40.24% 76.87%,#efb644 76.87% 90.84%,#6a99d1 90.84%)}
-#kd-about [data-kind=s]{--tint:#e0f3e8;--swatch:#21956c}
-#kd-about [data-kind=x]{--tint:#ffe3e1;--swatch:#ed6668}
-#kd-about [data-kind=p]{--tint:#fff1cf;--swatch:#efb644}
-#kd-about [data-kind=d]{--tint:#e1eefa;--swatch:#6a99d1}
-#kd-about [data-kind=b]{--tint:#f0f3f6;--swatch:#a7b9cc}
-#kd-about .ac-read{padding:.85em .55em;background:#184fc6;color:white;font-size:1.07em;font-weight:700;min-height:44px}
-#kd-about .ac-read:hover{background:#123d9c}
-#kd-about .ac-read:focus-visible{outline:3px solid #b2d8ff;outline-offset:-4px}
-#kd-about .ac-log{position:fixed;inset:0;width:min(990px,96vw);height:auto;max-height:92dvh;max-width:none;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:0;border-radius:16px;background:white;color:#142a40;font:16px/1.45 Arial,sans-serif}
-#kd-about .ac-log::backdrop{background:#050a1bdc}
-#kd-about .ac-log>div{background:#142c46;color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;position:sticky;top:0;z-index:1}
-#kd-about .ac-log>div b{font-size:1.16em}
-#kd-about .ac-log button{white-space:nowrap;border:1px solid #8396ad;border-radius:8px;padding:8px 12px;color:white}
-#kd-about .ac-log table{width:100%;border-collapse:collapse;line-height:1.45;font:inherit}
-#kd-about .ac-log caption{text-align:left;padding:16px 20px;color:#364f6a}
-#kd-about .ac-log :is(td,th){padding:12px 16px;text-align:left;vertical-align:top;border-bottom:2px solid white}
-#kd-about .ac-log th{background:#e2ebf5}
+@media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-stat{padding:6%}}
+@media(max-width:560px){#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
+#kd-about .wd-case{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:5%;margin-top:1.6em}
+#kd-about .wd-story h3{line-height:1.16;font-size:clamp(23px,2.1vw,36px);letter-spacing:-.03em}
+#kd-about .wd-story p{font-size:1.05em;line-height:1.5;margin-top:.85em}
+#kd-about .wd-story strong{color:#f4f8ff}
+#kd-about .wd-viz{background:linear-gradient(120deg,#172446,#10172a);border:1px solid #364a70;border-radius:22px;padding:clamp(19px,2.1vw,33px)}
+#kd-about .wd-bar{--accent:#ffba76}
+#kd-about .wd-bar+.wd-bar{margin-top:1.1em;--accent:#6acaff}
+#kd-about .wd-bar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.24}
+#kd-about .wd-bar b{color:var(--accent);font-size:clamp(26px,2.1vw,40px);letter-spacing:-.045em}
+#kd-about .wd-bar i{display:block;width:100%;height:8px;margin:.45em 0 .28em;background:#344563;border-radius:8px}
+#kd-about .wd-bar i:after{display:block;content:'';height:100%;width:var(--pct);background:var(--accent);border-radius:8px}
+#kd-about .wd-bar small{font-size:.87em;color:#bbcae7}
+#kd-about .wd-viz .ac-read{display:flex;align-items:center;justify-content:center;gap:10px;color:#e5f1ff;background:#28457c;border:1px solid #5276b4;border-radius:99px;min-height:44px;font-weight:bold;font-size:.95em;padding:.7em 1.15em;margin-top:1.4em}
+#kd-about .wd-viz .ac-read:hover{background:#275bc6}
+#kd-about #workday p.wd-end{margin-top:1.4em;max-width:96ch;color:#aabbd9;font-size:.91em}
+#kd-about .ac-log{position:fixed;inset:0;width:min(976px,96vw);height:auto;max-height:92dvh;max-width:none;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border-radius:18px;border:1px solid #445b87;background:#10172b;color:#dfebff;font-size:16px;line-height:1.42;scrollbar-color:#496086 #10172b}
+#kd-about .ac-log::backdrop{background:#040919dc}
+#kd-about .ac-log .wd-head{position:sticky;top:0;background:#142143;z-index:1;padding:14px 20px;box-shadow:0 6px 12px #070d1d24}
+#kd-about .wd-head>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#kd-about .wd-head b{font-size:1.2em;line-height:1.1}
+#kd-about .wd-head .wd-close{padding:.5em .8em;border:1px solid #758cad;color:white;border-radius:24px;min-height:42px;white-space:nowrap}
+#kd-about .wd-head .wd-pick{justify-content:flex-start;margin-top:12px}
+#kd-about .wd-pick button{border:1px solid #5b7297;border-radius:12px;background:#172746;color:#c6d9fc;padding:.6em 1em;text-align:center;min-height:44px}
+#kd-about .wd-pick button[aria-pressed=true]{color:white;background:#235ae7;border-color:#76aaff}
+#kd-about .ac-log table[hidden]{display:none}
+#kd-about .ac-log table{width:100%;border-collapse:collapse;font:inherit;color:inherit}
+#kd-about .ac-log caption{text-align:left;padding:16px 20px;color:#b8c9e6}
+#kd-about .ac-log :is(td,th){padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #344463;line-height:1.45}
+#kd-about .ac-log th{background:#1b2b4a;color:#d4e5ff}
+#kd-about .ac-log tr{--accent:#b4c6e7}
+#kd-about .ac-log tr[data-kind=s]{--accent:#73dec0}
+#kd-about .ac-log tr[data-kind=x]{--accent:#ffba76;background:#cf75140a}
 #kd-about .ac-log td:not(:last-child){white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
-#kd-about .ac-log td:nth-child(3){font-size:.92em}
-#kd-about .ac-view .ac-sheet{font-size:clamp(16px,1.15vw,19px)}
-@media(max-width:1100px){
- #kd-about .ac-fig .ac-compare{grid-template-columns:1fr;gap:2em}
- #kd-about .ac-fig .ac-paper{font-size:clamp(16px,2.1vw,21px)}
- #kd-about .ac-fig .ac-compare>div>small{min-height:0;margin-bottom:1em}
- #kd-about .ac-fig .ac-sheet{font-size:clamp(14px,1.8vw,16px)}
-}
-@media(max-width:750px){
+#kd-about .ac-log td:nth-child(3){color:var(--accent);font-size:.92em}
+body:has(.ac-log[open]){overflow:hidden}
+@media(max-width:800px){
+ #kd-about .wd-case{grid-template-columns:100%;gap:19px;margin-top:1.25em}
+ #kd-about .wd-story p{font-size:16px;margin-top:.62em}
+ #kd-about .wd-viz{border-radius:17px}
+ #kd-about .wd-viz .ac-read{width:100%;margin-top:1.05em}
+ #kd-about .wd-bar+.wd-bar{margin-top:.95em}
+ #kd-about .wd-bar small,#kd-about #workday p.wd-end{font-size:14px}
  #kd-about .ac-log{font-size:15px}
  #kd-about .ac-log :is(table,tbody){display:block}
- #kd-about .ac-log caption{display:block;padding:12px}
+ #kd-about .ac-log caption{display:block;padding:14px}
  #kd-about .ac-log thead{display:none}
- #kd-about .ac-log tr{display:flex;flex-wrap:wrap;background:var(--tint);padding:11px 12px;border-bottom:2px solid white;gap:5px 12px}
+ #kd-about .ac-log tr{display:flex;flex-wrap:wrap;padding:14px;border-bottom:1px solid #344463;gap:5px 12px}
  #kd-about .ac-log td{padding:0;border:none}
  #kd-about .ac-log td:nth-child(2):after{content:' мин'}
  #kd-about .ac-log td:last-child{width:100%}
- #kd-about .ac-log>div{padding:10px 12px}
- #kd-about .ac-log>div b{font-size:1em}
- #kd-about .ac-log button{padding:8px}
+ #kd-about .ac-log .wd-head{padding:10px 12px}
+ #kd-about .wd-head .wd-pick{align-items:stretch;gap:6px}
+ #kd-about .wd-pick button{flex:1;padding:.42em .22em;line-height:1.23;font-size:14px}
 }
-@media(max-width:600px){
- #kd-about .ac-fig .ac-sheet table,#kd-about .ac-fig .ac-sheet tbody{display:block}
- #kd-about .ac-fig .ac-sheet thead{display:none}
- #kd-about .ac-fig .ac-sheet tr{display:grid;grid-template-columns:auto auto 1fr;border-bottom:2px solid white}
- #kd-about .ac-fig .ac-sheet td{padding:.22em .55em;border:none;font-weight:bold}
- #kd-about .ac-fig .ac-sheet td:last-child{grid-column:1/-1;font-weight:400;padding-bottom:.55em}
- #kd-about .ac-fig .ac-sheet td:nth-last-child(2):after{content:' мин'}
- #kd-about .ac-fig .ac-sheet:not(.ac-right) td:nth-child(2):before{content:'– ';margin-left:-1em}
- #kd-about .ac-fig .ac-right tr{grid-template-columns:auto 1fr}
- #kd-about .ac-fig .ac-right td:nth-child(2){text-align:left}
- #kd-about .ac-fig .ac-totals{gap:0;padding:.6em}
- #kd-about .ac-fig .ac-pie{display:none}
-}
-#kd-about .ac-right>div.ac-all{background:#e1ebf6;color:#173850;padding:.6em 1em}
-#kd-about .ac-log>div b span{display:inline-block;font-size:.92em;color:#bedaff;white-space:nowrap;margin-left:.4em}
-#kd-about .ac-read.ac-shortcut{background:none;color:#a8c7ff;font-size:1em;padding:.9em 0 0}
-#kd-about .ac-read.ac-shortcut:hover{text-decoration:underline}
-@media(max-width:600px){#kd-about .ac-log>div b span{display:block;margin-left:0}}
 </style>
 <div class="ac-cover">
  <div><div class="ka-label">Мы продажники</div>
@@ -629,37 +563,26 @@ body:has(.dv-pop[open]){overflow:hidden}
 </div>
 <div class="ac-part" id="workday">
  <div class="ka-label">Практикум Академии</div>
- <h2>Сколько времени менеджер <span>продаёт?</span></h2>
- <p>В 09:04 с сайта пришла заявка на 24 стола. Менеджер перезвонил в 10:12. За эти 68 минут он нашёл машину, договорился с цехом о сборке и согласовал с клиентом доставку уже проданных шкафов. А покупатель столов успел получить расчёт у конкурента.</p>
- <button class="ac-read ac-shortcut" aria-haspopup="dialog">Посмотреть хронометраж смены →</button>
- <figure class="ac-fig"><div class="ac-paper">
- <strong>Рекомендация по структуре отдела продаж</strong>
- Учебный пример мебельной фабрики. Сравните, как проходит день, когда у продавца есть помощники и когда он сам отвечает за отгрузку.
- <div class="ac-compare">
- <div><b>МОП с фокусом на продажах</b><strong>70%</strong><small>336 из 480 минут на звонки, консультации и переговоры до 15:00.</small>
- <div class="ac-sheet"><strong>Фото дня менеджера по продажам</strong>
- <div><span>70% на продажи</span><span>336 минут</span><span>До 15:00 · звонки и переговоры</span></div>
- <table><thead><tr><th>Начало</th><th>Конец</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody><tr><td>08:30</td><td>08:54</td><td>24</td><td>Выбрать приоритетные сделки и составить план</td></tr><tr><td>08:54</td><td>09:30</td><td>36</td><td>Ответить на заявки и назначить следующий шаг</td></tr><tr><td>09:30</td><td>10:30</td><td>60</td><td>Обсудить с закупщиками отправленные предложения и договориться о встречах</td></tr><tr><td>10:30</td><td>11:30</td><td>60</td><td>Позвонить компаниям, которые открывают новые офисы, и выйти на закупщиков</td></tr><tr><td>11:30</td><td>12:30</td><td>60</td><td>Подобрать мебель под планировку и согласовать с клиентом комплектацию</td></tr><tr><td>12:30</td><td>13:00</td><td>30</td><td>Обед</td></tr><tr><td>13:00</td><td>13:50</td><td>50</td><td>Обсудить предложение и ответить на вопросы</td></tr><tr><td>13:50</td><td>14:30</td><td>40</td><td>Связаться с клиентами, отложившими решение</td></tr><tr><td>14:30</td><td>15:00</td><td>30</td><td>Согласовать с покупателями условия договора и дату предоплаты</td></tr><tr><td>15:00</td><td>15:30</td><td>30</td><td>Проверить предоплаты и передать подтверждённые заказы координатору</td></tr><tr><td>15:30</td><td>15:50</td><td>20</td><td>Сверить с координатором изменения в заказах</td></tr><tr><td>15:50</td><td>16:10</td><td>20</td><td>Обработать почту и чаты</td></tr><tr><td>16:10</td><td>16:30</td><td>20</td><td>Проверить спецификации перед отправкой в производство</td></tr><tr><td>16:30</td><td>16:40</td><td>10</td><td>Подтвердить время замеров на завтра</td></tr><tr><td>16:40</td><td>17:00</td><td>20</td><td>Проверить задачи и наметить приоритеты</td></tr></tbody></table>
- <div>План на день · 336 минут на продажи из 480 рабочих минут</div></div>
- <span><b>Как освободить время.</b> После предоплаты координатор ведёт заказ до отгрузки. Мастер подтверждает готовность, логист ищет машину. Менеджер отвечает на новые заявки и договаривается об оплате.</span></div>
- <div><b>Многозадачный МОП</b><strong>≈40%</strong><small>167 из 415 рабочих минут на переговоры с покупателями и новые продажи.</small>
- <div class="ac-sheet ac-right"><strong>Утро менеджера · 08:30–10:32</strong>
- <table aria-label="Хронометраж утра"><thead><tr><th>Начало</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody></tbody></table>
- <div class="ac-all">Итоги дня · 415 рабочих минут</div>
- <div class="ac-totals"><dl aria-label="Итоги дня за 415 рабочих минут">
- <div data-kind="s"><dt>Продажи</dt><dd>167 мин</dd><dd>40%</dd></div>
- <div data-kind="x"><dt>Сопровождение</dt><dd>152 мин</dd><dd>37%</dd></div>
- <div data-kind="p"><dt>Подготовка</dt><dd>58 мин</dd><dd>14%</dd></div>
- <div data-kind="d"><dt>Документы</dt><dd>38 мин</dd><dd>9%</dd></div>
- </dl><span class="ac-pie" aria-hidden="true"></span></div>
- <button type="button" class="ac-read" aria-haspopup="dialog">Весь день по минутам · 32 записи</button></div>
- <span><b>2 часа 32 минуты</b> ушли на сопровождение проданных заказов. К концу дня менеджер так и не позвонил двум покупателям, которые обещали сегодня дать ответ по предложению.</span></div>
- </div><small>В обеих колонках доля продаж рассчитана без перерывов. Звонки по сборке и доставке относятся к сопровождению заказа.</small></div>
- <button class="ac-enlarge">Увеличить таблицы ↗</button>
- <figcaption>В Академии мы вместе с РОПом записываем рабочий день менеджера по минутам. Затем распределяем задачи между продавцом, производством и логистом, закрепляем ответственных в Битрикс24 и повторяем замер.</figcaption></figure>
- <dialog class="ac-log" aria-label="Рабочий день менеджера на мебельной фабрике">
- <div><b>Многозадачный МОП <span>08:30–16:46</span></b><button type="button" autofocus>Закрыть ×</button></div>
- <table><caption>Учебный пример мебельной фабрики. Из 415 рабочих минут на продажи ушло 167, на сопровождение заказов — 152, на подготовку и документы — 96. Ещё 81 минута пришлась на перерывы.</caption>
+ <h2>Сколько времени остаётся <span>на продажи?</span></h2>
+ <div class="wd-case">
+  <div class="wd-story">
+   <h3>Клиент ждал звонка 68 минут</h3>
+   <p>В 09:04 пришла заявка на 24 стола. Менеджер искал машину для отгрузки шкафов, уточнял сроки в цехе и согласовывал доставку. В 10:12 он перезвонил. Покупатель уже получил расчёт от конкурента.</p>
+   <p><strong>Что меняем.</strong> Машину ищет логист, готовность заказа проверяет мастер. Менеджер сразу звонит покупателю.</p>
+  </div>
+  <div class="wd-viz">
+   <div class="wd-bar"><div><strong>Менеджер сам ведёт отгрузку</strong><b>40%</b></div><i style="--pct:40%"></i><small>167 из 415 минут на продажи</small></div>
+   <div class="wd-bar"><div><strong>План с поддержкой логиста</strong><b>70%</b></div><i style="--pct:70%"></i><small>336 из 480 минут на продажи</small></div>
+   <button type="button" class="ac-read ac-shortcut" aria-haspopup="dialog">Сравнить по минутам <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+  </div>
+ </div>
+ <p class="wd-end">Пример мебельной фабрики. В Академии мы вместе с РОПом замеряем время до и после перераспределения задач.</p>
+ <dialog class="ac-log" aria-label="Рабочий день на мебельной фабрике">
+ <div class="wd-head">
+  <div><b>День менеджера</b><button type="button" class="wd-close" autofocus>Закрыть ×</button></div>
+  <div class="wd-pick" role="group" aria-label="Сценарий рабочего дня"><button type="button" aria-pressed="true" aria-controls="wd-first">С отгрузкой · 40%</button><button type="button" aria-pressed="false" aria-controls="wd-second">С логистом · 70%</button></div>
+ </div>
+ <table id="wd-first"><caption>Смена с 08:30 до 16:46. 32 записи. Из 415 рабочих минут на продажи ушло 167, на сопровождение заказов — 152, на подготовку и документы — 96. Ещё 81 минута пришлась на перерывы.</caption>
  <thead><tr><th>Время</th><th>Мин.</th><th>Задача</th><th>Что делает менеджер</th></tr></thead><tbody>
  <tr data-kind="p"><td>08:30–08:40</td><td>10</td><td>Подготовка</td><td>Открывает CRM. Отмечает три предложения, по которым покупатели обещали дать ответ сегодня.</td></tr>
  <tr data-kind="s"><td>08:40–08:58</td><td>18</td><td>Продажи</td><td>Звонит закупщику по заказу на 40 стульев. Согласовывает ткань и обещает прислать счёт до обеда.</td></tr>
@@ -693,9 +616,25 @@ body:has(.dv-pop[open]){overflow:hidden}
  <tr data-kind="x"><td>16:00–16:19</td><td>19</td><td>Сопровождение</td><td>Водитель стоит у соседних ворот. Менеджер встречает его, проводит к рампе, сверяет с кладовщиком все 20 шкафов и сообщает клиенту время выезда.</td></tr>
  <tr data-kind="s"><td>16:19–16:31</td><td>12</td><td>Продажи</td><td>Возвращается к покупателю 24 столов. Уточняет, остались ли вопросы по договору, и договаривается созвониться завтра после согласования с директором.</td></tr>
  <tr data-kind="p"><td>16:31–16:46</td><td>15</td><td>Подготовка</td><td>Заносит в CRM итоги звонков. Переносит на завтра два звонка по вчерашним предложениям, до которых сегодня так и не дошёл.</td></tr>
- </tbody></table></dialog>
- <dialog class="ac-view" aria-label="Сравнение рабочего дня менеджеров"><button>Закрыть ×</button></dialog>
- </div>
+ </tbody></table>
+ <table id="wd-second" hidden><caption>План с 08:30 до 17:00. На продажи отводим 336 из 480 рабочих минут. После 15:00 менеджер передаёт оплаченные заказы координатору и работает с документами.</caption><thead><tr><th>Время</th><th>Мин.</th><th>Задача</th><th>Что делает менеджер</th></tr></thead><tbody><tr data-kind="p"><td>08:30–08:54</td><td>24</td><td>Подготовка</td><td>Выбрать приоритетные сделки и составить план</td></tr>
+<tr data-kind="s"><td>08:54–09:30</td><td>36</td><td>Продажи</td><td>Ответить на заявки и назначить следующий шаг</td></tr>
+<tr data-kind="s"><td>09:30–10:30</td><td>60</td><td>Продажи</td><td>Обсудить с закупщиками отправленные предложения и договориться о встречах</td></tr>
+<tr data-kind="s"><td>10:30–11:30</td><td>60</td><td>Продажи</td><td>Позвонить компаниям, которые открывают новые офисы, и выйти на закупщиков</td></tr>
+<tr data-kind="s"><td>11:30–12:30</td><td>60</td><td>Продажи</td><td>Подобрать мебель под планировку и согласовать с клиентом комплектацию</td></tr>
+<tr data-kind="b"><td>12:30–13:00</td><td>30</td><td>Перерыв</td><td>Обед</td></tr>
+<tr data-kind="s"><td>13:00–13:50</td><td>50</td><td>Продажи</td><td>Обсудить предложение и ответить на вопросы</td></tr>
+<tr data-kind="s"><td>13:50–14:30</td><td>40</td><td>Продажи</td><td>Связаться с клиентами, отложившими решение</td></tr>
+<tr data-kind="s"><td>14:30–15:00</td><td>30</td><td>Продажи</td><td>Согласовать с покупателями условия договора и дату предоплаты</td></tr>
+<tr data-kind="d"><td>15:00–15:30</td><td>30</td><td>Другие задачи</td><td>Проверить предоплаты и передать подтверждённые заказы координатору</td></tr>
+<tr data-kind="d"><td>15:30–15:50</td><td>20</td><td>Другие задачи</td><td>Сверить с координатором изменения в заказах</td></tr>
+<tr data-kind="d"><td>15:50–16:10</td><td>20</td><td>Другие задачи</td><td>Обработать почту и чаты</td></tr>
+<tr data-kind="d"><td>16:10–16:30</td><td>20</td><td>Другие задачи</td><td>Проверить спецификации перед отправкой в производство</td></tr>
+<tr data-kind="d"><td>16:30–16:40</td><td>10</td><td>Другие задачи</td><td>Подтвердить время замеров на завтра</td></tr>
+<tr data-kind="d"><td>16:40–17:00</td><td>20</td><td>Другие задачи</td><td>Проверить задачи и наметить приоритеты</td></tr>
+</tbody></table>
+ </dialog>
+</div>
  <section class="ac-part" id="program" aria-labelledby="ap-title">
   <div class="ka-label">Академия КОМДИР AI</div>
   <div class="ap-intro">
@@ -1009,6 +948,10 @@ body:has(.dv-pop[open]){overflow:hidden}
 <script>
 if(document.documentElement.classList.contains('kd-product')){
  document.body.append(document.getElementById('ka-template').content);
+ if(kdView==='trial'){
+   document.querySelector('#kd-about [role=main]').replaceChildren();
+   document.querySelector('.ka-head [data-apply]').outerHTML='<a class="ka-action" href="/#demo">Как это работает?</a>';
+ }
  if(kdView==='company'){
   document.querySelector('#kd-about [role=main]').replaceChildren(document.getElementById('company-template').content);
   const cta=document.querySelector('.ka-head [data-apply]');
@@ -1146,22 +1089,18 @@ if(document.documentElement.classList.contains('kd-product')){
   }
   window.addEventListener('hashchange',focusAcademy);
   focusAcademy();
-  const big=main.querySelector('.ac-view');
   const log=main.querySelector('.ac-log');
-  const morning=main.querySelector('.ac-right tbody');
-  for(const entry of Array.from(log.querySelectorAll('tbody tr')).slice(0,9)){
-   const row=entry.cloneNode(true);
-   row.cells[0].textContent=row.cells[0].textContent.split('–')[0];
-   row.deleteCell(2);
-   morning.append(row);
+  const modes=[...log.querySelectorAll('.wd-pick button')];
+  function showDay(index){
+   modes.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===index));
+    log.querySelector('#'+b.getAttribute('aria-controls')).hidden=i!==index;
+   });
+   log.scrollTop=0;
   }
-  log.querySelector('button').onclick=()=>log.close();
-  main.addEventListener('click',event=>{
-   if(event.target.closest('.ac-read')){log.showModal();log.scrollTop=0;}
-  });
-  big.append(main.querySelector('.ac-paper').cloneNode(true));
-  main.querySelector('.ac-enlarge').onclick=()=>big.showModal();
-  big.querySelector('button').onclick=()=>big.close();
+  modes.forEach((b,i)=>b.onclick=()=>showDay(i));
+  main.querySelector('.ac-read').onclick=()=>{log.showModal();showDay(0)};
+  log.querySelector('.wd-close').onclick=()=>log.close();
  }
  if(kdView==='developers'){
   document.querySelector('#kd-about [role=main]').replaceChildren(document.getElementById('dev-template').content);
@@ -1248,7 +1187,7 @@ if(document.documentElement.classList.contains('kd-product')){
  }
 }
 </script>
-<script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><style>
+<script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><div hidden id="legacy-controls"><div class="story"></div><input type="number" id="plan"><input type="number" id="confirmed"><div class="meter"><div></div></div><output></output></div><script src="/kd-cb590ee4b0/app.js"></script><script>document.getElementById('legacy-controls').remove()</script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><style>
 form.lead .pair label,form.lead .qualify label{margin:0}
 form.lead .kd-department{margin:18px 0 0;padding:13px 0 16px;min-width:0;border:0;border-bottom:1px solid #ffffff29}
 form.lead .kd-department legend{font-size:15px;line-height:1.4;padding:0;letter-spacing:0;font-weight:600;color:#e4edff}
@@ -1382,6 +1321,38 @@ root.innerHTML = `
 <style>
 #forward{color:#c4d9ff;background:#182d55;border:1px solid #5584e99c;padding:.74em 1.18em;border-radius:32px;margin-top:1.4em;font-size:clamp(14px,1.1vw,18px);font-weight:600;line-height:1.25}
 #forward:hover{background:#224594}
+@media(max-width:900px){
+ .wrap .links button,#forward,dialog .top button{min-height:44px}
+ .wrap .links button{text-align:center;line-height:1.18;font-size:14px;padding:.52em .73em}
+ .wrap .links{gap:6px}
+ .wrap .panel .desc{font-size:16px;margin-bottom:1.1em}
+ .wrap .toolbar b{font-size:13px;gap:4px;white-space:nowrap}
+ .wrap .toolbar .caption{overflow-wrap:anywhere;line-height:1.23}
+ .wrap #forward{width:100%;text-align:center}
+}
+@media(max-width:620px){
+ .wrap{padding:42px 0}
+ .wrap .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:1fr}
+ .wrap .links button{border-radius:11px;min-width:0;padding:7px 4px;overflow-wrap:anywhere;font-size:clamp(13px,3.55vw,15px)}
+ .wrap .links:has(:only-child){display:flex}
+ .wrap .links button:only-child{padding-inline:15px}
+ dialog[open]{display:flex;flex-direction:column;height:98dvh;max-height:98dvh;max-width:98vw}
+ dialog .top{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr repeat(3,1fr);height:auto;grid-template-rows:auto 44px;gap:6px 5px;padding:8px;align-items:center}
+ dialog .top strong{grid-row:1;grid-column:1/7;font-size:15px;line-height:1.25;padding-left:4px}
+ dialog .top #close{grid-row:1;grid-column:7}
+ dialog .top button{width:100%;min-width:0}
+ dialog .top #fit{min-width:0;font-size:14px}
+ dialog .top :is([data-step],#minus,#plus,#fit){grid-row:2}
+ dialog .top #minus{grid-column:5}
+ dialog .top #fit{grid-column:6}
+ dialog .top #plus{grid-column:7}
+ dialog .top span{display:none}
+ dialog .pane{flex:1;min-height:0}
+}
+@media(max-width:359px){
+ .wrap .links:has(:nth-child(3)){display:flex}
+ .wrap .links button{flex:1 1 43%;padding:8px}
+}
 #forward:focus-visible{outline:2px solid #86b1ff;outline-offset:3px}
 </style><div class="wrap">
   <h2>Как работает КОМДИР AI</h2>
@@ -1773,6 +1744,7 @@ root.addEventListener('click',e=>{
  if(b.dataset.k)choose(b.dataset.k);
  if(b.dataset.step)step(+b.dataset.step);
  if(b.id==='forward'&&q('.links').getBoundingClientRect().top<100){
+   if(innerWidth<=900){q('select').style.scrollMarginTop='76px';q('select').scrollIntoView({block:'start',behavior:'instant'});return}
    q('.links').style.scrollMarginTop='110px';
    q('.links').scrollIntoView({block:'start',behavior:'instant'});
  }
@@ -1799,19 +1771,21 @@ choose('month');
 })();
 
 </script>
-<script src="/kd-cb590ee4b0/cta.js"></script><script>(()=>{
+<script src="/kd-cb590ee4b0/cta.js"></script><script>document.querySelector('#security.kd-data')?.remove()</script><script>(()=>{
  const assistant=document.createElement('aside');
  assistant.className='help-pavel';
  assistant.setAttribute('aria-label','Связь с Павлом');
  assistant.hidden=true;
- assistant.innerHTML=`<button class="avatar" aria-label="Задать вопрос Павлу" aria-expanded="false" aria-controls="pavel-prompt"><img src="/kd-cb590ee4b0/pavel.png" alt=""></button>
+ assistant.innerHTML=`<button type="button" class="mobile-trial" data-apply="trial" data-index="-1">Бесплатный тест-драйв</button><button type="button" class="ask-pavel" aria-controls="pavel-prompt">Вопрос Павлу</button><button class="avatar" aria-label="Задать вопрос Павлу" aria-expanded="false" aria-controls="pavel-prompt"><img src="/kd-cb590ee4b0/pavel.png" alt=""></button>
  <div id="pavel-prompt" hidden><button class="fold" aria-label="Свернуть">×</button><strong>Павел Гутарев</strong><small>Сооснователь КОМДИР AI</small>
  <p>Чем помочь вашему отделу продаж?</p>
  <button data-apply="demo" data-index="-1">Записаться на онлайн-показ →</button>
- <button data-apply="trial" data-index="-1">Запросить демодоступ →</button>
+ <button data-apply="trial" data-index="-1">Бесплатный тест-драйв на 14 дней →</button>
  <button data-apply="meeting" data-index="-1">Разобрать сделку →</button></div>`;
  document.body.append(assistant);
  const prompt=assistant.querySelector('#pavel-prompt'),face=assistant.querySelector('.avatar');
+ const small=matchMedia('(max-width:760px)');
+ assistant.querySelector('.ask-pavel').onclick=()=>toggle(true);
  let shown=false,ready=false;
  function toggle(on){
   shown=true;prompt.hidden=!on;
@@ -1821,8 +1795,10 @@ choose('month');
   if(!prompt.hidden && scrollY<100)toggle(false);
   const bounds=document.querySelector('#demo').getBoundingClientRect();
   const school=document.querySelector("#academy").getBoundingClientRect();
-  assistant.hidden=(school.top<innerHeight&&school.bottom>0)||scrollY<innerHeight*.7||(innerWidth<800&&bounds.top<innerHeight&&bounds.bottom>0);
-  if(!assistant.hidden&&ready&&!shown&&document.visibilityState==='visible'&&
+  const hideOnPhone=small.matches&&(document.querySelector('.end').getBoundingClientRect().top<innerHeight||document.querySelector('#solution:not([hidden]) form:focus-within'));
+  assistant.hidden=!!hideOnPhone||(school.top<innerHeight&&school.bottom>0)||scrollY<innerHeight*.7||(innerWidth<800&&bounds.top<innerHeight&&bounds.bottom>0);
+  if(assistant.hidden&&!prompt.hidden)toggle(false);
+  if(!small.matches&&!assistant.hidden&&ready&&!shown&&document.visibilityState==='visible'&&
     !document.querySelector('dialog[open],form:focus-within')&&!document.querySelector('#demo').shadowRoot?.querySelector('dialog[open]')&&
     !location.hash&&document.querySelector('.stage').getBoundingClientRect().bottom<0)toggle(true);
  }
@@ -1831,6 +1807,9 @@ choose('month');
  document.addEventListener('click',e=>{if(!prompt.hidden&&(!assistant.contains(e.target)||e.target.closest('[data-apply]')))toggle(false)},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prompt.hidden)toggle(false)});
  window.addEventListener('scroll',reveal,{passive:true});
+ window.addEventListener('resize',reveal);
+ document.addEventListener('focusin',reveal);
+ document.addEventListener('focusout',()=>requestAnimationFrame(reveal));
  setTimeout(()=>{ready=true;reveal()},24000);reveal();
  function legacy(){
   const target=({'#founders':'#team','#experience':'#cases','#launch':'#start','#approach':'#why','#clarity':'#demo','#video-carousel':'#cases','#universe':'.stage','#product':'#demo','#contact':'.end'})[location.hash];
@@ -2237,14 +2216,29 @@ body .kd-partner:hover{filter:brightness(1.16)}
 </style>
 <style>
 #why .micro,#start .micro{display:inline-flex;font-size:12px;line-height:1.35;letter-spacing:.13em;background:#ffffff09;border:1px solid #ffffff28;border-radius:26px;padding:8px 14px}
-#why .kd-columns article{border-radius:22px;background:linear-gradient(145deg,#16182b,#0d1020);transition:background .22s}
-#why .kd-columns article:hover{background:#1c213b}
-#why .kd-columns .icon{width:44px;height:44px;border-radius:12px;border:1px solid #768df44a;background:#8694ff09;padding:10px;margin-bottom:24px}
-#why .kd-columns h3{font-size:clamp(20px,1.52vw,28px)}
-#why .kd-columns p{color:#b4bbd1;font-size:clamp(16px,1.07vw,19px)}
-#why blockquote{margin:clamp(22px,3vw,60px) auto 0;border-radius:24px;background:radial-gradient(ellipse at 98% 20%,#2c387f91,transparent 58%),linear-gradient(113deg,#121a42,#10142a);border:1px solid #657af54a;padding:clamp(24px,3.8vw,60px);text-align:left;font-size:clamp(20px,1.95vw,34px);line-height:1.32;color:#e3e7fb;letter-spacing:-.02em}
-#why blockquote:before{content:'“';font:76px/.8 Georgia;color:#879aff;display:block;height:.5em}
-#why blockquote strong{color:white}
+#why{padding-top:clamp(48px,5.5vw,97px);padding-bottom:clamp(40px,4vw,82px);background:radial-gradient(ellipse at 50% 25%,#151f453b,transparent 70%),#080b17}
+#why .kd-columns{margin-top:clamp(30px,3vw,54px)}
+#why h2{max-width:22em;text-wrap:balance;margin-left:auto;margin-right:auto}
+#why h2 span{background-image:linear-gradient(112deg,#57b4ff,#8099ff 60%,#c2afff)}
+#why .kd-columns article{border-radius:24px;padding:clamp(20px,2vw,36px);background:linear-gradient(148deg,#161c31,#0d1122);transition:background .22s,border-color .22s;scroll-margin-top:calc(var(--header) + 22px)}
+#why .kd-columns article:hover,#why .kd-columns article:target{background:#1b2440;border-color:#516594}
+#why .kd-columns .why-tag{display:flex;align-items:center;gap:12px;margin:0 0 1.25em}
+#why .why-tag span{font-size:clamp(11px,.76vw,14px);line-height:1.28;letter-spacing:.11em;text-transform:uppercase;display:inline-block;background:#98b4ff0b;border:1px solid #718cc24d;border-radius:20px;padding:.54em .94em;color:#b9ccf7}
+#why .kd-columns .why-tag .icon{float:none;display:block;width:44px;height:44px;border-radius:13px;border:1px solid #789eff50;background:#879fff09;padding:10px;margin:0;color:#91b4ff}
+#why .kd-columns h3{font-size:clamp(21px,1.52vw,28px);line-height:1.16;padding:0}
+#why .kd-columns p{color:#bdc9df;font-size:clamp(16px,1.07vw,19px);line-height:1.5;margin-top:.85em;padding:0}
+#why .kd-columns a{display:inline-block;color:#9ebfff;font-size:clamp(14px,.95vw,17px);margin-top:1em}
+#why .kd-columns a:hover{text-decoration:underline}
+#why .kd-actions{margin-top:clamp(24px,2.2vw,40px);justify-content:center}
+@media(min-width:761px) and (max-width:1090px){#why .kd-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #why .kd-columns{grid-template-columns:minmax(0,1fr);gap:12px}
+ #why .kd-columns .why-tag{margin-bottom:13px}
+ #why .kd-columns .why-tag .icon{width:36px;height:36px;padding:7px}
+ #why .kd-columns article{padding:19px;border-radius:18px}
+ #why .kd-columns p{margin-top:.62em}
+ #why .kd-columns a{margin-top:9px}
+}
 #start.kd-trial{position:relative;display:block;text-align:left;background:radial-gradient(ellipse at 48% 119%,#384ac39c,transparent 62%),radial-gradient(ellipse at 100% 0,#45276975,transparent 70%),linear-gradient(135deg,#141c47,#0e1225);border-radius:clamp(23px,3vw,46px);padding:clamp(26px,5vw,88px)}
 #start.kd-trial h3{color:white;font-size:clamp(33px,4.1vw,76px);letter-spacing:-.049em;line-height:1.04;max-width:17em;margin:12px 0 0}
 #start.kd-trial h3 span{color:#99b4ff}
@@ -2262,16 +2256,20 @@ body .kd-partner:hover{filter:brightness(1.16)}
  const why=document.querySelector('#why');
  const trial=document.getElementById('start');
  const content=[
- ['M3 19V5H21V19ZM3 10H21M9 10V19','Сначала считаем план','Переводим план в число оплат, предложений и встреч. Если сделок не хватает, РОП видит, сколько новых клиентов нужно привлечь.'],
- ['M12 2V8M5 8H19V15M5 8V15M2 15H8V21H2ZM16 15H22V21H16Z','Работаем в вашей CRM','Подключаем Битрикс24 или amoCRM и телефонию. Менеджер продолжает вести сделки в знакомой системе.'],
- ['M4 20V4M4 20H21M7 15L12 10L15 13L21 6M16 6H21V11','Учитываем вашу отрасль','У застройщика проверяем срок брони, на производстве — готовность расчёта, в опте — дату повторной закупки.'],
- ['M3 4H21V17H11L6 21V17H3ZM7 9H17M7 13H13','Проверяем причины отказа','Менеджер указал «дорого», а клиент просил другой график платежей. КОМДИР AI покажет расхождение и предложит вернуться к разговору.'],
- ['M9 4H4V21H20V4H15M9 2H15V7H9ZM8 13L11 16L17 10','Даём РОПу план на день','Кому помочь с переговорами, какой счёт проверить и с каким клиентом пора связаться. У каждого действия есть ответственный.'],
- ['M2 4Q8 2 12 6Q16 2 22 4V20Q16 18 12 22Q8 18 2 20ZM12 6V22','Оставляем знания команде','В Академии КОМДИР AI больше 1 800 материалов. Вместе с РОПом подбираем шаблоны, настраиваем их под продукт и обучаем менеджеров.']
+  ['План продаж','M4 20V4M4 20H21M7 15L12 10L15 13L21 6M16 6H21V11','От цели на месяц к плану на день','КОМДИР AI рассчитывает, сколько лидов, встреч и предложений нужно для плана по выручке. РОП видит, где не хватает сделок категорий A и B.'],
+  ['Интеграции','M8 3V8M16 3V8M5 8H19V12A7 7 0 0 1 5 12ZM12 19V22','Ваша CRM и телефония','Подключаем Битрикс24 или amoCRM и телефонию. Менеджер продолжает работу в привычной карточке, а ИИ заполняет её по итогам разговора.'],
+  ['Безопасность','M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17','Вы решаете, кому открыть доступ','Для демо подойдёт обезличенная сделка. Перед подключением согласуем с вами, какие данные из CRM использовать и кому доступны отчёты и записи звонков.'],
+  ['Команда','M9 4H4V21H20V4H15M9 2H15V7H9ZM8 13L11 16L17 10','У каждого свой приоритет','РОП видит, кому помочь с переговорами. Менеджер открывает поручения и список клиентов, которым сегодня нужно перезвонить или отправить расчёт.'],
+  ['Отрасли','M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17','Подстраиваемся под вашу сделку','У застройщика проверяем срок брони и результат показа. На производстве следим, успел ли менеджер подготовить расчёт и обсудить КП с заказчиком.'],
+  ['Академия','M2 4Q8 2 12 6Q16 2 22 4V20Q16 18 12 22Q8 18 2 20ZM12 6V22','Новичок учится на вашем продукте','В Академии больше 1 800 материалов. Подбираем сценарии, воронки и калькуляторы. С наставником адаптируем их под ваш продукт и внедряем в отделе.']
  ];
- why.querySelector('h2').innerHTML='От плана продаж <span>до действий команды</span>';
- why.querySelector('.kd-columns').innerHTML=content.map(([path,h,p])=>'<article><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg><h3>'+h+'</h3><p>'+p+'</p></article>').join('');
- why.insertAdjacentHTML('beforeend','<blockquote>Мы сами руководили отделами продаж. Знаем, как проходит планёрка, когда до конца месяца пять дней, а половина оплат под вопросом. <strong>КОМДИР AI показывает, кому позвонить сегодня, что пообещал менеджер и где пора подключиться руководителю.</strong><div class="kd-actions">'+leadButton('trial','Попробовать КОМДИР AI',-1)+'</div></blockquote>');
+ why.querySelector('.micro').textContent='Почему мы';
+ why.querySelector('h2').innerHTML='КОМДИР AI <span>для вашего отдела продаж</span>';
+ why.querySelector('.kd-columns').innerHTML=content.map(([tag,path,h,p],i)=>
+  '<article'+(i===2?' id="security"':'')+'><div class="why-tag"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg><span>'+tag+'</span></div><h3>'+h+'</h3><p>'+p+'</p>'+(i===2?'<a href="/privacy.html" target="_blank" rel="noopener">Политика обработки данных сайта →</a>':'')+'</article>'
+ ).join('');
+ why.insertAdjacentHTML('beforeend','<div class="kd-actions">'+leadButton('trial','Попробовать КОМДИР AI',-1)+'</div>');
+ document.querySelector('.kd-links a[href="#price"]')?.insertAdjacentHTML('beforebegin','<a href="#security">Безопасность</a>');
  trial.innerHTML='<div class="micro">Бесплатный тест-драйв · 14 дней</div><h3>Проверьте <span>КОМДИР AI</span><br>на своих сделках</h3><p>Выберем одну воронку. Найдём клиентов, которые ждут расчёт, звонок или ответ по счёту. Через две недели вместе проверим, сколько покупателей вернулись к переговорам и какие сделки дошли до оплаты.</p><div class="kd-actions">'+leadButton('trial','Запросить тест-драйв',-1)+leadButton('demo','Сначала посмотреть демо',-1)+'</div>';
  if(['product','developers'].includes(kdView)){
   document.querySelector('.ka-final').insertAdjacentHTML('beforeend','<button class="kd-try" data-apply="trial" data-index="'+(kdView==='developers'?0:-1)+'">Запросить тест-драйв →</button>');
@@ -2433,4 +2431,250 @@ body .help-pavel{bottom:calc(68px + env(safe-area-inset-bottom))}
 })();
 </script>
 <style>.light{overflow-x:clip}</style>
+<style>
+.first-steps{pointer-events:auto;display:flex;justify-content:center;align-items:stretch;gap:12px;margin:clamp(18px,1.65vw,31px) auto 0;font-size:clamp(16px,1.12vw,21px)}
+.first-steps a{display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:.85em 1.3em;min-height:48px;line-height:1.15;font-weight:600;letter-spacing:-.02em;border-radius:12px;transition:background .16s}
+.first-test,.mobile-trial{color:white;background:linear-gradient(112deg,#0964fb,#434bfa);box-shadow:0 6px 19px #2444ec23}
+.first-test span{font-size:.84em;border-radius:7px;background:#ffffff2b;padding:.28em .54em;white-space:nowrap;line-height:1.2}
+.first-demo{border:1px solid #b1c9f3;background:#f1f6ff;color:#134caa}
+.first-demo span{font-size:1.22em}
+.first-demo:hover{background:#e2eeff}
+.first-test:hover,.mobile-trial:hover{background:#0d47da}
+.first-steps :focus-visible{outline:3px solid #2c65d4;outline-offset:3px}
+.mobile-trial,.ask-pavel{display:none}
+.lead .sent .ref{display:block;color:#a6cffa;font-variant-numeric:tabular-nums;font-size:16px;margin-top:12px}
+.lead .sent p{margin-bottom:10px}
+.lead .reach{align-items:center}
+.lead .reach a{display:inline-flex;align-items:center;min-height:44px}
+.lead .sent .reach,.lead .reply:not(:empty)+.reach{margin-bottom:0}
+.lead :is(input,select,button){scroll-margin-block:20px}
+@media(max-width:1080px){
+ header .bar .menu{width:44px;height:44px;display:grid;place-items:center;flex:none;margin-inline:1px -10px}
+ header .bar .menu svg{width:26px;height:26px}
+ header .bar .top-actions .contact{min-height:42px;border-radius:9px}
+ header .brand-pair{min-height:44px}
+ #kd-about .dv-tabs button,#kd-about .dv-pop button,#kd-about .ka-back,#kd-about .ka-demo,#kd-about .co-nav a,#kd-about .co-panel a,#kd-about .ka-foot a,.sector-tabs button,#cases .filters button,#faq .qa-tabs button{min-height:44px}
+ #kd-about .co-nav a,#kd-about .co-panel a,#kd-about .ka-foot a{display:inline-flex;align-items:center}
+ #kd-about .co-nav{gap:4px 1.25em}
+ #kd-about .co-panel .co-nav{margin-top:12px}
+ #kd-about .dv-tabs button{font-size:14px}
+ #kd-about input[type=search],#kd-about .ap-archive input{font-size:16px}
+}
+@media(max-width:760px){
+ html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ html.kd-product{scroll-padding-bottom:15px}
+ body{ -webkit-text-size-adjust:100%;text-size-adjust:100%}
+ button,a,summary,select{touch-action:manipulation}
+ .site main .intro{padding-top:clamp(20px,3.8svh,32px);padding-bottom:0}
+ .site main .intro p{font-size:clamp(15px,3.95vw,17px);line-height:1.38;margin-top:15px;max-width:min(95%,32em);text-wrap:pretty}
+ .site .problem-title#problem-title{margin:26px auto 16px;font-size:clamp(17px,4.55vw,22px);line-height:1.15;text-wrap:balance}
+ .first-steps{font-size:15px;max-width:100%;margin-top:19px;gap:9px}
+ .first-steps a{padding:10px 12px}
+ .site .stage .notice .learn-more{height:42px;padding:0 12px}
+ .site .stage .controls .switch-phase{min-height:44px;font-size:14px;min-width:0}
+ .site .stage .edge-nav{min-width:42px}
+ .site .stage .round.toggle{min-width:44px;min-height:44px}
+ .site .try-now :is(a,button){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .site .try-now{gap:4px 16px;margin:6px auto 20px}
+ #why.kd-band,.block#sectors,.block#academy,#price.block,#faq.block{padding-block:42px}
+ #why .kd-columns{margin-top:22px}
+ #why .kd-columns article{padding:17px}
+ #why .kd-columns .why-tag{margin-bottom:10px}
+ #why .kd-columns p{line-height:1.42;margin-top:.5em}
+ #why .kd-columns a{padding:10px 0 6px;margin-top:4px}
+ #why .kd-columns h3{font-size:clamp(19px,5vw,22px)}
+ #kd-about .ka-final :is(.ka-action,.kd-try){justify-content:center;width:100%;min-height:48px;margin:10px 0 0;font-size:15px;text-align:center}
+ #kd-about .dv-tabs{margin:20px 0 24px}
+ #kd-about .dv-tabs button{padding-inline:12px}
+ #kd-about .dv-intro a.ka-action{margin-top:1.2em}
+ #kd-about .co>.co-nav{margin-top:14px;column-gap:clamp(10px,4vw,25px)}
+ #kd-about .co-block,#kd-about #reports,#kd-about #workday,#kd-about #program{scroll-margin-top:82px}
+ #kd-about .ka-head .ka-back{min-height:44px}
+ .kd-foot .kd-links,.kd-foot .kd-contacts,footer.kd-foot .kd-law{row-gap:2px}
+ .kd-foot .kd-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ .kd-foot .kd-links>*,.kd-foot .kd-contacts a,.kd-foot .kd-law :is(a,button){min-height:44px;display:inline-flex;align-items:center;text-align:left;line-height:1.27}
+ footer.kd-foot{padding-bottom:calc(38px + env(safe-area-inset-bottom))}
+ .kd-foot .kd-law span{margin-top:14px}
+ body .help-pavel:not([hidden]):not(:has(.avatar[aria-expanded=true])){inset:auto 0 0 0;display:flex;align-items:center;gap:8px;justify-content:center;border-top:1px solid #9bbdf236;background:#0b1229fa;padding:9px 4vw calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #040e2218}
+ body .help-pavel:not([hidden]) .avatar[aria-expanded=false]{width:44px;height:44px;margin:0;flex:none}
+ body .help-pavel:not(:has(.avatar[aria-expanded=true])) :is(.mobile-trial,.ask-pavel){display:block;font-size:clamp(13px,3.7vw,16px);min-height:44px;font-weight:600;letter-spacing:-.025em;line-height:1.18}
+ body .help-pavel .ask-pavel{color:#d7e6ff;margin-left:auto}
+ body .help-pavel .mobile-trial{padding:8px 11px;border-radius:11px}
+ body .help-pavel:has(.avatar[aria-expanded=true]){right:14px;bottom:calc(58px + env(safe-area-inset-bottom))}
+ body .help-pavel .fold{width:44px;height:44px;top:3px;right:3px}
+ body:has(dialog[open]) .help-pavel:not([hidden]),body:has(form.lead:focus-within) .help-pavel:not([hidden]){display:none!important}
+ dialog[aria-labelledby=modal-heading]{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));scroll-padding:14px;max-width:min(95vw,560px);border-radius:20px;overflow:auto}
+ dialog[aria-labelledby=modal-heading] .inside{padding:21px clamp(15px,4.6vw,24px) 15px}
+ dialog[aria-labelledby=modal-heading] .close{top:7px;right:7px;width:44px;height:44px;background:#131f40}
+ dialog[aria-labelledby=modal-heading] .body h2{padding-right:36px;margin-bottom:12px;line-height:1.1}
+ dialog[aria-labelledby=modal-heading] .body:has(.lead) h2{font-size:clamp(21px,5.75vw,26px)}
+ dialog[aria-labelledby=modal-heading] .body p{margin-block:8px 14px;line-height:1.38}
+ dialog .lead .pair{display:grid;grid-template-columns:1fr;gap:9px}
+ dialog .lead .pair label{display:grid;grid-template-columns:25% minmax(0,1fr);align-items:center}
+ dialog .lead .pair label input:not([hidden]){margin:0;min-width:0;min-height:44px;font-size:16px;padding:9px}
+ dialog form.lead .kd-department{margin-top:15px;padding-block:10px 12px}
+ dialog form.lead .kd-department .qualify{gap:8px}
+ dialog form.lead .agree{font-size:13px;margin-top:12px;line-height:1.37}
+ form.lead .agree input{width:22px;height:22px}
+ dialog form.lead .primary{margin-top:13px}
+ dialog form.lead .reach{gap:0 17px;font-size:14px;margin:6px 0 0}
+ dialog .body .item{min-height:46px;padding-block:11px}
+}
+@media(max-width:540px){
+ .first-steps{width:min(100%,385px);display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+ .first-steps a{font-size:clamp(14px,3.75vw,16px);line-height:1.2;min-height:52px;padding:9px 7px;gap:3px}
+ .first-steps .first-test{flex-direction:column}
+ .first-steps .first-test span{font-size:.89em;background:transparent;padding:0;color:#e3efff}
+ .first-steps .first-demo span{display:none}
+ .first-steps .first-demo{text-wrap:balance}
+}
+@media(max-width:374px){
+ header .bar .top-actions .contact{font-size:12px;padding-inline:8px}
+ .site .stage .notice .learn-more{font-size:14px;padding-inline:10px}
+ .site .stage .controls{gap:3px}
+ body .help-pavel .mobile-trial{padding-inline:7px}
+ body .help-pavel:not([hidden]):not(:has(.avatar[aria-expanded=true])){gap:6px;padding-inline:10px}
+ #kd-about .co>.co-nav{font-size:14px;column-gap:12px}
+ dialog .lead .pair label{grid-template-columns:26% minmax(0,1fr)}
+ dialog[aria-labelledby=modal-heading] .body h2{font-size:22px}
+ dialog form.lead .reach{gap:0 12px;font-size:13px}
+}
+@media(max-height:500px){
+ body .help-pavel:not([hidden]):not(:has(.avatar[aria-expanded=true])){display:none}
+ body .help-pavel:has(.avatar[aria-expanded=true]){bottom:12px}
+}
+#kd-about .join{display:grid;grid-template-columns:1fr minmax(482px, .92fr);grid-template-rows:auto auto 1fr;gap:26px 6%;align-items:start;padding:clamp(42px,5vw,86px) 0}
+#kd-about .join-box{grid-area:1/2/4/3;width:100%;padding:clamp(22px,2.1vw,36px);background:linear-gradient(148deg,#192851,#0e162a 85%);border:1px solid #92b6ff45;border-radius:22px;box-shadow:0 12px 64px #01061950}
+#kd-about .join-box h2{font-size:clamp(24px,2vw,34px);letter-spacing:-.034em}
+#kd-about .join-box .lead{text-align:left;margin:24px 0 0;max-width:none}
+#kd-about .join-box .lead :is(select,input:not([type=checkbox])){font-size:16px;min-width:0}
+#kd-about .join-box .lead .primary{border-radius:11px;width:100%;min-height:50px;color:white;font-size:17px;background:linear-gradient(115deg,#0663ff,#4c54fc)}
+#kd-about .join-box .lead .reach{font-size:15px;margin:12px 0 0;justify-content:center;gap:0 20px}
+#kd-about .join h1{font-size:clamp(36px,4.2vw,74px)}
+#kd-about .join-copy p{letter-spacing:-.015em;line-height:1.45;max-width:49ch;color:#d4deef}
+#kd-about .join-tabs:not([hidden]){display:inline-flex;justify-self:start;gap:3px;padding:4px;border:1px solid #405079;border-radius:28px;background:#11182e}
+#kd-about .join-tabs button{min-height:44px;font-size:clamp(15px,1.1vw,19px);font-weight:500;line-height:1.15;padding:6px 1.15em;border-radius:24px;color:#cbd9fc}
+#kd-about .join-tabs button[aria-pressed=true]{background:#2356dd;color:white;box-shadow:inset 0 0 0 1px #759fff}
+#kd-about .join-details ul{margin:0;padding:0}
+#kd-about .join-details li{display:flex;gap:12px;font-size:clamp(16px,1.18vw,22px);line-height:1.4;padding:.8em 0;list-style:none;color:#b6c5dc}
+#kd-about .join-by{margin-top:24px;display:flex;align-items:center;gap:14px}
+#kd-about .join-by img{border-radius:50%;object-fit:cover;object-position:top;background:#152b58;border:1px solid #649afa}
+#kd-about .join-by small{display:block;color:#bbc8e2;line-height:1.35;margin-top:3px}
+#kd-about .join-box:has(.sent){grid-row:1/3}
+#kd-about .join-box .lead:has(.sent){margin:0}
+@media(max-width:980px){
+ #kd-about .join{grid-template-columns:100%;gap:20px;max-width:620px;margin-inline:auto;padding-top:30px}
+ #kd-about .join-box,#kd-about .join-box:has(.sent){grid-area:auto}
+ #kd-about .join-box .lead{margin-top:18px}
+ #kd-about .join-details{margin-top:6px}
+ #kd-about .join-copy p{margin-top:14px}
+}
+@media(max-width:600px){
+ #kd-about .join-box{border-radius:17px;padding:18px 4vw 10px}
+ #kd-about .join h1{font-size:clamp(30px,8.35vw,41px)}
+ #kd-about .join-box h2{font-size:22px}
+ #kd-about .join-tabs:not([hidden]){width:100%;display:grid;grid-template-columns:4fr 6fr}
+ #kd-about .join-tabs button{font-size:clamp(14px,3.8vw,16px);padding-inline:3px}
+ #kd-about .join-box .lead .reach{gap:0 14px;font-size:14px}
+ #kd-about .join-box .lead .pair{display:grid;grid-template-columns:100%;gap:10px}
+ #kd-about .join-box .lead .pair label{display:grid;align-items:center;grid-template-columns:26% minmax(0,1fr)}
+ #kd-about .join-box .lead .pair input{min-height:44px;padding:9px;margin:0}
+ #kd-about .join-box .lead .agree{margin-top:14px}
+ #kd-about .join-box .lead .primary{font-size:16px;margin-top:16px}
+}
+@media(max-width:359px){
+ #kd-about .join-box .lead .reach{font-size:13px;gap:0 11px}
+ .first-steps .first-test span{font-size:12px}
+}
+.first-demo svg.icon{width:1em;height:1em}
+.lead .sent .reach a{padding:9px 13px;background:#1a3761;border:1px solid #649cff66;border-radius:11px;text-decoration:none}
+.lead .sent .reach,#kd-about .join-box .lead .sent .reach{display:flex;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+@media(max-width:600px){
+ .lead .sent .reach a{font-size:14px;padding-inline:9px;justify-content:center;flex:auto}
+ #kd-about .join-box .lead .sent .reach{margin-bottom:10px}
+}
+</style>
+<script>
+(()=>{
+ // Keep the reference used by the existing receiver available to the customer.
+ document.addEventListener('submit',event=>{
+  const f=event.target;
+  if(event.defaultPrevented||!f.matches('form.lead')||f.querySelector('button')?.disabled)return;
+  const report=new MutationObserver(()=>{
+   const sent=f.querySelector('.sent');
+   if(!sent){
+    if(!f.querySelector('button:disabled'))report.disconnect();
+    return;
+   }
+   report.disconnect();
+   const id=f.dataset.id;
+   const ref=document.createElement('span');
+   ref.className='ref';
+   ref.textContent='Номер обращения · '+id.slice(0,8).toUpperCase();
+   sent.querySelector('strong').after(ref);
+   sent.querySelector('p').textContent='Чтобы сразу договориться о встрече, свяжитесь с Павлом и назовите номер обращения.';
+   sent.insertAdjacentHTML('beforeend',linksForLead);
+   if(f.closest('.join-box')) {
+    document.querySelector('.join-tabs').hidden=true;
+    document.querySelector('.join-box h2').hidden=true;
+    sent.scrollIntoView({block:'center'});
+   }
+  });
+  report.observe(f,{childList:true,subtree:true});
+ },true);
+ if(kdView!=='trial')return;
+ const main=document.querySelector('#kd-about [role=main]');
+ main.innerHTML=`
+ <div class="join">
+  <div class="join-tabs" role="group" aria-label="Выберите формат">
+    <button type="button" data-choice="trial">Тест-драйв</button>
+    <button type="button" data-choice="demo">Демо-презентация</button>
+  </div>
+  <div class="join-copy" aria-live="polite">
+    <h1></h1>
+    <p></p>
+  </div>
+  <div class="join-box">
+    <h2></h2>
+    ${leadForm(-1,'trial')}
+  </div>
+  <div class="join-details">
+   <ul></ul>
+   <div class="join-by"><img alt="" width="50" height="50" src="/kd-cb590ee4b0/pavel.png"><div><b>Павел Гутарев</b><small>Сооснователь КОМДИР AI · 16+ лет в продажах</small></div></div>
+  </div>
+ </div>`;
+ const form=main.querySelector('form');
+ const tabs=main.querySelector('.join-tabs');
+ const submit=form.querySelector('button');
+ function display(mode){
+  const trial=mode==='trial';
+  if(form.querySelector('.sent'))return;
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.choice===mode));
+  main.querySelector('h1').innerHTML=trial?'КОМДИР AI<br><span>14 дней бесплатно</span>':'Как работает<br><span>КОМДИР AI</span>';
+  main.querySelector('.join-copy p').textContent=trial?'Выберем одну воронку и найдём сделки, где покупатель ждёт расчёт, звонок или счёт. За две недели проверим, кого удалось вернуть к переговорам и кто оплатил заказ.':'На онлайн-встрече покажем, как из плана выручки получаются задачи на сегодня. Вы увидите, какие сделки близки к оплате и где менеджеру нужна помощь руководителя.';
+  main.querySelector('.join-details ul').innerHTML=(trial?[
+   'Вместе с РОПом определим, какие сделки проверить и как оценить результат.',
+   'Менеджеры получат список клиентов и конкретные задачи на день.',
+   'В конце теста сравним число повторных контактов, возобновлённых сделок и оплат.'
+  ]:[
+   'Согласуем план продаж и посмотрим, сколько для него нужно лидов, предложений и договоров.',
+   'Откроем рабочий день РОПа и личный план менеджера.',
+   'Проверим прогноз на примере сделки. Для показа доступ к вашей CRM не нужен.'
+  ]).map(t=>'<li>'+t+'</li>').join('');
+  main.querySelector('.join-box h2').textContent=trial?'Заявка на тест-драйв':'Запись на презентацию';
+  submit.innerHTML=(trial?'Запросить тест-драйв':'Записаться на демо')+' '+arrow;
+  form.dataset.action=mode;
+ }
+ display(new URLSearchParams(location.search).get('format')==='demo'?'demo':'trial');
+ tabs.addEventListener('click',event=>{
+  const mode=event.target.closest('button')?.dataset.choice;
+  if(!mode||submit.disabled||form.dataset.action===mode)return;
+  delete form.dataset.id;
+  form.querySelector('.reply').textContent='';
+  display(mode);
+  history.replaceState(null,'',mode==='demo'?'/?page=trial&format=demo':'/?page=trial');
+ });
+})();
+</script>
+
 </body></html>
