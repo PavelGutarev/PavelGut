@@ -90,13 +90,13 @@
 /* Compact desktop carousel. One measured width for the photo and its controls. */
 @media (min-width:761px){
  .site .stage{
-   width:min(100%,clamp(1100px,80vw,2080px));
+   width:100%;max-width:none;
    --card-width:clamp(310px,20.8vw,544px);
    --deck:clamp(344px,21.72vw,568px);
    --card-edge:clamp(14px,.96vw,22px);
    --control-height:clamp(46px,2.6vw,64px);
  }
- .site .stage .deck{clip-path:inset(-50% -4.5%)}
+ .site .stage .deck{width:100%;clip-path:none}
  .site .stage .notice{font-size:clamp(14px,.828vw,21.6px);padding-inline:1.28em}
  .site .stage .card.live .copy{gap:clamp(4px,.36vw,9px)}
  .site .stage .card.live .copy strong{font-size:clamp(22px,1.616vw,42px)}
