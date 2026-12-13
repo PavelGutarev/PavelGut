@@ -47,7 +47,15 @@ if(['product','developers','academy'].includes(kdView)){
  document.head.append(link);
 }
 </script>
-</head>
+<style>
+@media(min-width:1081px) and (max-width:1530px){
+ header .bar{width:95%;max-width:1500px;font-size:clamp(13px,1.08vw,16px)}
+ header .bar nav{gap:clamp(10px,1.05vw,17px)}
+ header .bar .brand-pair{--mark:clamp(78px,7vw,107px)}
+ header .bar .top-actions{gap:1vw}
+}
+header .bar nav a{white-space:nowrap}
+</style></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -79,7 +87,7 @@ if(['product','developers','academy'].includes(kdView)){
 
 <header class="day"><div class="bar">
 <a class="brand-pair" href="#top" aria-label="ИТ-НИКА и КОМДИР AI, в начало страницы"><span class="wordmark it-nika"><img src="/kd-cb590ee4b0/it-nika.png" alt="ИТ-НИКА"></span><i aria-hidden="true"></i><span class="wordmark komdir-ai"><svg viewBox="0 0 1620 448" role="img" aria-label="КОМДИР AI"><use href="#komdir"/></svg></span></a>
-<nav><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><button data-view="crm">Битрикс24</button></nav>
+<nav><a href="#demo" data-how>Как это работает?</a><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><button data-view="crm">Битрикс24</button></nav>
 <div class="top-actions"><button data-view="contact" class="talk">Связаться</button><button data-view="product" data-i="8" class="contact">Диагностика</button></div>
 <button data-view="menu" class="menu" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header><div class="site">
@@ -610,7 +618,497 @@ if(document.documentElement.classList.contains('kd-product')){
 }
 </script>
 <script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
-<script src="/kd-cb590ee4b0/tour.js"></script>
+<script>
+// Static, fictional sales workspace. No CRM connection.
+(() => {
+const host = document.querySelector('#demo');
+const root = host.attachShadow({mode:'open'});
+const q = s => root.querySelector(s);
+const groups = [
+ ['CalendarCheck','Владелец и команда','План продаж',['month','rop','day']],
+ ['PanelsTopLeft','Прогноз поступлений','Потенциал оплат',['pay','deal','base']],
+ ['Gauge','Дашборд владельца','Контроль продаж',['zones','risk']],
+ ['Undo2','Возврат клиентов','Отказные сделки',['lost']],
+ ['Headphones','Работа менеджеров','Контроль качества',['quality','voice']],
+ ['Map','Стратегия продаж','Клиентская база',['strategy','rfm','geo']],
+ ['Boxes','Ассортимент','Анализ продуктов',['products','matrix']]
+];
+const screens = {
+ pay:['Прогноз','Какие заказы могут принести деньги в ноябре?',
+ 'У фабрики 60 открытых сделок на 9,6 млн ₽. КОМДИР AI сверяет разговоры с записями в CRM. В группе А — заказы на 4,8 млн ₽ с высокой вероятностью оплаты в этом месяце.',
+ 'Видны сумма, срок и ответственный','По каждому заказу есть следующий шаг'],
+ deal:['Карточка сделки','Что мешает получить аванс за 24 стола?',
+ 'Заказчик согласовал 480 000 ₽ и назвал дату оплаты. Перед запуском нужно утвердить цвет столешниц. В карточке видно, кто принимает решение и когда менеджер обещал прислать образцы.',
+ 'Четыре условия сделки подтверждены','До 14:00 отправить два варианта декора'],
+ base:['Повторные продажи','Кто из дилеров готов заказать ещё одну партию?',
+ 'Салон продал выставочные шкафы и попросил расчёт на следующую партию. КОМДИР AI выделяет таких покупателей в активной клиентской базе. Руководитель видит, кому уже можно готовить предложение.',
+ '12 клиентов подтвердили интерес','У 18 нужно уточнить потребность'],
+ zones:['Ключевые зоны','План по деньгам идёт с опережением. Что с новыми сделками?',
+ 'К 20 ноября фабрика заключила договоры с предоплатой на 8,4 млн ₽ при плане на эту дату 8 млн ₽. А в работе всего 60 сделок из 100. Руководитель видит, где может возникнуть нехватка заказов.',
+ 'Шесть показателей на одном экране','План сравнивается с фактом на дату'],
+ risk:['Деньги под угрозой','Какие заказы рискуют остаться без оплаты?',
+ 'По девяти заказам на 1,25 млн ₽ менеджеры пропустили срок или давно не связывались с покупателем. Первым стоит проверить заказ на стойки ресепшен. По нему уже девять дней нет движения.',
+ 'Сначала самые крупные суммы','Из строки можно открыть сделку в CRM'],
+ month:['План на месяц','Как из цели по выручке получить план действий?',
+ 'В начале месяца владелец и РОП согласуют цель по выручке или прибыли. КОМДИР AI автоматически рассчитывает KPI по планам лидов и сделок с учётом среднего чека и конверсии. Например, для 12 млн ₽ при среднем чеке 200 тыс. ₽ нужно 60 договоров.',
+ 'Владелец и РОП утверждают план по лидам, сделкам и KPI','При конверсии 25% из квалифицированного лида в договор нужно 240 таких лидов'],
+ rop:['Утро РОПа','Что сегодня должен сделать отдел?',
+ 'Каждое утро РОП открывает план отдела. До цели осталось 3,6 млн ₽ и 7 рабочих дней. На сегодня КОМДИР AI рассчитал 514 286 ₽, 69 дозвонов, 10 предложений и 9 защит. РОП видит, где нужна его помощь, распределяет поручения и назначает сроки.',
+ 'План дня учитывает факт и оставшиеся рабочие дни','РОП видит поручения в работе и на проверке по каждому менеджеру'],
+ day:['Утро менеджера','С каких клиентов начать день?',
+ 'Менеджер открывает свой план на день. КОМДИР AI уже рассчитал личные KPI и собрал поручения РОПа. Анне нужно согласовать цвет столешниц с «Контуром 24» и уточнить срок оплаты. Из 240 тыс. ₽ на сегодня есть 180 тыс. ₽. До плана осталось 60 тыс. ₽.',
+ 'Видны личный план, факт и остаток по каждому показателю','Рядом с поручениями РОПа — сделки, которые ближе всего к оплате'],
+ lost:['Разбор отказов','Клиент отказался или перенёс закупку?',
+ 'Менеджер закрыл заказ на 40 кресел с причиной «Дорого». В разговоре покупатель попросил вернуться после переезда. Система показывает расхождение, а руководитель решает, когда возобновить переговоры.',
+ 'Причина в CRM рядом с разбором диалога','Рекомендация по возврату клиента'],
+ quality:['Проверка CRM','Кто из покупателей всё ещё ждёт расчёт?',
+ 'Отель прислал размеры для встроенных шкафов. Менеджер обещал смету к пятнице, но срок прошёл. КОМДИР AI показывает просроченное дело и последнюю договорённость с клиентом.',
+ '12 сделок требуют проверки','Видно, какие ошибки повторяются у команды'],
+ voice:['Разбор звонков','Что покупателям мешает оформить заказ?',
+ 'Покупатели жалуются на сроки монтажа и не понимают, входит ли сборка в стоимость. Руководитель может проверить слова клиента по записи и добавить в стандарт расчёта отдельную строку о сборке.',
+ 'Замечания собраны по темам','К каждому выводу есть фрагмент разговора'],
+ strategy:['Обзор','Где искать заказы для загрузки цеха?',
+ 'Фабрика продаёт мебель через салоны и работает с корпоративными заказчиками. В одном разделе можно сравнить регионы, найти дилеров, которые стали покупать реже, и посмотреть, что они заказывают.',
+ 'География оплаченных заказов','Сегменты по истории покупок'],
+ rfm:['RFM-анализ','Какие постоянные покупатели стали заказывать реже?',
+ 'Из 240 покупателей 36 попали в группу «На грани». По давности, частоте и сумме покупок руководитель выбирает, с кем связаться в первую очередь и какую партию предложить.',
+ 'Восемь сегментов клиентской базы','Дата, частота и сумма покупок'],
+ geo:['География','В каких регионах дилеры уже покупают мебель?',
+ 'Из 96 млн ₽ оплат на Самарскую область приходится 14,4 млн ₽. Руководитель видит, какие партнёры обеспечили этот объём и сколько раз каждый из них размещал заказы.',
+ 'Сравнение регионов по оплатам','От региона к покупателям и товарам'],
+ products:['Динамика','Какая мебель приносит больше всего денег?',
+ 'За год фабрика получила 96 млн ₽. Из них 32 млн ₽ принесли офисные столы. Динамика оплат и разбивка по линейкам помогают решить, какие коллекции показывать дилерам в первую очередь.',
+ 'Оплаченные заказы по месяцам','Доля повторных покупателей'],
+ matrix:['Матрица','Насколько продажи зависят от нескольких моделей?',
+ 'Шесть моделей из 120 принесли 57,6 млн ₽ — 60% всех оплат. В матрице видно, какие позиции стоит держать в наличии и по каким нужно проверить спрос перед запуском новой партии.',
+ 'Вклад каждой модели в продажи','Количество заказов и средний чек']
+};
+const icons = {"PanelsTopLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panels-top-left\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M9 21V9\"></path></svg>","Gauge":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gauge\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"></path><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"></path></svg>","CalendarCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-check\" aria-hidden=\"true\"><path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"m9 15 2 2 4-4\"></path></svg>","Undo2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-undo2 lucide-undo-2\" aria-hidden=\"true\"><path d=\"M9 14 4 9l5-5\"></path><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"></path></svg>","Headphones":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-headphones\" aria-hidden=\"true\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path></svg>","Map":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>","Boxes":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-boxes\" aria-hidden=\"true\"><path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"></path><path d=\"m7 16.5-4.74-2.85\"></path><path d=\"m7 16.5 5-3\"></path><path d=\"M7 16.5v5.17\"></path><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"></path><path d=\"m17 16.5-5-3\"></path><path d=\"m17 16.5 4.74-2.85\"></path><path d=\"M17 16.5v5.17\"></path><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"></path><path d=\"M12 8 7.26 5.15\"></path><path d=\"m12 8 4.74-2.85\"></path><path d=\"M12 13.5V8\"></path></svg>","Maximize2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-maximize2 lucide-maximize-2\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"m21 3-7 7\"></path><path d=\"m3 21 7-7\"></path><path d=\"M9 21H3v-6\"></path></svg>","ArrowUpRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg>","ArrowDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-down\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg>","ChevronLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-left\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg>","ChevronRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>","Minus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>","LayoutDashboard":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layout-dashboard\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"></rect></svg>","ChartColumn":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-column\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path></svg>","ChartPie":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-pie\" aria-hidden=\"true\"><path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"></path><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"></path></svg>","Users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle></svg>","Briefcase":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-briefcase\" aria-hidden=\"true\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"></rect></svg>","Trophy":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trophy\" aria-hidden=\"true\"><path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"></path><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"></path><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"></path><path d=\"M4 22h16\"></path><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"></path><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"></path></svg>","BookOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg>","Bell":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\" aria-hidden=\"true\"><path d=\"M10.268 21a2 2 0 0 0 3.464 0\"></path><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"></path></svg>","Megaphone":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-megaphone\" aria-hidden=\"true\"><path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"></path><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"></path><path d=\"M8 6v8\"></path></svg>","Box":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-box\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>","Funnel":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-funnel\" aria-hidden=\"true\"><path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"></path></svg>","Folder":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg>","TrendingUp":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up\" aria-hidden=\"true\"><path d=\"M16 7h6v6\"></path><path d=\"m22 7-8.5 8.5-5-5L2 17\"></path></svg>","PhoneCall":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-phone-call\" aria-hidden=\"true\"><path d=\"M13 2a9 9 0 0 1 9 9\"></path><path d=\"M13 6a5 5 0 0 1 5 5\"></path><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"></path></svg>","Target":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-target\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle></svg>","ExternalLink":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg>","Building2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-building2 lucide-building-2\" aria-hidden=\"true\"><path d=\"M10 12h4\"></path><path d=\"M10 8h4\"></path><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"></path><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"></path><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"></path></svg>","User":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg>","Sparkles":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg>","CalendarDays":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days\" aria-hidden=\"true\"><path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M8 13h.01\"></path><path d=\"M12 13h.01\"></path><path d=\"M16 13h.01\"></path><path d=\"M8 17h.01\"></path><path d=\"M12 17h.01\"></path><path d=\"M16 17h.01\"></path></svg>","Clock":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path></svg>","ListChecks":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-checks\" aria-hidden=\"true\"><path d=\"M13 5h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 19h8\"></path><path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path></svg>","MessageSquare":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path></svg>","Mail":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mail\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"></path><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"></rect></svg>","CircleCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>","ArrowLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>","ArrowRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>"};
+const logo = document.querySelector('#komdir').innerHTML.replace('clip-path="url(#ai-disc)"','clip-path="circle(150px at 1510px 290px)"');
+const ico = k => k==='X'?'×':icons[k];
+const all = groups.flatMap(g=>g[3]);
+root.innerHTML = `
+<link rel="stylesheet" href="/kd-cb590ee4b0/tour.css">
+<style>
+#forward{color:#c4d9ff;background:#182d55;border:1px solid #5584e99c;padding:.74em 1.18em;border-radius:32px;margin-top:1.4em;font-size:clamp(14px,1.1vw,18px);font-weight:600;line-height:1.25}
+#forward:hover{background:#224594}
+#forward:focus-visible{outline:2px solid #86b1ff;outline-offset:3px}
+</style><div class="wrap">
+  <h2>Как работает КОМДИР AI</h2>
+  <p class="sub">От плана на месяц до звонка конкретному клиенту. Пройдите путь владельца, РОПа и менеджера на примере мебельной фабрики. Данные демонстрационные.</p>
+  <div class="layout">
+    <div class="choices">${groups.map(([icon,label,title],i)=>`<button data-g="${i}"><span>${ico(icon)}</span><span><small>${label}</small>${title}</span></button>`).join('')}</div>
+    <select aria-label="Раздел КОМДИР AI">${groups.map((g,i)=>`<option value="${i}">${g[2]}</option>`).join('')}</select>
+    <div class="panel">
+      <div class="links"></div>
+      <div aria-live="polite"><h3></h3><p class="desc"></p></div>
+      <button class="preview" aria-haspopup="dialog">
+        <span class="toolbar"><i></i><span class="caption"></span><b>Увеличить ${ico('Maximize2')}</b></span>
+        <span class="shot" aria-hidden="true"></span>
+      </button>
+      <div class="checks"></div><button id="forward" data-step="1"></button>
+    </div>
+  </div>
+  <div class="foot"><button id="request">Записаться на демонстрацию ${ico('ArrowUpRight')}</button><button id="market">Выбрать отрасль ${ico('ArrowDown')}</button></div>
+</div>
+<dialog aria-label="Просмотр экранов КОМДИР AI">
+ <div class="top"><button data-step="-1" aria-label="Предыдущий экран">${ico('ChevronLeft')}</button><strong></strong><button data-step="1" aria-label="Следующий экран">${ico('ChevronRight')}</button>
+ <span></span><button id="minus" aria-label="Уменьшить">${ico('Minus')}</button><button id="fit">100%</button><button id="plus" aria-label="Увеличить">${ico('Plus')}</button><button id="close" autofocus aria-label="Закрыть">${ico('X')}</button></div>
+ <div class="pane"><div class="big"></div></div>
+</dialog>`;
+
+// Shared primitives for the 2048 × 1200 report views.
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const managers=['Анна Лескова','Игорь Лукин','Вера Мельник','Денис Озёров'];
+const names=['Офис «Контур 24»','Салон «Тёплый ясень»','Отель «Сосны у реки»','Бюро «Ось 7»','Дилер «Линия 52»','Сеть «Дом на Волге»','Студия «Тихий свет»','Кафе «Белый лён»','Салон «Шпон №3»'];
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const box=(t,c='')=>`<div class="box ${c}">${t}</div>`;
+const row=(...a)=>'<div class="row">'+a.map(x=>'<div>'+x+'</div>').join('')+'</div>';
+const meter=(n,c='#326cfa')=>`<div class="meter"><div style="width:${n}%;background:${c}"></div></div>`;
+const table=(cols,rows,style='')=>`<table class="${style}"><thead><tr>${cols.split('|').map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+const tools=(a,txt='')=>box(`<div class="filters">${a.split('|').map((s,i)=>`<div>${i===0?ico('Search'):''}${s}${i?ico('ChevronDown'):''}</div>`).join('')}<b>Сбросить фильтры</b></div>${txt?'<div class="hint">'+txt+'</div>':''}`,'filtersBox');
+const title=(name,txt='')=>`<div class="over">Управление продажами</div><h4>${name}</h4>${txt}`;
+const menus=[
+ ['LayoutDashboard','Дашборд владельца','Дашборд владельца','Ключевые зоны'],['ChartColumn','План/факт'],['ChartPie','Анализ лидов'],
+ ['ChartPie','Анализ сделок','Потенциал оплат','Потенциал АКБ','Анализ успешных сделок','Анализ отказных сделок'],
+ ['Users','РОП','План на месяц','План по лидам','План отдела','Приоритет дня','Главные статистики (KPI)'],
+ ['Users','Ассистент ОП'],['Briefcase','Менеджеры ОП','Приоритет дня','Итоги за вчера'],
+ ['Headphones','Контроль качества','Контроль количества сделок','Контроль работы с базой','Контроль за соблюдением технологий продаж','Обучение КОМДИР AI'],
+ ['Trophy','Клуб достижений'],['BookOpen','ЦЕНТР ЗНАНИЙ'],['Bell','Уведомления'],['Megaphone','Что нового']
+];
+const strategyMenu=[['Users','Наши клиенты','RFM анализ','География продаж'],['Box','Наши продукты','Продуктовая матрица','Анализ продуктов','Анализ спроса'],['Funnel','Конверсии по лидам и сделкам'],['CalendarCheck','HR (в разработке)'],['Folder','Материалы']];
+const active={pay:[3,2],deal:[3,2],base:[3,3],lost:[3,5],risk:[0],zones:[0,3],month:[4,2],rop:[4,5],day:[6,2],quality:[7,3],voice:[7,4],strategy:[],rfm:[0,2],geo:[0,3],products:[1,3],matrix:[1,2]};
+function side(k,st){
+ const [m,j]=active[k];
+ return `<aside>${st?'<div class="sideTitle">Стратегия продаж</div>':`<div class="identity"><svg viewBox="70 132 1620 448">${logo}</svg>Центр управления<br>продажами и командой</div>`}
+ ${(st?strategyMenu:menus).map(([i,t,...sub],a)=>`<div class="menu ${a===m?'on':''} ${i==='BookOpen'?'gold':''}">${ico(i)}<b>${t}</b>${ico(a===m?'ChevronDown':'ChevronRight')}</div>${a===m&&j?'<div class="branch">'+sub.map((v,b)=>`<div class="${b+2===j?'selected':''}">${v}</div>`).join('')+'</div>':''}`).join('')}
+ ${st?'':'<div class="profile"><b>МФ</b><span>Фабрика «Форма»<br>Владелец</span></div>'}</aside>`;
+}
+
+const customers=['Офисные столы «Лён» · 24 шт.','Шкафы «Кромка» · 18 шт.','Мебель для 8 номеров','Стойки ресепшен','Стеллажи для шоурума','Комплект для переговорной','Столы для коворкинга','Стулья «Клён» · 32 шт.','Образцы фасадов'];
+function board(base=false){
+ const stages=['Высокий потенциал','Средний потенциал','Низкий потенциал'];
+ const nums=[480000,320000,270000,420000,290000,250000,160000,128000,92000];
+ const statuses=['КП отправлено','Договор на подписи','Согласована смета','Подбор декора','Расчёт стоимости','КП отправлено','Первый контакт','Подбор модели','Новая заявка'];
+ const steps=['Отправить образцы декора','Проверить договор','Подтвердить дату доставки','Сверить размеры','Уточнить комплектацию','Назначить встречу','Обсудить бюджет','Уточнить сроки открытия','Назначить замер'];
+ const cols=[0,1,2].map(i=>{
+  const c=['#0ab578','#edaf25',base?'#66a9e1':'#fa4969'][i];
+  const desc=base?['Интерес проявлен','Контакт есть — интерес не выявлен','Нужно проработать'][i]:stages[i];
+  const top=`<div class="kanHead" style="--c:${c}"><b>${base?ico(['TrendingUp','PhoneCall','Target'][i]):'ABC'[i]}</b><div><div class="tier">${desc}</div><b>${base?['12 клиентов','18 клиентов','30 клиентов'][i]:['4,8 млн ₽　│　15 сделок','3,2 млн ₽　│　20 сделок','1,6 млн ₽　│　25 сделок'][i]}</b><div style="margin-top:10px;font-size:16px">${base?['Подготовить предложение по заказу','Выяснить интерес к ассортименту','Связаться и уточнить планы'][i]:'Средний чек　'+money([320000,160000,64000][i])}</div></div>${base?'':'<small>'+['В этом месяце · выше 50%','Срок уточняется','Срок не определён'][i]+'</small>'}</div>`;
+  return '<div>'+top+[0,1,2].map(z=>{
+   const n=3*i+z, id=base?(n+1)%9:n;
+   const interest=i===0?'Проявлен':'Пока не выявлен';
+   const probability=[78,72,61,44,38,35,20,15,10][n]+'%';
+   return box(`<div class="order">${base?names[id]:customers[id]}${ico('ExternalLink')}</div>
+    ${base?'':'<b>'+money(nums[n])+'</b>'}
+    <div class="byline">${ico('Building2')} ${base?'Повторные продажи':names[id]} <span>${ico('User')} ${managers[id%4]}</span></div>
+    ${row(tag(base?['Повторный запрос','Знакомство','Новая'][i]:statuses[n]),base?'':tag('● '+probability,['ok','warn','bad'][i])+meter(parseInt(probability),c))}
+    <div class="dealinfo">${base?`<div class="mini"><b>☷　BANT</b><br>Бюджет<br>${i?'Не выяснен':'Подтверждён'}<br>ЛПР<br>Не выяснен<br>Потребность<br>${i?'Не выявлена':'Подтверждена'}<br>Срок закупки</div><div>${ico('Sparkles')} Интерес · ${interest}</div><i>${['«Выставочные шкафы продали, пришлите расчёт ещё на 18».','«Обновляем мебель в номерах».','«Открываем второй офис».','«Соберём заявки салонов».','«Свяжитесь через неделю».','«Обсудим на встрече».','','',''][n]}</i>`:`<div>${ico('CalendarDays')} ${i===0?'Прогноз оплаты · ноябрь 2026':i===1?'Прогноз оплаты · декабрь 2026':'Дата оплаты не определена'}</div>`}
+    <div>${ico('Clock')} Последний контакт · ${19-z-3*i} нояб.</div>
+    <b>${ico('ListChecks')} Следующее действие · ${base&&n===0?'Рассчитать партию шкафов':steps[id]}</b>
+    <div style="color:#1a68ef;padding-left:27px">${20+z+i} нояб.${n===0?' до 14:00':''}</div></div>`,'ticket')
+  }).join('')+'</div>';
+ });
+ return title(base?'Потенциал АКБ':'Потенциал оплат')+row(base?'Открытые сделки воронки «АКБ» · срез на 20 ноября 2026 · с контактом за 30 дней — 30':'Открытые сделки до результата продажи · 20 ноября 2026 · оценено по разговорам 60 из 60','<strong>'+(base?'60 клиентов':'60 сделок　│　9,6 млн ₽')+'</strong>')+
+ tools(base?'Найти клиента или сделку|Все менеджеры|Все этапы':'Найти сделку|Все менеджеры|Все этапы|Категории A, B, C|Любая вероятность|Все сроки оплаты',base?'Контакт — разговор от 30 секунд или входящее письмо по сделке или компании. Недозвоны и сообщения без ответа контактом не считаются.':'Вероятности показываются только при наличии оценки в источнике.　ⓘ')+
+ '<div class="kan">'+cols.join('')+'</div>';
+}
+function drawer(){
+ return `<div class="shade"></div><div class="drawer">
+ <div class="over">Карточка сделки · МФ-4021 <span style="float:right">×</span></div>
+ <h5>Офисные столы «Лён» · 24 шт.</h5>Офис «Контур 24» · Битрикс24
+ <div class="actions">${['Позвонить','Сообщение','Письмо','Поставить дело'].map((t,i)=>tag(ico(['PhoneCall','MessageSquare','Mail','CalendarCheck'][i])+' '+t,i?'outline':'filled')).join(' ')}</div>
+ <p>Заказчик согласовал сумму и готов внести аванс 24 ноября. Осталось выбрать цвет столешницы. Из звонка 19 ноября — «Пришлите оба декора, до обеда утвердим один».</p>
+ ${row('<strong>480 000 ₽</strong>',tag('В работе · КП отправлено'))}
+ ${row(...['Менеджер<br>Анна Лескова','Потенциал<br>А · Высокий','Последний контакт<br>19 нояб.','Ожидаемая оплата<br>24 нояб.'])}
+ ${row(...['Открыть сделку в CRM ↗','История по сделке','Скопировать'].map(t=>tag(t,'outline')))}
+ ${box('<h5>BANT · готовность клиента</h5>По истории сделки · разговоров 3, писем 2, комментариев менеджера 4<div class="rings">'+['Бюджет','ЛПР','Потребность','Сроки','Итоговый результат'].map((t,i)=>`<div><div class="ring">100%</div><b>${'BANT✓'[i]}<br>${t}</b><br>${['Смета на 480 000 ₽ согласована 18 ноября','Заказ утверждает директор офиса','24 рабочих места в новом офисе','Аванс 24 ноября, монтаж 8 декабря','Все условия подтверждены. Вероятность оплаты 78%'][i]}</div>`).join('')+'</div>Индекс BANT показывает, какие из четырёх условий подтвердил клиент. Вероятность оплаты учитывает также историю переговоров и срок покупки.','muted')}
+ ${box('<h5>Задачи и следующие действия</h5>'+row('Отправить образцы декора','20 ноября до 14:00',tag('В работе')))}
+ </div>`;
+}
+function risk(){
+ return box(row('<h5>⚠　Деньги под угрозой　<span>· Сделки категории А с риском потери</span></h5>Клиент подтвердил потребность, но появился риск. Просрочен шаг, давно не было контакта или прошла дата оплаты. Срез на 20 ноября.',tag('<strong>1 250 000 ₽</strong><br>9 сделок','warn'))+
+ tools('Найти сделку или клиента|Все менеджеры|По сумме ↓|Все причины')+
+ table('Сделка / клиент|Менеджер|Сумма ↓|Без активности|Действие',[255,220,184,145,124,108,89,70,55].map((v,i)=>[
+ '<b>'+['Стойки ресепшен','Шкафы в гардеробную','Комплект для гостиной','Стеллажи «Порт»','Диваны в холл','Кресла для офиса','Обеденные столы','Тумбы для гостиницы','Шкафы «Куб»'][i]+'</b><br>'+names[(i+3)%9],
+ tag(['АЛ','ИЛ','ВМ','ДО'][i%4])+'　'+managers[i%4],'<b>'+money(v*1000)+'</b>',tag([9,6,8,12,5,7,6,10,11][i]+' дней','bad'),tag('Открыть　→','outline')]),'risks')+'<br>Показано 9 из 9 сделок','riskbox');
+}
+function lost(){
+ const list=[
+ ['40 кресел для офиса','Дорого','Заказчик переезжает в новый офис и просит позвонить после 1 декабря. Бюджет на кресла согласован, возражений по цене в разговоре нет.','Согласовать дату доставки после переезда.',360000],
+ ['Кухни для апарт-отеля','Выбрали другого','Покупатель сравнивает сроки сборки. Договор с другим поставщиком ещё не подписали. Решение зависит от даты сдачи первого этажа.','Уточнить свободные даты у монтажников и предложить поэтапную поставку.',640000],
+ ['Шкафы «Север»','Нет бюджета','Салон готов заказать половину партии в этом месяце. Менеджер не пересчитал стоимость доставки меньшего объёма.','Пересчитать первую партию и согласовать график отгрузок.',180000]
+ ];
+ return title('Анализ отказных сделок','Причины отказов и контроль работы со сделками')+'<p>←　Анализ отказных сделок　　 〉　Вера Мельник</p>'+
+ row('<h5>Отказные сделки — Вера Мельник</h5>1 ноября — 20 ноября 2026 г. · по дате закрытия','<strong>3 сделки　│　1 180 000 ₽</strong>　　3 требуют проверки')+
+ tools('Найти сделку или клиента|Все причины отказа|По вероятности возврата|Ноябрь 2026 г.','Причины и оценки показываются при наличии данных из источника.')+
+ row('<h5>Управление отказами</h5>Проверьте причину, оценку и следующий шаг по каждой сделке.',tag('Только сомнительные','filled')+'　'+tag('Скрыть проверенные','outline'))+
+ table('Сделка|Причина менеджера|Анализ|Риск недоработки|Вероятность возврата|Действия',list.map(([t,a,b,c,v],i)=>['<b>'+t+'</b><br>'+names[i]+'<br>'+money(v),a,b,tag('Высокий','bad')+meter(85-i*6,'#ef3858'),'<b style="color:#ce2844">'+(85-i*6)+'%</b><br>'+c,tag('Открыть сделку','outline')+'<br><br>Поставить задачу<br><br>✓ Проверено']),'refusals');
+}
+function zones(){
+ const items=[['Лиды','70%','Квалифицированные лиды','112 из 160 по плану на дату'],['Сделки план/факт','60%','Активные сделки отдела','В работе 60 из 100 сделок'],['Качество ведения базы','20% нарушений','Доля сделок с нарушениями','Нарушения в 12 из 60 сделок. Допустимо до 10%'],['Технологии продаж','25% нарушений','Обязательные действия на этапах','В 30 из 120 звонков менеджеры пропустили обязательные вопросы'],['KPI — опережающие действия','60%','Дозвоны, КП и защиты КП','Дозвонов 320 из 533<br>КП отправлено 96 из 107<br>Защит проведено 60 из 80'],['Результат','105%','Договоры с предоплатой','8 400 000 ₽ из 8 000 000 ₽ на текущую дату']];
+ let wheel='<svg class="wheel" viewBox="-345 -345 690 690"><circle r="335" fill="#f6fafe" stroke="#bfd2e4"/><circle r="325" stroke="#97aec3" fill="none" stroke-width="9" stroke-dasharray="1 27.36"/>';
+ for(let i=0;i<6;i++)for(let j=0;j<5;j++){
+  let r=126+37*j, start=60*i-119.5, size=r*1.0297, fraction=Math.max(0,Math.min(1,[.7,.6,.2,.25,.6,1][i]*5-j));
+  for(const [c,p] of [['#d7e0eb',1],[['#f3b336','#eb8079','#eb8079','#eb8079','#eb8079','#2caa90'][i],fraction]])wheel+=`<circle r="${r}" fill="none" stroke="${c}" stroke-width="32" stroke-dasharray="${size} 3000" transform="rotate(${start})" opacity="${p}"/>`
+ }
+ return '<div class="zones">'+wheel+'<circle r="104" fill="#142944"/></svg><div class="core"><b>Контроль<br>продаж</b><br>6 из 6 зон важны</div>'+items.map(([a,b,c,d],i)=>`<div class="axis a${i}"><h5>${i+1}. ${a}</h5>${tag('● '+b,i===5?'ok':i===0?'warn':'bad')}<p>${c}</p>${d}</div>`).join('')+'</div>';
+}
+
+// Management and quality reports. The fields and examples are for the furniture demo.
+function managerView(k) {
+  const field = t => '<span class="mg-field">'+t+'</span>';
+  const badge = t => '<span class="mg-badge">'+t+'</span>';
+  const cap = t => '<div class="mg-cap">'+t+'</div>';
+  const sub = t => '<div class="mg-sub">'+t+'</div>';
+  const page = t => '<div class="mg-'+k+'">'+t+'</div>';
+  if(k==='rop'){
+    const metrics=[['Договоры с предоплатой','514 286 ₽'],['Дозвоны','69'],['КП отправлено','10'],['Защиты КП','9'],['Договоры, шт.','5']];
+    return '<div class="mg-day">'+
+      row('<strong style="font-size:32px">Приоритет дня РОПа</strong>',field('20.11.2026　 ·　Вся команда　▼'))+
+      '<div class="mg-result"><div class="mg-eyebrow">01 / РЕЗУЛЬТАТ ОТДЕЛА НА НАЧАЛО ДНЯ</div>'+
+      row(cap('План и факт на сегодня'),badge('Декомпозиция плана месяца'))+
+      '<div class="mg-metrics">'+metrics.map(([label,n],i)=>'<div><div>'+label+' · план дня</div><b>'+n+'</b><div>Факт　<span>0</span></div><small>Осталось '+n+'</small>'+meter(0)+'</div>').join('')+'</div>'+
+      row('План месяца 12 000 000 ₽ · факт 8 400 000 ₽ · осталось 3 600 000 ₽ на 7 рабочих дней',badge('Остаток плана / рабочие дни'))+
+      '</div><div class="mg-tasks">'+cap('Поручения по сделкам от руководителя')+
+      table('Менеджер|Поставлено|Выполнено|На проверке|В работе|Срок',[
+       [managers[0],badge(6),badge(4),1,1,'До 10:00'],
+       [managers[1],badge(5),badge(2),1,2,'До 12:00'],
+       [managers[2],badge(4),badge(3),0,1,'До 14:00'],
+       [managers[3],badge(3),badge(2),0,1,'До 16:00']
+      ],'mg-grid')+cap('На чём сосредоточиться сегодня')+
+      table('Задача РОПа|Ответственный|Срок',[
+      ['Проверить, согласовал ли «Контур 24» образцы. Подключиться к переговорам по сроку оплаты.',managers[0],'10:00'],
+      ['Разобрать заявки без первого разговора и назначить повторные звонки.','Ассистент','11:30'],
+      ['Проверить, какие сделки категории B можно перевести в A. Назначить защиту предложений.',managers[1],'14:00'],
+      ['Проверить выполнение поручений и обновить прогноз поступлений по отделу.','РОП','17:00']
+      ],'mg-grid')+'</div></div>';
+  }
+  if (k === 'month') {
+    const sheet = (t,c,r) => cap(t)+table(c,r,'mg-sheet');
+    const head = 'Показатель|Факт месяца|План месяца|Осталось до плана';
+    return page(`
+      <div class="mg-crumb">▣ Битрикс24　 ›　 План на месяц <b>⟳ Обновить　　　Битрикс24</b></div>
+      <div class="mg-plan">
+        <div class="mg-title">План на месяц <span>Сформирован</span></div>
+        <div class="mg-approved">${['План по лидам','План по сделкам','План KPI'].map(x=>'<div><b>✓</b> '+x+' утверждён</div>').join('')}</div>
+        <div class="mg-columns">
+          <div class="mg-paper">
+            <div class="mg-banner">ПЛАН НА МЕСЯЦ</div>
+            <div class="mg-summary">Владелец и РОП согласовали цель на месяц. КОМДИР AI рассчитал, сколько лидов, звонков и предложений нужно для её выполнения.</div>
+            ${table('Месяц|РОП|Команда|Дата защиты плана',[['Ноябрь 2026','Лев Горин','4 менеджера','02.11.2026']],'mg-sheet mg-team')}
+            ${sheet('1. Результаты месяца',head,[
+              ['Договоров подписано, шт.',28,60,32],
+              ['Сумма подписанных договоров с полученной предоплатой, ₽','8 400 000','12 000 000','3 600 000']
+            ])}
+            ${sheet('2. Опережающие показатели','Показатель|Факт месяца|План месяца|Плановая конверсия|Осталось до плана',[
+              ['Дозвоны, шт.',320,800,'—',480],['КП отправлено, шт.',96,160,'20%',64],['Защита КП проведена, шт.',60,120,'75%',60],
+              ['Финальное КП отправлено, шт.',48,90,'75%',42],['Сумма отправленных финальных КП, ₽','11 200 000','18 000 000','—','6 800 000']
+            ])}
+            <div class="mg-note">Плановая конверсия показывает, сколько действий следующего этапа запланировано на 100 действий предыдущего этапа.</div>
+            ${sheet('3. Лиды',head,[['Квалифицировано лидов, шт.',112,240,128]])}
+          </div>
+          <div class="mg-side">
+            ${row('<strong>Сигналы</strong>',badge('Еженедельное<br>обновление'))}
+            <div class="mg-note">Доступно по пятницам с 15:00 до 00:00 МСК.</div>
+            <div class="mg-signal"><b>Договоров меньше плана, сумма выше плана</b>
+              К 20.11<br><br>Подписанные договоры<br><strong>28</strong> из 40 по плану<br>До плана 12 · 70% плана<hr>
+              Сумма договоров с предоплатой<br><strong>8 400 000 ₽</strong> из 8 000 000 ₽ по плану<br>Сверх плана 400 000 ₽ · 105%<br><br>
+              На один договор приходится в среднем <em>300 000 ₽</em> при плане <em>200 000 ₽.</em><br><br>
+              <em>К чему присмотреться</em> — Ближайшие сделки к подписанию.
+            </div>
+            <div class="mg-signal"><b>Лиды и квалификация</b>План на 20.11<br><br>Квалифицировано лидов<br><strong>112</strong> из 160 по плану<br>До плана 48 · 70% плана<hr><em>К чему присмотреться</em> — Заявки без решения о квалификации.</div>
+          </div>
+        </div>
+      </div>`);
+  }
+  if (k === 'day') {
+    const metrics = [
+      ['Договоры / предоплаты',240000,180000],['Дозвоны',26,16],['КП отправлено',7,4],['Защиты КП',5,2],['Договоры / предоплаты, шт.',2,2]
+    ];
+    return page(`
+      ${row('<b style="font-size:32px">Приоритет дня менеджера</b>',sub('Данные на 20.11.2026'))}
+      ${sub('Мой план на день. Мои клиенты. Конкретный следующий шаг.')}
+      <div class="mg-person">${badge('АЛ')} <b>${managers[0]}</b>　·　Отдел продаж</div>
+      Менеджер　${field(managers[0]+'　▼')}
+      <div class="mg-note">Шаги и запросы помощи сохраняются в КОМДИР. CRM автоматически не меняется.</div>
+      <div class="mg-search"><div>Дата　${field('20.11.2026　▣')}</div><div>${field('Найти клиента или сделку')}</div></div>
+      <div class="mg-result">
+        <div class="mg-eyebrow">01 / МОЙ РЕЗУЛЬТАТ</div>
+        ${row(cap('План и факт на день'),badge('Как рассчитан план ↗'))}
+        <div class="mg-metrics">${metrics.map(([t,n,v],i)=>{
+          const fmt=x=>i?x:money(x);
+          return `<div><div>${t} · план дня</div><b>${fmt(n)}</b><div>Факт　<span>${fmt(v)}</span></div>
+          <small>${v===n?'<span style="color:#198457">План выполнен</span>':'Осталось '+fmt(n-v)}</small>
+          ${meter(v/n*100,i?'#306dff':'#bad8f1')}</div>`;
+        }).join('')}</div>
+        ${row('Мой план месяца 3 600 000 ₽ · факт на начало дня 1 920 000 ₽ · осталось 7 рабочих дней',badge('План обновляется из сохранённого плана месяца'))}
+      </div>
+      <div class="mg-tasks">
+        ${cap('Поручения по сделкам от РОПа')}
+        ${table('Поручения|Поставлено|Выполнено|На проверке|В работе|Переход',[['Поручения по сделкам от РОПа',badge(6),badge(4),1,1,field('Открыть ⟶')]],'mg-grid')}
+        ${row('<strong>Ближе к оплатам</strong>','<div class="mg-total"><div>Сегодня в работе<b>7 сделок</b></div><div>Общий бюджет сделок<b>1 040 000 ₽</b></div></div>')}
+        ${table('Очередь и что сделать|Сделки|Бюджет|Переход',[['Уточнить цвет столешниц · '+names[0],1,'480 000 ₽','Открыть ⟶']],'mg-grid')}
+      </div>`);
+  }
+  if (k === 'quality') {
+    const reasons = [['Нет дела',3],['Дело просрочено',7],['Несколько дел',1],['Нет контакта более 14 дней',1],['Нет последнего комментария','—']];
+    const forgotten = [
+      [2,1,'Встроенные шкафы · №М-402',12,'Заказчик передал размеры 18 ниш и ждёт смету по встроенным шкафам к пятнице, 13 ноября.',13],
+      [7,3,'Столы для летней веранды · №М-337',16,'Владелец кафе согласовал размер столов и ждёт расчёт с доставкой.',18],
+      [3,0,'Комплект для переговорной · №М-521',17,'Архитектор подтвердил спецификацию и попросил выставить счёт.',19]
+    ];
+    return page(`
+      <div class="mg-dates">${row('▣　1 нояб. — 20 нояб.　│　'+field('Вся команда　▼'),'День　　 Неделя　 '+badge('Месяц')+'　⟳')}</div>
+      <div class="mg-crumb">▣ Битрикс24　 ›　 Качество работы с базой <b>⟳ Обновить</b></div>
+      <div class="mg-work">
+        ${row('<div class="mg-eyebrow">КОМДИР AI</div><strong>Контроль работы с базой</strong>'+sub('Контроль заполнения CRM'),field('На дату:　20.11.2026　▣')+'　'+field('Менеджер:　Весь отдел　▼')+'　'+field('⚙ Правила проверки'))}
+        <div class="mg-split">
+          <div class="mg-stat">
+            ${cap('Сводка по базе')}
+            ${row('<b>Всего сделок в работе</b>','<strong>60</strong>')}
+            ${row('<b>Сделки с нарушениями</b>','<strong>12</strong>')}
+            <div style="text-align:right">${badge('20% от базы')}</div>
+            ${reasons.map(([t,v])=>row(t,'<b>'+v+'</b>')).join('')}
+            <div class="mg-open">Открыть сделки с нарушениями ⟶</div>
+          </div>
+          <div class="mg-forgot">
+            ${row('Забытые сделки с потребностью',badge('8 сделок'))}
+            ${forgotten.map(([client,person,item,d,desc,due])=>`<div class="mg-event">
+              ${row('<b>'+item+'</b>',badge('В Битрикс24 ↗'))}
+              <small>${names[client]} · ${managers[person]}</small>
+              <b>Разбор контактов ${d}.11.2026</b>${desc}<br>
+              Последний контакт ${d}.11.2026.<br>Срок дела менеджера прошёл ${due}.11.2026.</div>`).join('')}
+          </div>
+        </div>
+        <div class="mg-rating"><b>Антирейтинг менеджеров</b>　　 По количеству уникальных сделок с нарушениями, по убыванию · весь отдел
+        ${table('МЕСТО|МЕНЕДЖЕР|В РАБОТЕ|С НАРУШЕНИЯМИ|ДОЛЯ|ЧАСТАЯ ОШИБКА|',[ [1,managers[1],16,6,'37,5%','Дело просрочено',badge('Разобрать ⟶')], [2,managers[3],15,3,'20%','Нет дела',badge('Разобрать ⟶')] ],'mg-ranks')}</div>
+      </div>`);
+  }
+  const calls = [
+    ['Сроки монтажа','Если привезёте шкафы в среду, когда приедет сборщик? В понедельник уже заезжают гости.',19,1,'Финальное КП отправлено','0:18'],
+    ['Стоимость сборки','В эти сто двадцать тысяч сборка кухни уже входит или за неё платить отдельно?',18,2,'КП отправлено','0:11'],
+    ['Образцы материалов','По фотографии я не пойму, совпадёт ли цвет стола с нашими тумбами. Можно получить образец?',17,0,'Подбор декора','0:15'],
+    ['Доставка партии','Нам нужно поставить все кресла в один день. По частям склад их не примет.',16,3,'Согласование условий','0:12']
+  ];
+  return page(`
+    ${row('<div class="mg-eyebrow">ОТДЕЛ КАЧЕСТВА · КОМДИР AI</div><strong>Контроль за соблюдением технологий продаж</strong>'+sub('Легенда → проверка разговора → понятная рекомендация'),'<div style="text-align:right">'+field('Данные КОМДИР на 20.11.2026')+'<br>'+badge('↓ Скачать HTML с изменениями')+'</div>')}
+    <div class="mg-tabs">${['Статистика','Легенда','Разбор диалогов','Топ возражений','КФУ','Обратная связь от клиентов'].map((t,i)=>'<span><small>0'+(i+1)+'</small>　'+t+'</span>').join('')}</div>
+    <div class="mg-feedback">
+      <div class="mg-scope">${[['Проблемы клиентов',4],['ОС компания',2],['ОС менеджер',1],['ОС продукт и сервис',6]].map(v=>row(...v)).join('')}</div>
+      ${sub('Вопросы покупателей о комплектации, сроках поставки, стоимости и условиях сборки мебели.')}
+      ${calls.map(([t,v,d,i,s,time])=>`<div class="mg-quote">
+        <div>${row(badge('▶ Слушать фрагмент'),badge('▶ Прослушать звонок'),badge('Сделка ↗'))}</div>
+        <b>${t}</b>«${v}»<small>${d}.11.2026 · ${managers[i]} · ${s} · ${time}</small>
+        ${field('Верно')} ${field('Неверно')}
+      </div>`).join('')}
+    </div>`);
+}
+// Strategy dashboards use one rolling year of synthetic factory payments.
+function strategyView(k) {
+  const period='21.11.2025 — 20.11.2026';
+  const wrap = html => '<div class="st-ui">'+html+'</div>';
+  const h = text => '<div class="st-h">'+text+'</div>';
+  const note = text => '<div class="st-note">'+text+'</div>';
+  const card = text => '<div class="st-card">'+text+'</div>';
+  const map='<img class="st-map" src="/kd-cb590ee4b0/tour-map.svg" alt="">';
+  const bar=(n,c)=>'<div class="st-bar"><div style="width:'+n+'%;background:'+c+'"></div></div>';
+  const badge=x=>'<div class="st-badge">'+x+'</div>';
+  const cols=(items,c='')=>'<div class="st-cols '+c+'">'+items.join('')+'</div>';
+  const intro=(name,summary)=>'<div class="st-stamp">Обновлено 20.11.2026, 16:30</div><div class="st-title">'+name+'</div>'+summary;
+  const titleBar='<div class="st-top">Стратегия продаж<span>Вернуться в портал　 ×</span></div>';
+  const geo=k==='geo', matrix=k==='matrix';
+  const filters=()=>{
+    const labels=geo?['Период оплаты','Товары','Город','Тип клиента','Размер заказа','Дилеров в регионе от']:matrix?['Поиск в матрице','Период','Линейка','Тип продукта','Статус','Способ закупки','Регион']:['Продукт','Период','Линейка','Тип продукта','Способ закупки','Регион'];
+    const values=geo?['За год','Все товары','Любой город','Все покупатели','Любая сумма','0']:matrix?['Продукт, раздел или код','За год','Все линейки','Все типы','Все статусы','Все способы','Все регионы']:['Введите название продукта','За год','Все линейки','Все типы','Все способы','Все регионы'];
+    return cols(labels.map((x,i)=>card(note(x)+'<div class="st-field">'+(i||geo?values[i]+'<span>⌄</span>':'<span>'+values[i]+'</span>')+'</div>')).concat(geo?['<div>Сбросить фильтры</div>']:[]),'st-filters '+(geo?'st-geofilters':''));
+  };
+  const stats=()=>cols(['Оплачено',geo?'Покупок':'Заказов','Покупателей',geo?'Из них дилеров':'Вернувшиеся покупатели'].map((x,i)=>card(note(x)+'<div class="st-kpi">'+['96 000 000 ₽','480','240',geo?'132':'45 %'][i]+'</div>'+(!geo&&i===3?note('Ранее уже делали заказ'):''))),'st-stats '+(geo?'st-geostats':''));
+  if(k==='strategy'){
+    return wrap(titleBar+'<div class="st-home"><div><div class="st-title">Стратегия<br>продаж</div>Выберите раздел в меню слева.</div>'+map+
+      '<div class="st-funnel">'+card(h('Воронка по лидам')+[82,58,33].map(n=>bar(n,'#3492f7')).join(''))+'</div><div class="st-tiers">'+card(h('RFM-анализ')+'<div>'+['VIP','Новые','Растущие','Спящие'].map((s,i)=>'<b style="background:'+['#97bdb2','#c6e1fa','#c9eddc','#ffebbd'][i]+'">'+s+'</b>').join('')+'</div>')+'</div></div>');
+  }
+  if(geo) {
+    const labels=[[9,45,'8,6'],[17,57,'14,4'],[24,46,'5,4'],[31,69,'4,2'],[42,61,'6,8'],[56,73,'3,9'],[68,51,'2,2'],[78,76,'1,4'],[12,70,'3,1'],[24,27,'1,8'],[16,40,'1,2'],[35,76,'5,6'],[52,42,'3,3'],[87,30,'0,8'],[86,80,'2,1']];
+    const region='Самарская область';
+    const customers=[['Сеть «Дом на Волге»',4800000,7,'Самара'],['Салон «Шпон №3»',3500000,6,'Тольятти'],['Бюро «Ось 7»',2150000,5,'Самара'],['Студия «Тихий свет»',1980000,4,'Сызрань'],['Салон «Тёплый ясень»',1250000,3,'Самара']];
+    return wrap(titleBar+intro('География продаж','Оплаченные заказы мебели по регионам')+filters()+stats()+
+      card('<div class="st-geo">'+
+        '<div>'+row(h('Продажи по регионам'),'На карте 　 Оплаты, ₽　⌄　　 −　　 ⤢　　 +')+note(region+' · 14 400 000 ₽ · покупок 29 · покупателей 9 · дилеров 5')+
+        '<div class="st-mapbox">'+map+labels.map(([x,y,val])=>'<b style="left:'+x+'%;top:'+y+'%">'+val+' млн</b>').join('')+'<div>'+region+'<br><b>14 400 000 ₽</b></div></div></div>'+
+        '<div class="st-region">'+row(h(region),badge('Все регионы'))+'За год'+note('14 400 000 ₽ · покупок 29 · клиентов 9')+h('Клиенты по оплатам')+
+        customers.map(([n,v,c,city])=>'<div class="st-line">'+row('<u>'+n+'</u>','<b>'+money(v)+'</b>')+note('Покупок '+c+' · '+city)+'</div>').join('')+badge('Все клиенты и сделки')+h('Товары по оплатам')+'</div></div>'));
+  }
+  const leaders=[['Стол рабочий «Вектор» 160 × 80',14400000,48],['Кухня модульная «Лён»',11700000,39],['Шкаф-купе «Грань» с зеркалом',10500000,42],['Стол для переговоров «Форум»',9000000,25],['Стойка ресепшен «Дуга»',7200000,24],['Тумба мобильная «Блок»',4800000,32]];
+  if(k==='products'){
+    const trend=[5,7,6,8,5,9,7,9,8,10,11,11];
+    const dots=trend.map((v,i)=>[82+i*70,250-v*19]);
+    const line='<svg class="st-chart" viewBox="0 0 870 300">'+[0,3,6,9,12].map(v=>'<path d="M82 '+(250-v*19)+'h770" stroke="#d3e4ed"/><text x="70" y="'+(255-v*19)+'" text-anchor="end">'+v+' млн ₽</text>').join('')+
+      '<polygon points="82,250 '+dots.join(' ')+' 852,250" fill="#33a082" opacity=".07"/><polyline points="'+dots.join(' ')+'" stroke="#359579" stroke-width="3" fill="none"/>'+
+      dots.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="white" stroke="#359579" stroke-width="3"/><text x="'+x+'" y="277" text-anchor="middle">'+['дек 25','янв 26','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя'][i]+'</text>').join('')+'</svg>';
+    return wrap('<br>'+note('Стратегия продаж   ›   Наши продукты')+intro('Анализ продуктов','Оплаченные позиции, повторные покупки и вклад продуктов в продажи.')+filters()+stats()+
+      cols([card(h('Динамика оплат')+note(period)+line+'<center>━　 Выбранный период</center><center>Нажмите на точку, чтобы открыть сделки месяца</center>'),
+        card(h('Оплаты по линейкам')+note('Нажмите на линейку, чтобы открыть её в матрице.')+['Офисные столы','Кухни','Шкафы и гардеробные','Стойки ресепшен','Офисные тумбы','Кресла и стулья'].map((x,i)=>{
+          const v=[32,21,16,12,9,6][i];return '<div class="st-cat">'+row(x,'<b>'+money(v*1e6)+'</b>')+bar(v/32*100,['#849cb1','#45ae94','#7aab87','#77d7bc','#f7a2b0','#d7a74a'][i])+'</div>';
+        }).join(''))],'st-sales')+
+      card(h('Вклад продуктов в продажи')+note('По накопленной доле оплат. A — первые 80 % · B — следующие 15 % · C — остаток')+leaders.slice(0,3).map(([n,v])=>'<div class="st-line">'+row(n,'<b>'+money(v)+'</b>')+note('Класс A · '+(v/960000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' % оплат')+'</div>').join('')));
+  }
+  const halves=(matrix?[['Доля оплат лидеров','57 600 000 ₽ · товаров 6',60],['Доля остальных товаров','38 400 000 ₽ · товаров 114',40]]:[['Зелёные сегменты','96 компаний',40],['Требуют внимания','120 компаний',50]]).map(([t,s,v],i)=>'<div class="st-share">'+row('<b>●　'+t+'</b><br>'+s,'<strong>'+v+' %</strong>')+bar(v,i?'#dc7480':'#4fb89f')+'</div>');
+  const globe='<div class="st-globe"><svg viewBox="0 0 300 300"><g transform="rotate(-18 150 150)" stroke="#9fbad0" opacity=".58" fill="none">'+[42,90,125].map(r=>'<ellipse cx="150" cy="150" rx="'+r+'" ry="132"/>').join('')+'<path d="M18 150H282M36 84Q150 126 264 84M36 216Q150 174 264 216"/></g></svg><div>'+(matrix?'120':'240')+note(matrix?'товаров':'компаний')+'</div></div>';
+  if(matrix){
+    const others=[['Полка «Модуль»',340000,17],['Экран акустический «Войлок»',288000,9],['Тумба под принтер «Куб»',272000,8],['Панель реечная «Ясень»',255000,15],['Банкетка «Гостиная»',210000,6],['Комплект опор «Графит»',180000,12]];
+    const list=(caption,items)=>'<div><b>'+caption+'</b>'+items.map(([n,v,c])=>'<div class="st-model">'+row('<b>'+n+'</b>','<b>'+money(v)+'</b>'+note(c+' зак. · ср. '+money(Math.round(v/c))))+'</div>').join('')+'</div>';
+    return wrap(titleBar+intro('Продуктовая матрица','Мебель и комплектующие фабрики «Форма».')+filters()+card(h('Карта продуктовой матрицы')+note('Оплаченные товары · '+period)+cols(halves)+'<div class="st-matrix">'+list('Лидеры по оплатам',leaders)+globe+list('Остальные товары',others)+'</div>'));
+  }
+  const segments=(labels,counts,colors)=>'<div>'+labels.map((x,i)=>'<div class="st-segment" style="background:'+colors[i]+'">'+row('●　'+x,'<b>'+counts[i]+'</b>')+'</div>').join('')+'</div>';
+  const clients=names.map((x,i)=>[x,['Казань','Самара','Уфа','Самара','Пермь','Самара','Сызрань','Москва','Тольятти'][i],['Офисы','Салоны','Отели','Офисы','Дилеры','Дилеры','Студии','Кафе','Салоны'][i],['VIP','На грани','VIP','Выгодные','Спящие','VIP','Растущие','Забытые','VIP'][i],['14.11','08.08','06.11','24.10','02.06','08.11','03.11','05.02','19.11'][i]+'.2026',[6,104,14,27,171,12,17,288,1][i]+' дн.',[12,3,7,5,4,7,4,2,6][i],money([6240,1250,3960,2150,1720,4800,1980,540,3500][i]*1000)]).sort((a,b)=>parseInt(b[7].replace(/\D/g,''))-parseInt(a[7].replace(/\D/g,'')));
+  return wrap(card(row(h('Карта клиентской базы')+note('8 сегментов · Доли от всей базы'),'<b style="color:#aa354c">36 клиентов на грани ухода</b>')+cols(halves)+
+    '<div class="st-rfm">'+segments(['VIP','Новые','Растущие','Выгодные'],[42,18,15,21],['#356650','#e1f2fc','#e8f6eb','#d5edde'])+globe+segments(['На грани','Забытые','Спящие','Остальные клиенты'],[36,32,52,24],['#a4565d','#f6d6d8','#fff0c6','#ebeff3'])+'</div><center>Вне двух групп — 24 компании (10 %)</center>')+
+    '<div class="st-clients">'+row(h('Все клиенты')+note('240 клиентов'),badge('Поиск по названию, городу или номеру компании　　　　　　　　　'),badge('По сумме покупок　⌄'))+table('Компания|Город|Тип|Сегмент|Последняя покупка|Давность|Покупок|Оплачено за год',clients)+'</div>');
+}
+const dialog=q('dialog'), shot=q('.shot'), big=q('.big'), pane=q('.pane');
+let key, zoom=1, group=-1;
+function view(k){
+ const st=['strategy','rfm','geo','matrix','products'].includes(k);
+ const body=st?strategyView(k):['pay','base','deal'].includes(k)?board(k==='base'):k==='zones'?zones():k==='risk'?risk():k==='lost'?lost():managerView(k);
+ return '<div class="workspace">'+side(k,st)+'<div class="report">'+body+'</div><div class="orb">Ai</div>'+(k==='deal'?drawer():'')+'</div>';
+}
+function scale(){
+ if(shot.firstElementChild)shot.firstElementChild.style.transform='scale('+shot.clientWidth/2048+')';
+ if(!dialog.open)return;
+ let w=Math.min(pane.clientWidth,pane.clientHeight*2048/1200)*zoom;
+ big.style.width=Math.floor(w)+'px';big.style.height=Math.floor(w*1200/2048)+'px';
+ big.firstElementChild.style.transform='scale('+w/2048+')';
+ q('#fit').textContent=Math.round(100*zoom)+'%';
+ q('#minus').disabled=zoom<=1;q('#plus').disabled=zoom>=6;
+}
+function choose(k){
+ const g=groups.findIndex(a=>a[3].includes(k));
+ const [label,head,desc,...checks]=screens[k];
+ key=k;
+ if(g!==group){
+  group=g;
+  q('select').value=g;
+  root.querySelectorAll('[data-g]').forEach((el,i)=>el.setAttribute('aria-pressed',i===g));
+  q('.links').innerHTML=groups[g][3].map(v=>`<button data-k="${v}">${screens[v][0]}</button>`).join('');
+ }
+ root.querySelectorAll('[data-k]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.k===k));
+ q('h3').textContent=head;q('.desc').textContent=desc;
+ q('.caption').textContent=groups[g][2]+' / '+label;
+ q('.preview').setAttribute('aria-label','Увеличить экран · '+label);
+ q('.checks').innerHTML=checks.map(t=>'<div>'+ico('CircleCheck')+t+'</div>').join('');
+ const nextKey=all[(all.indexOf(k)+1)%all.length];
+ q('#forward').textContent='Далее · '+(nextKey==='pay'?'Потенциал оплат':screens[nextKey][0])+' →';
+ shot.innerHTML=view(k);
+ q('.top strong').textContent=(all.indexOf(k)+1)+' / '+all.length+'　'+label;
+ if(dialog.open)enlarge();else scale();
+}
+function enlarge(){
+ if(!dialog.open)dialog.showModal();
+ big.innerHTML=shot.innerHTML;big.setAttribute('aria-label',screens[key][1]);big.setAttribute('role','img');
+ zoom=1;scale();pane.scrollTo(0,0);
+}
+function adjust(factor){
+ const cx=(pane.scrollLeft+pane.clientWidth/2)/big.offsetWidth,cy=(pane.scrollTop+pane.clientHeight/2)/big.offsetHeight;
+ zoom=factor?Math.min(6,Math.max(1,zoom*factor)):1;scale();
+ pane.scrollTo(cx*big.offsetWidth-pane.clientWidth/2,cy*big.offsetHeight-pane.clientHeight/2);
+}
+function step(d){choose(all[(all.indexOf(key)+d+all.length)%all.length])}
+q('select').onchange=e=>choose(groups[e.target.value][3][0]);
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(e.target===dialog)dialog.close();
+ if(!b)return;
+ if(b.dataset.g!=null)choose(groups[b.dataset.g][3][0]);
+ if(b.dataset.k)choose(b.dataset.k);
+ if(b.dataset.step)step(+b.dataset.step);
+ if(b.id==='forward'&&q('.links').getBoundingClientRect().top<100){
+   q('.links').style.scrollMarginTop='110px';
+   q('.links').scrollIntoView({block:'start',behavior:'instant'});
+ }
+ if(b.classList.contains('preview'))enlarge();
+ if(b.id==='fit')adjust(0);
+ if(b.id==='plus')adjust(1.5);
+ if(b.id==='minus')adjust(1/1.5);
+ if(b.id==='close')dialog.close();
+ if(b.id==='market')selectSection(11);
+ if(b.id==='request')openLead('demo',1);
+});
+dialog.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+});
+dialog.addEventListener('close',()=>{big.replaceChildren();q('.preview').focus({preventScroll:true})});
+let drag;
+pane.onpointerdown=e=>{if(e.pointerType==='mouse'&&zoom>1){pane.setPointerCapture(e.pointerId);drag=[e.clientX+pane.scrollLeft,e.clientY+pane.scrollTop]}};
+pane.onpointermove=e=>{if(drag)pane.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)};
+pane.onlostpointercapture=()=>{drag=null};
+pane.ondblclick=()=>adjust(zoom===1?2:0);
+new ResizeObserver(scale).observe(shot);
+new ResizeObserver(scale).observe(pane);
+choose('month');
+})();
+
+</script>
 <script src="/kd-cb590ee4b0/cta.js"></script><script>(()=>{
  const assistant=document.createElement('aside');
  assistant.className='help-pavel';
@@ -680,7 +1178,17 @@ if(document.documentElement.classList.contains('kd-product')){
  const source=document.querySelector('.bar nav a[href="/?page=product"]');
  if(!source || document.getElementById('kd-about')) return;
  document.querySelector('.kd-links [data-view="list"]')?.remove();
- document.querySelector('.kd-links')?.prepend(source.cloneNode(true));
+ const how=document.querySelector('nav [data-how]');
+ document.querySelector('.kd-links')?.prepend(how.cloneNode(true),source.cloneNode(true));
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-how]'))return;
+  e.preventDefault();
+  const host=document.getElementById('demo');
+  if(modal.open)modal.close();
+  host.shadowRoot.querySelector('[data-g="0"]').click();
+  if(location.hash!=='#demo')history.pushState(null,'','#demo');
+  host.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
+ });
  document.addEventListener('click',event=>{
   if(!event.target.closest('[data-view="menu"]'))return;
   document.querySelector('dialog .body [data-view="list"]')?.remove();
@@ -690,7 +1198,10 @@ if(document.documentElement.classList.contains('kd-product')){
   link.className='item';
   const icon=first.querySelector('svg');
   if(icon)link.append(icon.cloneNode(true));
-  first.before(link);
+  const howLink=how.cloneNode(true);
+  howLink.className='item';
+  if(icon)howLink.append(icon.cloneNode(true));
+  first.before(howLink,link);
  });
 })();
 </script><script>
@@ -726,7 +1237,7 @@ if(document.documentElement.classList.contains('kd-product')){
     ['На сегодня','Менеджеру нужно найти новые проекты и связаться с салонами, которым пора пополнить запасы. РОП проверит, сколько новых сделок категорий А и Б появилось в воронке.']
    ],
    result:'Теперь РОП видит, где нужен разбор переговоров, а где команде пора заняться поиском клиентов.',
-   group:0, screen:'pay', label:'Открыть прогноз поступлений'
+   group:1, screen:'pay', label:'Открыть прогноз поступлений'
   },
   {
    art:6, problem:'От заявки до ключей', caption:'КОМДИР AI для застройщиков',
@@ -765,7 +1276,7 @@ if(document.documentElement.classList.contains('kd-product')){
     ['Забытые клиенты','Вернуть в работу салоны, которые пропустили очередную закупку.']
    ],
    result:'К концу дня РОП проверяет, кто выполнил поручения, какие сделки продвинулись и где завтра нужно вмешаться. Владелец видит результат работы отдела без участия в каждой планёрке.',
-   group:2, screen:'month', label:'Открыть план отдела'
+   group:0, screen:'rop', label:'Открыть план отдела'
   },
   {
    art:3, problem:'Лидов больше, оплат столько же', caption:'КОМДИР AI · От лида до оплаты',
@@ -777,7 +1288,7 @@ if(document.documentElement.classList.contains('kd-product')){
    summary:'КОМДИР AI отслеживает весь путь клиента от первой заявки до поступления денег. На каждом этапе система сопоставляет действия команды с результатом и показывает руководителю отдела продаж, где и почему теряется больше всего клиентов.',
    example:'Салонам отправили 30 предложений на поставку мебели. С 18 покупателями менеджеры не назначили следующий разговор. РОП видит главную причину потерь и добавляет в стандарт простое правило — согласовать время разбора расчёта до отправки КП.',
    result:'Ассистент видит заявки без первого контакта. Менеджер получает список клиентов, которым пора перезвонить. РОП видит просрочки и проверяет, стало ли больше оплат после изменения стандарта.',
-   group:1, screen:'risk', label:'Посмотреть сделки под угрозой'
+   group:2, screen:'risk', label:'Посмотреть сделки под угрозой'
   },
   {
    art:4, problem:'Заявки зависают в CRM', caption:'КОМДИР AI · Контроль воронки',
