@@ -20,6 +20,9 @@ body>.site{background:linear-gradient(180deg,#fbfaf9,#f6f8fd 70%,#fff)}
  header .bar{width:clamp(1190px,88vw,2120px)}
  header .bar nav{gap:clamp(13px,1.22vw,34px)}
 }
+@media(min-width:1081px) and (max-width:1190px){header .bar{font-size:13px;width:96%;max-width:96%}header .bar nav{gap:12px}header .bar .brand-pair{--mark:80px}header .bar .top-actions{gap:14px}}
+.kd-shift{margin:18px 0}.kd-shift>div{border-top:1px solid #ffffff26;padding:13px 0;display:grid;grid-template-columns:26% 1fr;gap:12px}.kd-shift dt{color:#93cdff;font-weight:600}.kd-shift dd{margin:0;line-height:1.4;color:#ebf1ff}@media(max-width:600px){.kd-shift>div{display:block}.kd-shift dt{margin-bottom:5px}}
+.kd-order{padding:16px;background:#132746;border:1px solid #44658f;border-radius:16px;font-size:16px;margin:12px 0 20px}.kd-order label,.kd-order span{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0}.kd-order input{padding:7px;border-radius:6px;background:#071831;border:1px solid #83aee4;width:88px;font:inherit;color:white;text-align:center}.kd-order div{border-top:1px solid #ffffff36;margin-top:8px;padding-top:8px}.kd-order b{color:#a7d6ff;white-space:nowrap}
 html.kd-product body{background:#080b17}
 html.kd-product body>:not(#kd-about):not(svg):not(dialog){display:none!important}
 </style>
@@ -416,6 +419,50 @@ if(document.documentElement.classList.contains('kd-product')){
  if (document.getElementById('kd-about')) return;
  const topics = [
   {
+   art:8, problem:'Ручная работа съедает время', caption:'КОМДИР AI · Свыше 50 калькуляторов',
+   risks:[
+    ['Ручной расчёт','Пока менеджер считает заказ вручную и собирает КП, клиент ждёт цену.','Автоматический расчёт','В КОМДИР AI свыше 50 видов калькуляторов. Итог расчёта сразу попадает в КП.',0],
+    ['Разные суммы в документах','Менеджер изменил заказ в CRM, но в договор перенёс старую сумму.','Подготовка документов','КОМДИР AI заполняет CRM и готовит КП и договор по одним данным.',3]
+   ],
+   headline:'Один расчёт для CRM, КП и договора',
+   summary:'В КОМДИР AI реализовано свыше 50 видов калькуляторов. Менеджер выбирает нужный расчёт и проверяет параметры заказа. Система рассчитывает стоимость, заполняет поля CRM и подставляет данные в шаблоны коммерческого предложения и договора.',
+   sampleTitle:'Демо · Расчёт заказа для отеля',
+   example:'Отель меняет количество кресел. Измените его в расчёте и сравните суммы в документах.',
+   result:'Менеджеру остаётся проверить условия и обсудить заказ с клиентом. Повторно вводить цены и количество в каждый документ не нужно.',
+   calculator:true, label:'Другие примеры автоматизации'
+  },
+  {
+   art:5, problem:'РОП есть, а руководите вы', caption:'КОМДИР AI — помощник РОПа',
+   risks:[
+    ['РОП продаёт сам','РОП сам закрывает сделки. Планёрки и разборы всё ещё ведёте вы.','План дня РОПа','КОМДИР AI даёт РОПу план на день — какие сделки разобрать и кому помочь.',1],
+    ['Задачи без контроля','На планёрке договорились вернуть клиентов. Через неделю никто не позвонил.','Контроль поручений','РОП видит, кто пропустил звонок, кому нужна помощь и что проверить сегодня.',2]
+   ],
+   headline:'С чего РОПу начать рабочий день?',
+   summary:'КОМДИР AI — в первую очередь помощник руководителя отдела продаж. К утренней планёрке система собирает план на день по пяти блокам. РОП видит, где рискует потерять деньги и в каких сделках нужна его помощь.',
+   sampleTitle:'План дня РОПа на мебельной фабрике',
+   plan:[
+    ['Сделки','Проверить оплату заказа на 40 кресел. Если счёт задержали из-за срока поставки, подключить производство.'],
+    ['Команда','Разобрать с менеджером два звонка, после которых покупатели не согласились на замер.'],
+    ['Лиды','Назначить ответственных за заявки, по которым ещё не было первого звонка.'],
+    ['Действия','До обеда проверить, отправил ли менеджер обещанные расчёты и назначил ли следующий разговор.'],
+    ['Забытые клиенты','Вернуть в работу салоны, которые пропустили очередную закупку.']
+   ],
+   result:'К концу дня РОП проверяет, кто выполнил поручения, какие сделки продвинулись и где завтра нужно вмешаться. Владелец видит результат работы отдела без участия в каждой планёрке.',
+   group:2, screen:'month', label:'Открыть план отдела'
+  },
+  {
+   art:3, problem:'Лидов больше, оплат столько же', caption:'КОМДИР AI · От лида до оплаты',
+   risks:[
+    ['Потеря после КП','Отправили 30 предложений. С 18 клиентами не договорились о следующем звонке.','Причина потерь','РОП видит причину потерь. ИИ подскажет менеджеру, с кем назначить разбор КП.',0],
+    ['Заявка осталась без ответа','Ассистент передал заявку менеджеру. Оба уверены, что клиенту уже позвонили.','Сигнал ответственному','ИИ напомнит ответственному о звонке, а РОПу покажет просрочку.',6]
+   ],
+   headline:'Где вы теряете продажи на пути от лида до оплаты?',
+   summary:'КОМДИР AI отслеживает весь путь клиента от первой заявки до поступления денег. На каждом этапе система сопоставляет действия команды с результатом и показывает руководителю отдела продаж, где и почему теряется больше всего клиентов.',
+   example:'Салонам отправили 30 предложений на поставку мебели. С 18 покупателями менеджеры не назначили следующий разговор. РОП видит главную причину потерь и добавляет в стандарт простое правило — согласовать время разбора расчёта до отправки КП.',
+   result:'Ассистент видит заявки без первого контакта. Менеджер получает список клиентов, которым пора перезвонить. РОП видит просрочки и проверяет, стало ли больше оплат после изменения стандарта.',
+   group:1, screen:'risk', label:'Посмотреть сделки под угрозой'
+  },
+  {
    art:4, problem:'Заявки зависают в CRM', caption:'КОМДИР AI · Контроль воронки',
    risks:[
     ['Сделка без движения','Клиент пять дней ждёт счёт. В CRM всё по-прежнему «В работе».','Контроль воронки','КОМДИР AI каждую секунду ищет зависшие сделки и показывает их менеджеру и РОПу.',0],
@@ -469,8 +516,32 @@ if(document.documentElement.classList.contains('kd-product')){
   if(journey||drag||more.disabled)return;
   pinCard();
   const panel=$('.body');
-  panel.innerHTML=heading(topic.headline)+'<p>'+topic.summary+'</p><h3>Пример из продаж мебели</h3><p>'+topic.example+'</p><p>'+topic.result+'</p><button class="item" type="button" data-open-screen>'+topic.label+arrow+'</button>'+leadButton('demo','Записаться на демо',-1);
+  const sample=topic.plan
+   ? '<dl class="kd-shift">'+topic.plan.map(([block,task])=>'<div><dt>'+block+'</dt><dd>'+task+'</dd></div>').join('')+'</dl>'
+   : '<p>'+topic.example+'</p>';
+  panel.innerHTML=heading(topic.headline)+'<p>'+topic.summary+'</p><h3>'+(topic.sampleTitle||'Пример из продаж мебели')+'</h3>'+sample+'<p>'+topic.result+'</p><button class="item" type="button" data-open-screen>'+topic.label+arrow+'</button>'+leadButton('demo','Записаться на демо',-1);
+  if(topic.calculator){
+   const box=document.createElement('div');
+   box.className='kd-order';
+   box.innerHTML='<label>Кресла, шт. <input type="number" min="1" max="9999" step="1" inputmode="numeric" value="40"></label><span>Цена за штуку <b>8 500 ₽</b></span><div aria-live="polite"></div>';
+   const qty=box.querySelector('input'), docs=box.querySelector('div');
+   function calculate(){
+    const n=qty.valueAsNumber;
+    if(!Number.isInteger(n)||n<1||n>9999){
+     docs.textContent='Укажите целое число от 1 до 9 999.';
+     qty.setAttribute('aria-invalid','true');
+     return;
+    }
+    qty.removeAttribute('aria-invalid');
+    const sum=(n*8500).toLocaleString('ru-RU')+' ₽';
+    docs.innerHTML=['Сделка в CRM','Сумма в КП','Сумма в договоре'].map(title=>'<span>'+title+'<b>'+sum+'</b></span>').join('');
+   }
+   qty.addEventListener('input',calculate);
+   calculate();
+   panel.querySelector('h3 + p').after(box);
+  }
   panel.querySelector('[data-open-screen]').onclick=()=>{
+   if(topic.calculator){selectSection(active,example===0?0:3);return}
    const tour=document.getElementById('demo').shadowRoot;
    tour?.querySelector('[data-g="'+topic.group+'"]')?.click();
    tour?.querySelector('[data-k="'+topic.screen+'"]')?.click();
