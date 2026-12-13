@@ -59,6 +59,24 @@ if(['product','developers','academy','company'].includes(kdView)){
  header .bar .top-actions{gap:1vw}
 }
 header .bar nav a{white-space:nowrap}
+header .bar nav a.kd-builders{padding:.49em .74em;font-weight:600;line-height:1.2;color:#a8d7ff;border:1px solid #78abfa69;border-radius:999px;background:#489fff21;transition:background .16s,color .16s}
+header.day .bar nav a.kd-builders{background:#e8f3ff;border-color:#bad9ff;color:#1153b9}
+header .bar nav a.kd-builders:hover,header .bar nav a.kd-builders:focus-visible{background:#1261df;border-color:#1261df;color:white}
+dialog .body .kd-builders.item{border-radius:11px;padding-left:10px;padding-right:10px;color:#96ccff;background:#172d52;border-color:#3e70af}
+@media(min-width:1081px){
+ header .bar{max-width:96%;width:min(94%,2290px);font-size:clamp(13px,1vw,23px)}
+ header .bar nav{gap:clamp(9px,.9vw,22px)}
+ header .bar .top-actions{gap:1vw}
+}
+@media(min-width:1081px) and (max-width:1310px){
+ header .bar a[href="/?page=academy"] span{display:none}
+ header .bar{width:96%}header .bar .brand-pair{--mark:75px}
+ header .bar .contact{padding:.7em .88em}
+}
+@media(min-width:1081px) and (max-width:1125px){
+ header .bar{font-size:12.5px}
+ header .bar nav{gap:9px}
+}
 </style></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -91,7 +109,7 @@ header .bar nav a{white-space:nowrap}
 
 <header class="day"><div class="bar">
 <a class="brand-pair" href="#top" aria-label="ИТ-НИКА и КОМДИР AI, в начало страницы"><span class="wordmark it-nika"><img src="/kd-cb590ee4b0/it-nika.png" alt="ИТ-НИКА"></span><i aria-hidden="true"></i><span class="wordmark komdir-ai"><svg viewBox="0 0 1620 448" role="img" aria-label="КОМДИР AI"><use href="#komdir"/></svg></span></a>
-<nav><a href="#demo" data-how>Как это работает?</a><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><a href="/?page=company">О компании</a></nav>
+<nav><a href="#demo" data-how>Как это работает?</a><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия<span> КОМДИР AI</span></a><a class="kd-builders" href="/?page=developers">Для застройщиков</a><a href="/?page=company">О компании</a></nav>
 <div class="top-actions"><button data-view="contact" class="talk">Связаться</button><button data-view="product" data-i="8" class="contact">Диагностика</button></div>
 <button data-view="menu" class="menu" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header><div class="site">
@@ -251,48 +269,74 @@ header .bar nav a{white-space:nowrap}
 #kd-about .dv-strip p,#kd-about .dv-display p{font-size:.98em;margin-top:.5em}
 #kd-about .dv-block{margin:clamp(54px,6vw,108px) auto;scroll-margin-top:106px}
 #kd-about .dv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:1.55em 0}
-#kd-about .dv-tabs button{font:inherit;font-size:.92em;color:#e3eaff;padding:.63em 1em;border-radius:32px;border:1px solid #485876;background:#11182d}
-#kd-about .dv-tabs button:is(:hover,[aria-pressed=true]){background:#225aea;border-color:#629aff;color:white}
-#kd-about .dv-display h3{font-size:clamp(23px,2.2vw,40px)}
-#kd-about .dv-display p{max-width:90ch;margin-bottom:1.45em}
-#kd-about .dv-display img{max-height:76vh;object-fit:contain}
-#kd-about .dv-table{overflow:auto;background:white;color:#142c4a;padding:1em;border-radius:16px}
-#kd-about .dv-table table{font:inherit;font-size:.93em;text-align:left;width:100%;min-width:815px;border-collapse:collapse}
-#kd-about .dv-table :is(th,td){padding:1em;border:1px solid #dfe6f3;vertical-align:top}
-#kd-about .dv-table th{background:#ebf3ff}
-#kd-about .dv-table td{background:#fff4f5}
-#kd-about .dv-table tr:last-child td{background:#fff9ee}
-#kd-about .dv-table b{color:#cf253c}
-#kd-about .dv-table strong{display:block;padding:.4em 0 1em}
+#kd-about .dv-tabs button{font:inherit;font-weight:500;font-size:.92em;color:#d9e7ff;padding:.69em 1.08em;border-radius:32px;border:1px solid #435477;background:#10172a;transition:background .15s,border-color .15s}
+#kd-about .dv-tabs button:hover{border-color:#87b6ff;background:#17284d}
+#kd-about .dv-tabs button[aria-pressed=true]{background:linear-gradient(112deg,#0964fb,#4858fa);border-color:#74a5ff;color:white;box-shadow:0 6px 22px #2264f238}
+#kd-about .dv-display h3{font-size:clamp(23px,2.2vw,40px);line-height:1.15}
+#kd-about .dv-display>p{max-width:92ch;margin:.68em 0 1.35em}
+#kd-about .dv-panel{display:grid;grid-template-columns:100%;gap:1.45em;padding:clamp(14px,1.9vw,31px);border:1px solid #304268;border-radius:24px;background:radial-gradient(ellipse at 91% -16%,#213668,transparent 58%),linear-gradient(150deg,#141e38,#0d1327 85%)}
+#kd-about .dv-frame{display:flex;flex-direction:column;align-items:stretch;width:100%;cursor:zoom-in;text-align:left;background:transparent;gap:.88em;min-width:0;color:white}
+#kd-about .dv-bar{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:1.02em;letter-spacing:-.02em;line-height:1.26}
+#kd-about .dv-bar>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#a8cbff;letter-spacing:0;font-size:.81em}
+#kd-about .dv-bar>span svg{flex:none}
+#kd-about .dv-frame img{display:block;width:100%;height:auto;object-fit:contain;background:white;border-radius:12px;box-shadow:0 0 0 1px #98afe548;transition:box-shadow .22s}
+#kd-about .dv-frame:hover img{box-shadow:0 0 0 2px #77b9ff}
+#kd-about .dv-pics{display:grid;gap:1.2em;align-items:start;grid-template-columns:100%}
+#kd-about [data-report=booking] .dv-pics{grid-template-columns:1fr 1fr}
+#kd-about [data-report=booking] .dv-frame img{aspect-ratio:1.24}
+#kd-about .dv-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5em}
+#kd-about .dv-points>div{border-top:1px solid #8da7e13d;padding-top:1em}
+#kd-about .dv-points b{color:#74b2ff;font-size:.84em;margin-right:.65em;font-variant-numeric:tabular-nums}
+#kd-about .dv-points strong{font-size:1.04em;line-height:1.27}
+#kd-about .dv-points p{margin-top:.46em;font-size:.91em;line-height:1.48}
+#kd-about .dv-route{display:grid;gap:1.4em;align-content:start}
+#kd-about [data-report=contract] .dv-panel{grid-template-columns:4fr 6fr;align-items:start}
+#kd-about [data-report=contract] .dv-points{grid-template-columns:100%;gap:1.1em}
+@media(min-width:1060px){
+ #kd-about [data-report=zones] .dv-panel,#kd-about [data-report=showings] .dv-panel,#kd-about [data-report=owner] .dv-panel{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);align-items:center}
+ #kd-about :is([data-report=zones],[data-report=showings],[data-report=owner]) .dv-points{grid-template-columns:100%;gap:1.1em}
+ #kd-about :is([data-report=zones],[data-report=showings],[data-report=owner]) .dv-points>div:first-child{border:0;padding:0}
+}
 #kd-about .dv-note{margin-top:1em;font-size:.83em;color:#a6b6d0}
-#kd-about .dv-pop{position:fixed;inset:0;width:98vw;height:94dvh;max-width:none;max-height:none;overflow:hidden;margin:auto;padding:0;border:1px solid #bbc9ea;border-radius:12px;background:white}
+#kd-about .dv-pop{position:fixed;inset:0;width:97vw;height:94dvh;max-width:none;max-height:none;overflow:hidden;margin:auto;padding:0;border:1px solid #5971a1;border-radius:18px;background:#0e1730}
 #kd-about .dv-pop[open]{display:flex;flex-direction:column}
-#kd-about .dv-pop::backdrop{background:#040916df}
-#kd-about .dv-pop>div:first-child{padding:10px;background:#122448;display:flex;gap:16px;justify-content:flex-end}
-#kd-about .dv-pop button{color:white;padding:.45em 1em;border:1px solid #ffffff66;border-radius:22px;font-size:15px}
-#kd-about .dv-pop>div+div{overflow:auto;flex:1}
-#kd-about .dv-pop img{width:100%;height:100%;object-fit:contain;display:block;max-width:none}
-#kd-about .dv-pop img.zoomed{height:auto;width:max(1450px,130vw)}
+#kd-about .dv-pop::backdrop{background:#040916e8}
+#kd-about .dv-pop>div:first-child{padding:12px 16px;background:#142142;display:flex;gap:10px;justify-content:flex-end;align-items:center;color:#fff}
+#kd-about .dv-pop strong{font-size:16px;margin-right:auto}
+#kd-about .dv-pop button{color:white;padding:.55em 1em;border:1px solid #ffffff66;border-radius:22px;font-size:15px;white-space:nowrap}
+#kd-about .dv-pop>div+div{overflow:auto;flex:1;overscroll-behavior:contain}
+#kd-about .dv-pop img{width:100%;height:100%;object-fit:contain;display:block;max-width:none;cursor:zoom-in}
+#kd-about .dv-pop img.zoomed{height:auto;width:max(1140px,130vw);cursor:zoom-out}
+body:has(.dv-pop[open]){overflow:hidden}
+@media(max-width:850px){
+ #kd-about .dv-points{grid-template-columns:100%;gap:1em}
+ #kd-about [data-report=booking] .dv-pics,#kd-about [data-report=contract] .dv-panel{grid-template-columns:100%}
+ #kd-about .dv-tabs button{padding:.68em .9em}
+ #kd-about .dv-panel{border-radius:18px;gap:1em}
+ #kd-about .dv-frame img{border-radius:8px}
+ #kd-about .dv-bar{font-size:.98em}
+}
+@media(max-width:615px){
+ #kd-about .dv-pop strong{display:none}
+ #kd-about .dv-pop>div:first-child{justify-content:space-between;padding:10px}
+ #kd-about .dv-bar>span{font-size:0;gap:0}
+ #kd-about .dv-bar>span svg{width:19px;height:19px}
+ #kd-about .dv-pop button{font-size:14px}
+ #kd-about .dv-panel{padding:14px}
+}
 @media(max-width:870px){#kd-about .dv-intro{grid-template-columns:100%;gap:30px}#kd-about .dv-strip{grid-template-columns:repeat(2,1fr)}#kd-about .dv-intro .ka-label{font-size:.72em;letter-spacing:.09em}}
 @media(max-width:580px){#kd-about .dv-strip{grid-template-columns:100%}#kd-about .dv-tabs{gap:6px}#kd-about .dv-tabs button{font-size:13px;padding:8px 10px}#kd-about .dv-intro h1{font-size:10vw}#kd-about .dv-intro .ka-label{line-height:1.5}#kd-about .dv-intro .ka-label:before{display:none}#kd-about .dv-strip>div{padding:1.1em}}
 </style>
 <div class="dv-intro">
  <div><div class="ka-label">КОМДИР AI для застройщиков</div><h1>От заявки<br><span>до ключей</span></h1>
- <p>Покупатель посмотрел квартиру, попросил расчёт ипотеки и пропал. Менеджер отметил «дорого». КОМДИР AI сверит запись с разговором и покажет РОПу, что покупатель всё ещё ждёт расчёт.</p>
+ <p>КОМДИР AI показывает, какая реклама приводит покупателей, почему после показа не бронируют квартиру и что задерживает договор. Владелец видит результат по каждому ЖК, а РОП — сделки, которым сегодня нужно внимание.</p>
  <a href="#reports" class="ka-action">Посмотреть отчёты ↓</a></div>
  <div><button class="dv-image" aria-label="Увеличить круговой дашборд"><img src="/kd-cb590ee4b0/homes/zones.webp" alt="Контроль продаж по шести ключевым зонам застройщика" width="2050" height="1337"></button><div class="dv-note">Демо по всем ЖК. После 23 из 96 показов менеджеры не назначили следующий контакт.</div></div>
 </div>
 <div class="dv-block" id="reports"><div class="ka-label">Экраны КОМДИР AI</div><h2>Что видит <span>руководитель</span></h2>
 <div class="dv-tabs" role="group" aria-label="Отчёты для застройщиков"></div>
-<div class="dv-display" aria-live="polite"><h3></h3><p></p><button class="dv-image" aria-label="Увеличить отчёт"><img alt=""></button>
-<div class="dv-table" tabindex="0" role="region" aria-label="Проверка отказов по трём квартирам">
-<strong>Отказные сделки · 3 сделки на 27,5 млн ₽</strong>
-<table><thead><tr><th>Квартира</th><th>Отказ в CRM</th><th>Что выяснил КОМДИР AI</th><th>Вероятность возврата и следующий шаг</th></tr></thead><tbody>
-<tr><td>ЖК «Северный»<br>58 м² · 9,3 млн ₽</td><td>Дорого</td><td>Покупатель просил пересчитать платёж со взносом 1,8 млн ₽. Расчёт не отправили.</td><td><b>78%</b> · Отправить два варианта оплаты и согласовать звонок.</td></tr>
-<tr><td>ЖК «Парк»<br>29 м² · 6,4 млн ₽</td><td>Не дозвонились</td><td>Покупатель просил звонить после 19:00. Обе попытки были днём.</td><td><b>72%</b> · Позвонить вечером и подтвердить дату показа.</td></tr>
-<tr><td>ЖК «Речной»<br>74 м² · 11,8 млн ₽</td><td>Выбрал другой ЖК</td><td>Покупатель сравнивает два проекта. Готов рассмотреть корпус, где ключи выдают раньше.</td><td><b>58%</b> · Предложить две квартиры с более ранней выдачей ключей.</td></tr>
-</tbody></table></div></div>
-<div class="dv-note">Демонстрационные данные. Нажмите на снимок, чтобы рассмотреть детали.</div>
+<div class="dv-display" aria-live="polite"></div>
+<div class="dv-note">Демонстрационные данные из разных проектов. Нажмите на экран, чтобы рассмотреть детали.</div>
 </div>
 <div class="dv-block"><div class="ka-label">Путь покупателя</div><h2>Кто отвечает за <span>следующий шаг</span></h2><br>
 <div class="dv-strip">
@@ -304,7 +348,7 @@ header .bar nav a{white-space:nowrap}
 <div><small>06</small><h3>Приёмка и ключи</h3><p>Если служба приёмки работает в подключённой CRM, в карточке квартиры остаются дата осмотра, замечания, сроки устранения и отметка о передаче ключей.</p></div>
 </div></div>
 <div class="ka-final"><strong>Разберём воронку одного ЖК. Покажем, где покупатели останавливаются между показом и бронью и кому стоит позвонить сегодня.</strong><button class="ka-action" data-apply="demo" data-index="0">Записаться на показ →</button></div>
-<dialog class="dv-pop" aria-label="Увеличенный отчёт"><div><button>Увеличить</button><button>Закрыть ×</button></div><div><img alt=""></div></dialog>
+<dialog class="dv-pop" aria-label="Увеличенный отчёт"><div><strong></strong><button>Увеличить</button><button>Закрыть ×</button></div><div><img alt=""></div></dialog>
 </template>
 <template id="school-template"><style>
 #kd-about .ac-cover{display:grid;grid-template-columns:1.26fr 1fr;gap:6%;align-items:center;padding:clamp(48px,6.3vw,115px) 0}
@@ -1122,36 +1166,84 @@ if(document.documentElement.classList.contains('kd-product')){
  if(kdView==='developers'){
   document.querySelector('#kd-about [role=main]').replaceChildren(document.getElementById('dev-template').content);
   document.querySelectorAll('#kd-about [data-apply]').forEach(x=>x.dataset.index='0');
+  // Each image is an interface from the two property developer presentations.
   const screens=[
- ['refusals','Отказы','Какие отказы стоит перепроверить','КОМДИР AI сопоставляет причину отказа с разговором. РОП видит, по каким квартирам ещё можно вернуть покупателя в диалог.'],
- ['zones','Ключевые зоны','Где отстаём от плана','Из 420 заявок квалификацию прошли 252. Менеджеры провели 96 показов при плане 100, а до брони дошли 42 покупателя при плане 60. На планёрке стоит разобрать звонки после показа.'],
- ['owner','Все ЖК','Какой проект требует внимания','Собственник сравнивает договоры, поступления и прогноз по проектам. Из общей суммы можно перейти к конкретному ЖК.'],
- ['feedback','Показы','Почему после показа не бронируют','По обратной связи покупателей руководитель видит, что помешало принять решение и какой вопрос менеджер оставил без ответа.'],
- ['tour','Презентация квартир','Как менеджер объясняет выгоду','Клиенту с ребёнком важна тишина. На разборе РОП проверяет, объяснил ли менеджер, куда выходят окна и как устроен двор.'],
- ['objections','Возражения','На каком этапе возникает сомнение','Если покупателя смущает ежемесячный платёж, менеджер может сравнить два варианта взноса и предложить повторный звонок.'],
- ['tasks','План РОПа','Что проверить до конца дня','РОП видит сделки без следующего контакта, расчёты ипотеки и истекающие брони. У каждой задачи есть срок и ответственный.'],
- ['call','Звонок','С чего начать разговор','Перед звонком менеджер видит бюджет семьи, требования к квартире и договорённости после показа. Можно сразу обсудить подходящие варианты.'],
- ['plan','Оплаты','Сколько денег поступит в этом месяце','Команда заключила 24 договора на 186 млн ₽. Из них 142 млн ₽ уже поступили, по 28 млн ₽ подтвердили срок, по 16 млн ₽ его предстоит уточнить.'],
- ['assistant','ИИ-помощник','Какие брони требуют внимания','Задайте вопрос по конкретному ЖК. Из ответа можно перейти к сделкам и распределить задачи между менеджерами.']
- ];
- const tabs=document.querySelector('.dv-tabs'), display=document.querySelector('.dv-display'), photo=display.querySelector('img'), popup=document.querySelector('.dv-pop'), zoom=popup.querySelector('img');
- function choose(n){
-  const [file,name,title,desc]=screens[n];
-  [...tabs.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
-  display.querySelector('h3').textContent=title;
-  display.querySelector('p').textContent=desc;
-  display.querySelector('.dv-table').hidden=n!==0;
-  photo.parentElement.hidden=n===0;
-  if(n){photo.alt=title;photo.src='/kd-cb590ee4b0/homes/'+file+'.webp'}
- }
- screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>choose(i);tabs.append(b)});
- choose(Math.max(0,screens.findIndex(e=>e[0]===new URLSearchParams(location.search).get('report'))));
- const [toggleSize,closeBox]=popup.querySelectorAll('button');
- document.querySelectorAll('.dv-image').forEach(el=>el.onclick=()=>{
-  const img=el.querySelector('img');zoom.src=img.src;zoom.alt=img.alt;zoom.className='';toggleSize.textContent='Увеличить';popup.showModal();
- });
- toggleSize.onclick=()=>{toggleSize.textContent=zoom.classList.toggle('zoomed')?'Уместить':'Увеличить'};
- closeBox.onclick=()=>popup.close();
+   {id:'channels',tab:'Источники',title:'Какая реклама приводит к сделкам',
+    intro:'Сравните, сколько покупателей из каждого канала дошло до показа, брони и подписания договора. На Авито стало на 21 заявку больше, а успешных сделок — на одну меньше.',
+    images:[['channels','Продажи по рекламным источникам',1823,647]],
+    notes:[['Яндекс Директ','Из 246 заявок до встречи дошли 62 покупателя. Встреч на 22 меньше, чем в октябре. РОП может проверить, почему сорвались показы.'],['Сайт застройщика','169 заявок принесли 22 успешные сделки. По сравнению с октябрём сайт дал на пять сделок больше.'],['Вклад рекламы','При интеграции Битрикс24 передаёт в Calltouch данные о переходах между этапами сделки. Сравнить конверсию можно по ЖК, корпусу, источнику и менеджеру.']]},
+   {id:'showings',tab:'Показы',title:'Как назначить показ из сделки',
+    intro:'Покупателю удобно приехать после работы. Менеджер прямо из сделки проверяет расписание на объекте, выбирает свободное время и закрепляет встречу за коллегой.',
+    images:[['showings','Календарь показов отдела',1445,677]],
+    notes:[['Общее расписание','В календаре видны дежурства, личные встречи и показы с агентствами. Можно сразу предложить покупателю два свободных окна.'],['Передача смены','Коллега открывает карточку в Битрикс24 и видит, кто приедет, какие планировки показать и о чём уже договорились.'],['Результат встречи','РОП сравнивает назначенные и проведённые показы. Если клиент ушёл без брони, проверяет, когда менеджер с ним свяжется.']]},
+   {id:'booking',tab:'Бронь',title:'Какая квартира закреплена за покупателем',
+    intro:'Менеджер открывает шахматку Profitbase из сделки. Покупатель выбрал студию № 389 на восьмом этаже. В карточке видны площадь, планировка и статус брони.',
+    images:[['lots','Шахматка корпуса',1236,998],['apartment','Карточка квартиры',766,610]],
+    notes:[['Выбор квартиры','В шахматке менеджер видит свободные и занятые квартиры. Здесь он сверяет номер лота, этаж и площадь перед бронированием.'],['Срок брони','Статус лота связан с этапом сделки в Битрикс24. РОП видит, какие брони скоро истекут и кто должен связаться с покупателем.'],['Обновление площадок','После продажи или снятия брони информация уходит из шахматки на сайт и площадки, для которых настроена выгрузка.']]},
+   {id:'contract',tab:'Договор',title:'У кого договор на согласовании',
+    intro:'Менеджер выбирает шаблон для квартиры и способа оплаты. Данные покупателя и лота поступают из сделки. В карточке видно, кто уже согласовал документ и за кем следующий шаг.',
+    images:[['documents','Шаблоны документов',937,1014],['approval','Маршрут согласования',1218,116]],
+    notes:[['Данные из сделки','Менеджер сверяет реквизиты покупателя, номер квартиры и условия оплаты до передачи договора юристам.'],['Ответственный сейчас','В этом примере коммерческий директор уже согласовал документ. Сейчас его проверяет дирекция по строительству, дальше — бухгалтерия.'],['График платежей','При рассрочке команда сравнивает ожидаемые взносы с поступившими. Состав данных для обмена с 1С согласуем при внедрении.']]},
+   {id:'inspection',tab:'Приёмка',title:'Что осталось исправить до выдачи ключей',
+    intro:'Прораб открывает чек-лист на телефоне. Если на входной двери есть скол, он отмечает пункт и описывает повреждение. Сотрудники офиса сразу видят замечание в карточке квартиры.',
+    images:[['inspection','Чек-лист приёмки квартиры',1995,778]],
+    notes:[['На объекте','Прораб выбирает тип отделки и проходит по пунктам. Отметки прораба и замечания покупателя видны отдельно.'],['В офисе','Ответственный видит, что нужно исправить и какие пункты уже проверили. Не приходится искать фотографии и договорённости в переписке.'],['Передача ключей','После устранения замечаний команда переходит к акту. История проверки и дата передачи ключей остаются в карточке квартиры.']]},
+   {id:'zones',tab:'Ключевые зоны',title:'На каком этапе отдел отстаёт от плана',
+    intro:'В ноябре команда провела 96 показов при плане 100. До брони дошли только 42 покупателя при плане 60. На планёрке РОП начинает с контактов после показа.',
+    images:[['zones','Дашборд по ключевым зонам',2050,1337]],
+    notes:[['Лиды и сделки','Из 420 заявок квалификацию прошли 252. В работу передали 210, ещё 42 ждут передачи менеджерам.'],['Качество работы с базой','После 23 из 96 показов следующий контакт не назначен. РОП проверяет, кому обещали расчёт или подборку квартир.'],['Бронирование','До плана не хватает 18 броней. В пяти действующих бронях нужно проверить условия и сроки.']]},
+   {id:'owner',tab:'Отчёт владельца',title:'Как выполняют план жилые комплексы',
+    intro:'Владелец видит в одном отчёте воронку, суммы договоров и поступления. Сравнение по ЖК помогает понять, с руководителем какого проекта нужно разобрать отставание.',
+    images:[['owner','Дашборд владельца по всем ЖК',2050,1010]],
+    notes:[['Договоры','За ноябрь подписали 24 договора на 186 млн ₽. Медианный срок от заявки до договора — 28 дней.'],['План по проектам','У ЖК «Северный» договоров на 80 млн ₽ при плане 95 млн ₽. Здесь самый большой разрыв среди трёх проектов.'],['Фактические оплаты','Поступило 142 млн ₽. Ещё по 28 млн ₽ покупатели подтвердили сроки оплаты. Под риском остаются 16 млн ₽.']]}
+  ];
+  const tabs=document.querySelector('.dv-tabs'), display=document.querySelector('.dv-display'), popup=document.querySelector('.dv-pop'), zoom=popup.querySelector('img');
+  const icons='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>';
+  const assetBase='/kd-cb590ee4b0/homes/';
+  function frame([name,alt,w,h]){
+   return '<button type="button" class="dv-frame" aria-label="Увеличить — '+alt+'"><span class="dv-bar"><strong>'+alt+'</strong><span>Увеличить '+icons+'</span></span><img src="'+assetBase+name+'.webp" width="'+w+'" height="'+h+'" alt="'+alt+'"></button>';
+  }
+  function choose(n,update=false){
+   const {id,title,intro,images,notes}=screens[n];
+   [...tabs.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+   const points='<div class="dv-points">'+notes.map(([h,p],i)=>'<div><b>0'+(i+1)+'</b><strong>'+h+'</strong><p>'+p+'</p></div>').join('')+'</div>';
+   const panel=id==='contract'?frame(images[0])+'<div class="dv-route">'+frame(images[1])+points+'</div>':'<div class="dv-pics">'+images.map(frame).join('')+'</div>'+points;
+   display.dataset.report=id;
+   display.innerHTML='<h3>'+title+'</h3><p>'+intro+'</p><div class="dv-panel">'+panel+'</div>';
+   if(update){
+    const u=new URL(location.href);
+    u.searchParams.set('report',id);
+    u.hash='reports';
+    history.replaceState(history.state,'',u.href);
+   }
+  }
+  screens.forEach((s,i)=>{
+   const b=document.createElement('button');
+   b.type='button';b.textContent=s.tab;b.dataset.screen=s.id;
+   b.onclick=()=>choose(i,true);tabs.append(b);
+  });
+  const requested=new URLSearchParams(location.search).get('report');
+  const legacy={feedback:'showings',tour:'showings',objections:'showings',tasks:'zones',plan:'owner',assistant:'booking',refusals:'channels',call:'showings'};
+  choose(Math.max(0,screens.findIndex(e=>e.id===(legacy[requested]||requested))));
+  const [toggleSize,closeBox]=popup.querySelectorAll('button'), viewport=zoom.parentElement;
+  const titleBar=popup.querySelector('strong');
+  function resizePhoto(big){
+   zoom.classList.toggle('zoomed',big);
+   toggleSize.setAttribute('aria-pressed',String(big));
+   toggleSize.textContent=big?'Уместить':'Увеличить';
+   viewport.scrollTo(0,0);
+  }
+  document.querySelector('#kd-about [role=main]').addEventListener('click',ev=>{
+   const target=ev.target.closest('.dv-image,.dv-frame');
+   if(!target)return;
+   const img=target.querySelector('img');
+   zoom.src=img.src;zoom.alt=titleBar.textContent=img.alt;
+   popup.showModal();
+   resizePhoto(innerWidth<680);
+  });
+  toggleSize.onclick=zoom.onclick=()=>resizePhoto(!zoom.classList.contains('zoomed'));
+  closeBox.onclick=()=>popup.close();
+  popup.addEventListener('click',e=>{if(e.target===popup)popup.close()});
 
  }
 }
@@ -1778,6 +1870,8 @@ choose('month');
  document.querySelector('.kd-links [data-view="list"]')?.remove();
  const how=document.querySelector('nav [data-how]');
  document.querySelector('.kd-links')?.prepend(how.cloneNode(true),source.cloneNode(true));
+ const buildersLink=document.querySelector('.bar .kd-builders');
+ document.querySelector('.kd-links a[href="/?page=product"]')?.before(buildersLink.cloneNode(true));
  const aboutLink=document.querySelector('.bar nav a[href="/?page=company"]');
  document.querySelector('.kd-links a[href="/?page=product"]')?.after(aboutLink.cloneNode(true));
  document.addEventListener('click',e=>{
@@ -1798,7 +1892,10 @@ choose('month');
    company.className='item';
    const arrow=crm.querySelector('svg');
    if(arrow)company.append(arrow.cloneNode(true));
-   crm.replaceWith(company);
+   const builders=buildersLink.cloneNode(true);
+   builders.classList.add('item');
+   if(arrow)builders.append(arrow.cloneNode(true));
+   crm.replaceWith(builders,company);
   }
   const first=document.querySelector('dialog .body .item');
   if(!first || first.parentNode.querySelector('a[href="/?page=product"]'))return;
@@ -1958,7 +2055,7 @@ choose('month');
  more.onclick = function(event){
   const art=data[active].art;
   if(art===6||art===0){
-   if(!journey&&!drag&&!more.disabled)location.assign('/?page=developers'+(art===0?'&report=feedback':''));
+   if(!journey&&!drag&&!more.disabled)location.assign('/?page=developers'+(art===0?'&report=showings':''));
    return;
   }
   const topic=topics.find(t=>t.art===data[active].art);
