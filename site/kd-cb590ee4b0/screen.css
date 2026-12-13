@@ -1,0 +1,111 @@
+.site{background:radial-gradient(ellipse 38% 38% at 74% 30%,#d1e6fc 0%,transparent 75%),linear-gradient(120deg,#fbfaf9,#f6f8fd 64%,#fff)}
+.site .try-now{margin:0 auto 2em}
+.site .intro,.site .problem-title{position:relative;pointer-events:none}
+.site .intro h1,.site .intro p{pointer-events:auto}
+.hero-scenario{display:block;position:absolute;right:0;top:0;width:40vw;height:28vw;overflow:hidden;text-align:left;font-size:1vw;color:#08274d;opacity:.94;mask-image:linear-gradient(to bottom,#000 0%,#000 47%,transparent 100%),linear-gradient(to right,transparent,#000 20%);mask-composite:intersect}
+.sc-frame{background:linear-gradient(110deg,#f1f8ff,#c9e2fa);position:absolute;inset:11% 3% -19% 2%;display:grid;grid-template-columns:22% 1fr;transform:perspective(63em) rotateY(-16deg) rotateZ(-5deg) skewX(-6deg);border-radius:1em;overflow:hidden;box-shadow:0 .3em 2em #0564aa35;transition:transform .4s;line-height:1.2;letter-spacing:-.025em}
+.hero-scenario:is(:hover,:focus-visible){opacity:1;mask-image:linear-gradient(to bottom,#000 64%,transparent)}
+.hero-scenario:is(:hover,:focus-visible) .sc-frame{transform:perspective(66em) rotateY(-11deg) rotateZ(-3deg) skewX(-3deg)}
+.sc-side,.sc-main{display:flex;flex-direction:column}
+.sc-side{padding:1.1em .35em;background:linear-gradient(150deg,#1b457a,#5696cb);color:white;font-size:.68em;font-weight:500}
+.sc-side b{display:block;font-size:1.55em;letter-spacing:.015em;text-align:center;padding-top:.6em;font-weight:900}
+.sc-side sup{font-size:.62em;background:#2069f8;border-radius:50%;padding:.22em}
+.sc-side small{text-align:center;line-height:1.45;margin:.5em 0 1.2em;border-bottom:1px solid #fff5;padding-bottom:1em}
+.sc-side span{padding:1em .45em}
+.sc-side span:nth-last-child(2){background:#fff3;border-radius:.55em}
+.sc-main{padding:1.25em .85em;min-width:0}
+.sc-caption,.sc-title,.sc-filters{display:flex;align-items:center;justify-content:space-between}
+.sc-caption{font-size:.64em;text-transform:uppercase;letter-spacing:.05em;font-weight:bold;color:#5073a0}
+.sc-caption b{background:#ffffff87;border:1px solid #aacded77;padding:.56em .8em;border-radius:.45em;text-transform:none;color:#174c84;letter-spacing:0}
+.sc-title{font-size:1.14em;letter-spacing:-.036em;margin:.25em 0 .75em}
+.sc-hint{font-size:.71em;color:#3c6391}
+.sc-filters{margin:1.1em 0 1.25em;background:#ffffff69;border-radius:.7em;border:1px solid #aacded88;padding:1.2em .8em;gap:.55em;font-size:.65em;color:#315584;box-shadow:0 .17em .6em #9ab4d445}
+.sc-filters span{padding:.6em .8em;border-radius:.48em;background:#edf6ff;border:1px solid #bbd6f0}
+.sc-filters span:first-child{flex:1}
+.sc-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+.sc-cols>span{display:grid;grid-template-columns:1.5em 1fr;gap:.5em;align-content:center;border-top:.44em solid var(--tint);border-radius:.58em;background:linear-gradient(150deg,#1e456c,#112f53);color:#fff;min-height:7.35em;font-size:.69em;padding:.6em .45em;--tint:#1aca9e}
+.sc-cols>span:nth-child(2){--tint:#efb344}
+.sc-cols>span:last-child{--tint:#509eea}
+.sc-cols i{display:grid;place-items:center;font-style:normal;border-radius:.3em;font-weight:bold;background:var(--tint);height:1.6em}
+.sc-cols b{align-self:center;font-size:.92em;text-transform:uppercase;letter-spacing:-.025em}
+.sc-cols strong{grid-column:2;font-size:1.14em}
+.sc-action{display:grid;gap:.5em;margin-top:.75em;padding:1em;background:#ffffffcc;border-radius:.5em;font-size:.81em}
+.sc-action strong{color:#075ab7}
+.sc-pop{font-size:16px}
+.sc-pop .sc-cols{margin:1.4em 0}
+.sc-pop h3{font-size:1.2em;letter-spacing:-.025em;margin:1em 0 .2em}
+.sc-pop p{margin:.3em 0}
+.sc-step{display:grid;gap:.3em;margin:1.3em 0;background:#e8f2ff;padding:1em;border-radius:.65em;color:#123f78}
+.site .stage .notice .alerts{padding:1.2em 0 .57em}
+.site .stage .notice .alerts .message:first-child{border-radius:.78em;background:linear-gradient(106deg,#db1222,#dc182c);--mark:white;padding:.32em .82em .42em;margin:0 -.82em}
+.site .stage .notice .alerts .message+.message{margin-top:.3em;--mark:#b2e0ff}
+.site .stage .message .line{margin:0}
+.site .stage .message .line b{font-size:1.28em}
+.site .stage .notice .learn-more{min-height:0;height:max(34px,2em);padding:0 1.05em;background:white;color:#06182c;border-radius:2em;letter-spacing:-.03em}
+.site .stage .notice .learn-more:is(:hover,:focus-visible){background:#d9edff;text-decoration:none;outline-color:#0054ca}
+.site .stage .card.live .shade{background:linear-gradient(180deg,#04192ce3,#0a253b81 15%,transparent 35%,transparent 47%,#041f35cd 59%,#061d35 72%)}
+.site .stage .card.live .cover-photo{height:68%;object-position:center 54%;filter:saturate(1.24) contrast(1.06)}
+.site .stage .card.live{background:#071a2b}
+.site .stage .notice{background:linear-gradient(180deg,transparent,#062138dd 27%,#061a2f 100%)}
+@media(min-width:761px){
+ .site .intro{width:68.8%;padding:1.85vw 0 0}
+ .site .intro h1{font-size:4.14vw;line-height:1.017}
+ .site .intro p{font-size:1.2vw;line-height:1.24;max-width:51vw;margin-top:1.55vw}
+ .site .problem-title{max-width:none;width:70%;margin:1.7vw 0 2vw;font-size:1.64vw;line-height:1.2}
+ .site .stage{--card-width:clamp(340px,26vw,680px);--deck:clamp(380px,27.15vw,710px);--control-height:clamp(48px,3.1vw,80px)}
+ .site .stage .notice{font-size:clamp(14px,1.035vw,27px);padding-bottom:.25em}
+ .site .stage .card.live .copy{gap:.45vw;top:3.7%}
+ .site .stage .card.live .copy strong{font-size:clamp(25px,2.02vw,53px);line-height:1.02}
+ .site .stage .card.live .copy span{font-size:clamp(15px,1.17vw,31px)}
+ .site .edge-nav{opacity:.22}
+ .site .edge-nav:hover,.site .edge-nav:focus-visible{opacity:1}
+}
+@media(min-width:761px) and (max-width:1080px){
+ .site .intro p{font-size:14px;max-width:54vw}
+ .site .problem-title{font-size:18px}
+ .hero-scenario{font-size:1.06vw;height:34vw}
+}
+@media(max-width:760px){
+ .site{display:flex;flex-direction:column;background:linear-gradient(#faf9f6,#e9f4ff 49%,#faf9f6)}
+ .site main{order:-1}
+ .hero-scenario{position:relative;width:min(95vw,470px);height:min(47vw,230px);margin:1em auto 0;font-size:min(2.35vw,11.7px);mask-image:linear-gradient(#000 77%,transparent);border-radius:1em}
+ .sc-frame,.hero-scenario:is(:hover,:focus-visible) .sc-frame{inset:5% 3% -42%;transform:perspective(65em) rotateY(-9deg) rotateZ(-2deg) skewX(-3deg)}
+ .sc-main{padding-top:.55em}
+ .sc-filters{margin:.5em 0;padding:.55em}
+ .site .problem-title{margin:.5em auto 1em}
+ .site .stage .notice .alerts .message:first-child{padding:.45em .6em;margin:0 -.6em}
+ .site .stage .notice .message .line b{font-size:1.14em}
+ .site .stage .notice .learn-more{height:36px}
+ .site .stage .notice .alerts .message+.message{margin-top:.55em}
+ .site .stage .card.live .copy strong{max-width:17ch}
+ .site .try-now{margin:1em auto 1.5em}
+}
+@media(max-width:540px){
+ .sc-pop .sc-cols{grid-template-columns:1fr;gap:.25em}
+ .sc-pop .sc-cols>span{grid-template-columns:1.5em 1fr auto;min-height:0;font-size:.8em}
+ .sc-pop .sc-cols strong{grid-column:3}
+}
+@media(prefers-reduced-motion:reduce){.sc-frame{transition:none}}
+
+/* Compact desktop carousel. One measured width for the photo and its controls. */
+@media (min-width:761px){
+ .site .stage{
+   width:min(100%,clamp(1100px,80vw,2080px));
+   --card-width:clamp(310px,20.8vw,544px);
+   --deck:clamp(344px,21.72vw,568px);
+   --card-edge:clamp(14px,.96vw,22px);
+   --control-height:clamp(46px,2.6vw,64px);
+ }
+ .site .stage .deck{overflow-x:clip;overflow-y:visible}
+ .site .stage .notice{font-size:clamp(14px,.828vw,21.6px);padding-inline:1.28em}
+ .site .stage .card.live .copy{gap:clamp(4px,.36vw,9px)}
+ .site .stage .card.live .copy strong{font-size:clamp(22px,1.616vw,42px)}
+ .site .stage .card.live .copy span{font-size:clamp(14px,.936vw,25px)}
+ .site .stage .deck .card:not(.live) .copy strong{font-size:clamp(16px,.96vw,23px)}
+ .site .stage .deck .card:not(.live) .copy span{font-size:clamp(14px,.832vw,20px)}
+ .site .stage .notice .alerts{padding:.9em 0 .43em}
+ .site .stage .notice .message .line b{font-size:1.2em}
+ .site .stage .notice .alerts .message{gap:.45em}
+ .site .stage .notice .message .badge{width:1.55em;height:1.55em}
+ .site .stage .notice .alerts .message:first-child{margin-inline:-.58em;padding-inline:.58em}
+}
