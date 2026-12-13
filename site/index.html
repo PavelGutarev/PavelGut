@@ -9,7 +9,33 @@
 <link rel="stylesheet" href="/kd-cb590ee4b0/ui.css">
 <link rel="stylesheet" href="/kd-cb590ee4b0/journey.css">
 <link rel="stylesheet" href="/kd-cb590ee4b0/reviews.css">
-<link rel="stylesheet" href="/kd-cb590ee4b0/inside.css"><link rel="stylesheet" href="/kd-cb590ee4b0/cta.css"><link rel="stylesheet" href="/kd-cb590ee4b0/engage.css"><link rel="preload" href="/kd-cb590ee4b0/academy.css" as="style"><link rel="stylesheet" href="/kd-cb590ee4b0/screen.css?v=compact26"></head>
+<link rel="stylesheet" href="/kd-cb590ee4b0/inside.css"><link rel="stylesheet" href="/kd-cb590ee4b0/cta.css"><link rel="stylesheet" href="/kd-cb590ee4b0/engage.css"><link rel="preload" href="/kd-cb590ee4b0/academy.css" as="style"><link rel="stylesheet" href="/kd-cb590ee4b0/screen.css?v=compact26"><style>
+body>.site{background:linear-gradient(180deg,#fbfaf9,#f6f8fd 70%,#fff)}
+.site main .intro{width:100%;margin-inline:auto;text-align:center}
+.site .intro h1,.site .intro p,.site #problem-title{margin-inline:auto;text-align:center}
+.site #problem-title{width:96%;margin-top:clamp(22px,1.8vw,48px)}
+.bar nav a:hover{color:#095aea}
+.bar nav a:focus-visible{outline-color:#095aea}
+@media(min-width:1081px){
+ header .bar{width:clamp(1190px,88vw,2120px)}
+ header .bar nav{gap:clamp(13px,1.22vw,34px)}
+}
+html.kd-product body{background:#080b17}
+html.kd-product body>:not(#kd-about):not(svg):not(dialog){display:none!important}
+</style>
+<script>
+if(new URLSearchParams(location.search).get('page')==='product'){
+ document.documentElement.classList.add('kd-product');
+ document.title='Что такое КОМДИР AI? — О продукте';
+ document.querySelector('meta[name=theme-color]').content='#080b17';
+ document.querySelector('meta[name=description]').content='КОМДИР AI — единый центр управления продажами и командой. Как облачная SaaS-платформа анализирует продукты, клиентов и сделки и помогает выполнить план продаж.';
+ const link=document.createElement('link');
+ link.rel='canonical';
+ link.href='https://komdir-ai.ru/?page=product';
+ document.head.append(link);
+}
+</script>
+</head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -41,10 +67,10 @@
 
 <header class="day"><div class="bar">
 <a class="brand-pair" href="#top" aria-label="ИТ-НИКА и КОМДИР AI, в начало страницы"><span class="wordmark it-nika"><img src="/kd-cb590ee4b0/it-nika.png" alt="ИТ-НИКА"></span><i aria-hidden="true"></i><span class="wordmark komdir-ai"><svg viewBox="0 0 1620 448" role="img" aria-label="КОМДИР AI"><use href="#komdir"/></svg></span></a>
-<nav><button data-view="list">Решения <svg class="icon"><use href="#chev"/></svg></button><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><button data-view="academy">Академия КОМДИР AI</button><button data-view="crm">Битрикс24</button></nav>
+<nav><a href="/?page=product">О продукте</a><button data-view="list">Решения <svg class="icon"><use href="#chev"/></svg></button><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><button data-view="academy">Академия КОМДИР AI</button><button data-view="crm">Битрикс24</button></nav>
 <div class="top-actions"><button data-view="contact" class="talk">Связаться</button><button data-view="product" data-i="8" class="contact">Диагностика</button></div>
 <button data-view="menu" class="menu" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
-</div></header><div class="site"><button type="button" class="hero-scenario"></button>
+</div></header><div class="site">
 <main>
 <div class="intro">
 <h1><span>Выведем ваш отдел продаж</span> <span><b>на 100%</b> <b>выполнения плана</b></span> <span>с помощью AI</span></h1>
@@ -183,7 +209,173 @@
     </div>
   </div>
 </dialog>
-<script src="/kd-cb590ee4b0/solutions.js"></script><script src="/kd-cb590ee4b0/screen.js"></script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
+<template id="ka-template"><style>
+#kd-about{background:radial-gradient(ellipse 52% 650px at 79% 245px,#192a6b80,transparent 90%),#080b17;color:#f8faff;font-family:Arial,Helvetica,sans-serif;isolation:isolate;overflow:clip;line-height:1.45;letter-spacing:-.012em;font-size:clamp(16px,1.22vw,21px)}
+#kd-about .ka-width{width:min(88%,1460px);margin:auto}
+#kd-about .ka-head{position:sticky;z-index:4;top:0;background:#080b17e8;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff1a}
+#kd-about .ka-head>div,#kd-about .ka-foot{display:flex;align-items:center;justify-content:space-between;font-size:clamp(15px,1.08vw,19px);height:clamp(74px,6vw,94px)}
+#kd-about .ka-logo{width:clamp(135px,11vw,188px);position:absolute;left:50%;transform:translate(-50%,-10%)}
+#kd-about .ka-back,#kd-about .ka-action,#kd-about .ka-demo{display:inline-flex;align-items:center;gap:.65em;line-height:1.2;font-weight:600;transition:.2s}
+#kd-about .ka-back svg{transform:rotate(180deg)}
+#kd-about .ka-back{border-radius:3em;border:1px solid #ffffff36;padding:.78em 1.17em;color:#f1f5ff}
+#kd-about .ka-back:hover{border-color:#879eff;background:#ffffff0d}
+#kd-about .ka-action{border-radius:3em;background:linear-gradient(112deg,#0964fb,#5253fb);box-shadow:0 6px 26px #1754fc35;color:white;padding:.92em 1.38em}
+#kd-about .ka-action:hover{filter:brightness(1.17);transform:translateY(-2px)}
+#kd-about .ka-hero{position:relative;display:grid;grid-template-columns:58% 42%;align-items:center;padding:clamp(52px,5.6vw,100px) 0}
+#kd-about .ka-label{display:flex;align-items:center;gap:12px;font-size:.78em;color:#a6bcff;text-transform:uppercase;letter-spacing:.16em;font-weight:600;margin-bottom:1.5em}
+#kd-about .ka-label:before{content:'';width:34px;height:2px;background:#548bff}
+#kd-about h1,#kd-about h2,#kd-about h3{margin:0;text-align:left;padding:0;line-height:1.08;letter-spacing:-.048em;font-weight:700;color:white;text-wrap:balance}
+#kd-about h1{font-size:clamp(44px,4.96vw,84px)}
+#kd-about h1 span,#kd-about h2 span,#kd-about h3 span{color:#8fafff;background:linear-gradient(112deg,#54b6ff,#8596ff 67%,#c2afff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+#kd-about p{font-size:1.065em;line-height:1.55;color:#bbc5dc;margin:1.02em 0 0;max-width:65ch}
+#kd-about p.ka-lead{font-size:clamp(21px,1.8vw,31px);color:#eff3ff;line-height:1.33;letter-spacing:-.025em;max-width:46ch}
+#kd-about .ka-lead strong{font-weight:600}
+#kd-about .ka-art{width:114%;margin-left:-3%;position:relative;pointer-events:none}
+#kd-about .ka-art>svg{width:100%;height:auto}
+#kd-about .ka-questions,#kd-about .ka-how{border-top:1px solid #ffffff20;padding:clamp(48px,5.2vw,96px) 0}
+#kd-about h2{font-size:clamp(34px,3.54vw,64px)}
+#kd-about .ka-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.5vw,26px);margin-top:clamp(30px,3vw,52px)}
+#kd-about article{border-radius:24px;padding:clamp(22px,2.1vw,38px);border:1px solid #93abff33;background:linear-gradient(152deg,#18213dd1,#0e1222 74%)}
+#kd-about h3{font-size:clamp(23px,2vw,34px);line-height:1.16;letter-spacing:-.035em}
+#kd-about h3 span{display:block;font-size:.83em;margin-bottom:1.1em;font-variant-numeric:tabular-nums}
+#kd-about article p{font-size:1em}
+#kd-about article p:last-child{color:#edf2ff;padding-top:1em;border-top:1px solid #ffffff21}
+#kd-about .ka-how{display:grid;grid-template-columns:36% 57%;justify-content:space-between}
+#kd-about .ka-demo{margin-top:1.5em;color:#89b7ff}
+#kd-about .ka-demo:hover{color:white}
+#kd-about ul{margin:0;list-style:none;padding:0;line-height:1.4}
+#kd-about li{display:flex;align-items:flex-start;gap:.95em;padding:1em 0;border-bottom:1px solid #ffffff20;color:#e3e9fa}
+#kd-about li:first-child{padding-top:.32em}
+#kd-about li:last-child{border:0;padding-bottom:0}
+#kd-about li:before{content:'✓';font-weight:bold;text-align:center;border-radius:50%;background:#213269;color:#a0c9ff;flex:none;width:1.72em;line-height:1.72;font-size:.86em}
+#kd-about .ka-final{padding:clamp(30px,4.4vw,86px);background:radial-gradient(ellipse at 85% 4%,#35469c,transparent 62%),linear-gradient(135deg,#10224c,#10132e);border:1px solid #91baff3d;border-radius:32px}
+#kd-about .ka-final strong{display:block;font-size:clamp(26px,2.75vw,50px);max-width:46ch;line-height:1.17;letter-spacing:-.033em;margin-bottom:1em;text-wrap:pretty}
+#kd-about .ka-foot{margin:2em auto;color:#b5c3de;font-size:.88em}
+@media(max-width:980px){
+ #kd-about .ka-width{width:91%}
+ #kd-about .ka-hero{display:block}
+ #kd-about .ka-art{position:absolute;width:37%;right:0;top:14px}
+ #kd-about .ka-hero h1,#kd-about .ka-lead{width:62%}
+ #kd-about .ka-hero p:not(.ka-lead){max-width:none}
+ #kd-about .ka-columns{grid-template-columns:1fr}
+ #kd-about h3 span{display:inline;margin-right:.32em;font-size:1em}
+ #kd-about .ka-how{grid-template-columns:39% 55%}
+}
+@media(max-width:720px){
+ #kd-about .ka-hero{padding:38px 0}
+ #kd-about .ka-head>div{height:66px;font-size:14px}
+ #kd-about .ka-logo{position:static;transform:translateY(-12%);width:clamp(102px,31vw,138px)}
+ #kd-about .ka-head .ka-action{display:none}
+ #kd-about .ka-art{width:clamp(120px,37vw,189px);top:18px;right:-3%}
+ #kd-about .ka-label{margin-bottom:15px;font-size:11px}
+ #kd-about h1{font-size:clamp(29px,8.35vw,47px)}
+ #kd-about h1 span{display:block}
+ #kd-about .ka-hero p.ka-lead{width:auto;margin-top:1.35em;font-size:20px}
+ #kd-about p{font-size:16px}
+ #kd-about h2{font-size:clamp(28px,7vw,37px)}
+ #kd-about h2 br{display:none}
+ #kd-about .ka-questions,#kd-about .ka-how{padding:37px 0}
+ #kd-about .ka-how{display:flex;flex-direction:column;gap:26px}
+ #kd-about .ka-columns{margin-top:24px}
+ #kd-about article,#kd-about .ka-final{padding:22px;border-radius:19px}
+ #kd-about .ka-final .ka-action{font-size:14px;padding:1em 1.15em}
+ #kd-about .ka-foot{height:auto;flex-wrap:wrap;gap:1.45em;margin:28px auto;font-size:13px}
+}
+</style>
+<div id="kd-about">
+ <div class="ka-head"><div class="ka-width">
+  <a class="ka-back" href="/"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>На главную</a>
+  <a class="ka-logo" href="/" aria-label="КОМДИР AI — главная"><svg viewBox="0 0 1620 448" aria-hidden="true"><use href="#komdir"/></svg></a>
+  <button class="ka-action" type="button" data-apply="demo" data-index="-1">Записаться на демо <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+ </div></div>
+ <div role="main" class="ka-width">
+  <div class="ka-hero">
+   <div>
+    <div class="ka-label">О продукте</div>
+    <h1>Что такое <span>КОМДИР AI?</span></h1>
+    <p class="ka-lead"><strong>КОМДИР AI — это единый центр управления продажами и командой на базе искусственного интеллекта.</strong></p>
+    <p>Облачная SaaS-платформа, которая объединяет аналитику, планирование, контроль и управление продажами в одном месте.</p>
+    <p>Система подключается к вашей CRM, анализирует работу отдела продаж, выявляет потери выручки, прогнозирует поступление денег и ежедневно помогает команде концентрироваться на действиях, которые приближают её к выполнению плана.</p>
+   </div>
+   <div class="ka-art" aria-hidden="true"><svg viewBox="0 0 540 500" fill="none">
+ <defs>
+  <radialGradient id="ka-glow"><stop stop-color="#167aff" stop-opacity=".85"/><stop offset=".48" stop-color="#174dff" stop-opacity=".26"/><stop offset="1" stop-color="#324bff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ka-line" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#45caff"/><stop offset=".43" stop-color="#406bff" stop-opacity=".25"/><stop offset=".76" stop-color="#adbaff"/><stop offset="1" stop-color="#9471ff" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="ka-tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#304789"/><stop offset=".84" stop-color="#111939"/></linearGradient>
+  <rect id="ka-square" x="-35" y="-35" width="70" height="70" rx="20" fill="url(#ka-tile)" stroke="url(#ka-line)"/>
+ </defs>
+ <circle cx="270" cy="250" r="248" fill="url(#ka-glow)"/>
+ <g transform="translate(270 250)" stroke="url(#ka-line)">
+  <circle r="219" opacity=".45" stroke-dasharray="2 7" stroke-width="2"/>
+  <circle r="181" opacity=".56"/>
+  <circle r="136" opacity=".48"/>
+  <ellipse rx="254" ry="118" transform="rotate(-27)"/>
+  <ellipse rx="243" ry="122" transform="rotate(39)" opacity=".8"/>
+  <ellipse rx="213" ry="118" transform="rotate(93)" opacity=".47"/>
+ </g>
+ <g fill="#bffbff">
+  <circle cx="161" cy="106" r="4"/><circle cx="91" cy="277" r="3"/>
+  <circle cx="421" cy="349" r="4"/><circle cx="385" cy="108" r="3"/>
+  <circle cx="245" cy="33" r="2"/><circle cx="469" cy="290" r="2"/>
+ </g>
+ <g transform="translate(270 250) scale(.8) translate(-1557 -271)"><image href="/kd-cb590ee4b0/komdir-ai.png" width="1778" height="885" clip-path="url(#ai-disc)"/></g>
+ <g stroke="#c2e6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(113 160)"><use href="#ka-square" stroke-width="1"/><path d="M0-18 16-9V9L0 18-16 9V-9L0-18M-16-9 0 0 16-9M0 0V18M-8-13.5 8-4.5V3"/></g>
+  <g transform="translate(428 162)"><use href="#ka-square" stroke-width="1"/><circle cx="-5" cy="-7" r="7"/><path d="M-19 14V11Q-19 4-11 4H1Q9 4 9 11V14M8-14Q19-8 8-1M13 5Q19 7 19 14"/></g>
+  <g transform="translate(240 428)"><use href="#ka-square" stroke-width="1"/><path d="M-17 1-7-8 0-2 16-16M6-16H16V-6M-14 14V9M-1 14V6M13 14V-1"/></g>
+ </g>
+</svg>
+</div>
+  </div>
+  <div class="ka-questions">
+   <h2>Три главных вопроса, <br>на которые отвечает <span>КОМДИР AI</span></h2>
+   <div class="ka-columns">
+    <article>
+     <h3><span>01.</span> Что вы продаёте?</h3>
+     <p>Система анализирует ваши продукты и услуги, изучает, как клиенты взаимодействуют с ними, что вызывает интерес, какие потребности они закрывают и почему отказываются от покупки.</p>
+     <p>Вы понимаете, какие продукты приносят больше денег, что мешает их продавать и где есть потенциал для роста.</p>
+    </article>
+    <article>
+     <h3><span>02.</span> Кому вы продаёте?</h3>
+     <p>Платформа анализирует клиентскую базу, историю покупок, потребности, интересы и поведение клиентов.</p>
+     <p>Вы видите, кто готов покупать сейчас, кому пора предложить повторную покупку, каких клиентов вы рискуете потерять и сколько денег можно получить из существующей базы.</p>
+    </article>
+    <article>
+     <h3><span>03.</span> Как вы продаёте?</h3>
+     <p>Искусственный интеллект анализирует все доступные взаимодействия менеджеров с клиентами — звонки, переписки, договорённости и историю сделок.</p>
+     <p>Вы понимаете, почему одни менеджеры продают больше других, на каких этапах теряются клиенты, какие ошибки допускает команда и какие действия помогают довести сделку до оплаты.</p>
+    </article>
+   </div>
+  </div>
+  <div class="ka-how">
+   <div><h2>Как это <span>работает?</span></h2>
+   <p>КОМДИР AI автоматически собирает данные из подключённых систем, анализирует их и формирует персональные рекомендации для каждого участника отдела продаж.</p>
+   <a class="ka-demo" href="/#demo">Посмотреть систему <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a></div>
+   <ul>
+    <li>Выявляет сделки, в которых компания рискует потерять деньги.</li>
+    <li>Показывает, за счёт каких клиентов можно выполнить план.</li>
+    <li>Прогнозирует поступление оплат.</li>
+    <li>Определяет причины отказов и успешных продаж.</li>
+    <li>Находит упущенные возможности в клиентской базе.</li>
+    <li>Контролирует выполнение договорённостей с клиентами.</li>
+    <li>Выявляет сильные и слабые стороны менеджеров.</li>
+    <li>Формирует ежедневный план действий для руководителя и сотрудников.</li>
+   </ul>
+  </div>
+  <div class="ka-final">
+   <strong>Каждый день система показывает, где находятся ваши деньги, что мешает их получить и что необходимо сделать именно сегодня.</strong>
+   <button class="ka-action" type="button" data-apply="demo" data-index="-1">Записаться на онлайн-показ <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+  </div>
+ </div>
+ <div class="ka-foot ka-width"><a class="ka-back" href="/"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>На главную</a><a href="/privacy.html">Политика конфиденциальности</a></div>
+</div>
+</template>
+<script>
+if(document.documentElement.classList.contains('kd-product')){
+ document.body.append(document.getElementById('ka-template').content);
+}
+</script>
+<script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
 <script src="/kd-cb590ee4b0/tour.js"></script>
 <script src="/kd-cb590ee4b0/cta.js"></script><script src="/kd-cb590ee4b0/engage.js"></script><script src="/kd-cb590ee4b0/academy.js"></script><script>
 // Finish the selected slide even if the browser stops painting animation frames.
@@ -202,5 +394,21 @@
     }, 350);
     setTimeout(finishMove, move.out + move.slide + move.up + 250);
   };
+})();
+</script><script>
+(() => {
+ const source=document.querySelector('.bar nav a[href="/?page=product"]');
+ if(!source || document.getElementById('kd-about')) return;
+ document.querySelector('.kd-links')?.prepend(source.cloneNode(true));
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('[data-view="menu"]'))return;
+  const first=document.querySelector('dialog .body .item');
+  if(!first || first.parentNode.querySelector('a[href="/?page=product"]'))return;
+  const link=source.cloneNode(true);
+  link.className='item';
+  const icon=first.querySelector('svg');
+  if(icon)link.append(icon.cloneNode(true));
+  first.before(link);
+ });
 })();
 </script></body></html>
