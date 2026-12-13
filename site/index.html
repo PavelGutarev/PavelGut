@@ -1041,7 +1041,66 @@ if(document.documentElement.classList.contains('kd-product')){
  }
 }
 </script>
-<script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
+<script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><style>
+form.lead .pair label,form.lead .qualify label{margin:0}
+form.lead .kd-department{margin:18px 0 0;padding:13px 0 16px;min-width:0;border:0;border-bottom:1px solid #ffffff29}
+form.lead .kd-department legend{font-size:15px;line-height:1.4;padding:0;letter-spacing:0;font-weight:600;color:#e4edff}
+form.lead .kd-department legend small{font-weight:400;font-size:13px;color:#b5ccf7;margin-left:.45em}
+form.lead .kd-department .qualify{margin:0;align-items:end}
+form.lead .kd-department .qualify label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;line-height:1.25}
+form.lead .kd-department .qualify select{margin-top:8px;min-width:0}
+form.lead .kd-department select:focus-visible{outline:2px solid #8fc2ff}
+form.lead .kd-department select:user-invalid{border-color:#ff9e9c}
+@media(max-width:600px){
+ form.lead .kd-department legend small{display:block;margin-left:0}
+ form.lead .kd-department .qualify{grid-template-columns:1fr;gap:10px}
+ form.lead .kd-department .qualify label{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;font-size:14px}
+ form.lead .kd-department .qualify select{margin:0;padding:8px;min-height:44px;font-size:16px}
+}
+</style>
+<script>
+(()=>{
+ const baseForm=leadForm;
+ const prompts={team:'Выберите количество менеджеров.',crm:'Укажите, какой CRM вы пользуетесь.',tel:'Укажите, есть ли у вас телефония.'};
+ leadForm=function(index,action){
+  const template=document.createElement('template');
+  template.innerHTML=baseForm(index,action,false);
+  const fields=template.content.querySelector('.qualify');
+  const group=document.createElement('fieldset');
+  group.className='kd-department';
+  group.innerHTML='<legend>Об отделе и CRM <small>Все три поля обязательны</small></legend>';
+  fields.replaceWith(group);
+  group.append(fields);
+  for(const key of Object.keys(prompts)){
+   const select=fields.querySelector('select[name="'+key+'"]');
+   select.required=true;
+   select.options[0].defaultSelected=true;
+   select.options[0].disabled=true;
+  }
+  return template.innerHTML;
+ };
+ document.addEventListener('invalid',e=>{
+  const field=e.target;
+  if(field.matches('form.lead .kd-department select')&&field.validity.valueMissing)field.setCustomValidity(prompts[field.name]);
+ },true);
+ for(const type of ['change','input'])document.addEventListener(type,e=>{
+  if(e.target.matches('form.lead .kd-department select'))e.target.setCustomValidity('');
+ },true);
+ document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(!f.matches('form.lead'))return;
+  for(const key of Object.keys(prompts)){
+   const field=f.elements.namedItem(key);
+   if(field?.value)continue;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(field)field.reportValidity();
+   else f.querySelector('.reply').textContent=prompts[key];
+   return;
+  }
+ },true);
+})();
+</script>
+<script src="/kd-cb590ee4b0/reviews.js"></script>
 <script>
 // Static, fictional sales workspace. No CRM connection.
 (() => {
