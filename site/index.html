@@ -185,4 +185,22 @@
 </dialog>
 <script src="/kd-cb590ee4b0/solutions.js"></script><script src="/kd-cb590ee4b0/screen.js"></script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
 <script src="/kd-cb590ee4b0/tour.js"></script>
-<script src="/kd-cb590ee4b0/cta.js"></script><script src="/kd-cb590ee4b0/engage.js"></script><script src="/kd-cb590ee4b0/academy.js"></script></body></html>
+<script src="/kd-cb590ee4b0/cta.js"></script><script src="/kd-cb590ee4b0/engage.js"></script><script src="/kd-cb590ee4b0/academy.js"></script><script>
+// Finish the selected slide even if the browser stops painting animation frames.
+(() => {
+  if (typeof go !== 'function' || typeof settle !== 'function') return;
+  const animate = go;
+  go = function (...args) {
+    animate(...args);
+    const move = journey;
+    if (!move) return;
+    const finishMove = () => {
+      if (journey === move && !drag) settle(move.end);
+    };
+    setTimeout(() => {
+      if (!move.age && !args[1]) finishMove();
+    }, 350);
+    setTimeout(finishMove, move.out + move.slide + move.up + 250);
+  };
+})();
+</script></body></html>
