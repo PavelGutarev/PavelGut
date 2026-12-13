@@ -27,14 +27,23 @@ html.kd-product body{background:#080b17}
 html.kd-product body>:not(#kd-about):not(svg):not(dialog){display:none!important}
 </style>
 <script>
-if(new URLSearchParams(location.search).get('page')==='product'){
+const kdView=new URLSearchParams(location.search).get('page');
+if(['product','developers','academy'].includes(kdView)){
  document.documentElement.classList.add('kd-product');
  document.title='Что такое КОМДИР AI? — О продукте';
  document.querySelector('meta[name=theme-color]').content='#080b17';
  document.querySelector('meta[name=description]').content='КОМДИР AI — единый центр управления продажами и командой. Как облачная SaaS-платформа анализирует продукты, клиентов и сделки и помогает выполнить план продаж.';
  const link=document.createElement('link');
  link.rel='canonical';
- link.href='https://komdir-ai.ru/?page=product';
+ link.href='https://komdir-ai.ru/?page='+kdView;
+ if(kdView==='developers'){
+  document.title='КОМДИР AI для застройщиков — от заявки до ключей';
+  document.querySelector('meta[name=description]').content='Как контролировать продажи по каждому ЖК, от первого звонка и показа до бронирования, оплаты и передачи ключей. Отчёты и примеры сделок.';
+ }
+ if(kdView==='academy'){
+  document.title='Академия КОМДИР AI — как построить отдел продаж';
+  document.querySelector('meta[name=description]').content='Практика построения отдела продаж. Больше 1 800 материалов, шаблоны, калькуляторы, воронки, сценарии и инструменты для Битрикс24.';
+ }
  document.head.append(link);
 }
 </script>
@@ -70,7 +79,7 @@ if(new URLSearchParams(location.search).get('page')==='product'){
 
 <header class="day"><div class="bar">
 <a class="brand-pair" href="#top" aria-label="ИТ-НИКА и КОМДИР AI, в начало страницы"><span class="wordmark it-nika"><img src="/kd-cb590ee4b0/it-nika.png" alt="ИТ-НИКА"></span><i aria-hidden="true"></i><span class="wordmark komdir-ai"><svg viewBox="0 0 1620 448" role="img" aria-label="КОМДИР AI"><use href="#komdir"/></svg></span></a>
-<nav><a href="/?page=product">О продукте</a><button data-view="list">Решения <svg class="icon"><use href="#chev"/></svg></button><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><button data-view="academy">Академия КОМДИР AI</button><button data-view="crm">Битрикс24</button></nav>
+<nav><a href="/?page=product">О продукте</a><button data-view="team">Эксперты</button><button data-view="cases">Кейсы</button><button data-view="tour">КОМДИР AI</button><a href="/?page=academy">Академия КОМДИР AI</a><button data-view="crm">Битрикс24</button></nav>
 <div class="top-actions"><button data-view="contact" class="talk">Связаться</button><button data-view="product" data-i="8" class="contact">Диагностика</button></div>
 <button data-view="menu" class="menu" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header><div class="site">
@@ -105,7 +114,10 @@ if(new URLSearchParams(location.search).get('page')==='product'){
 </div>
 <div class="light">
 <section id="demo" aria-label="Как работает КОМДИР AI" style="display:block;background:#080b16;scroll-margin-top:var(--header)"></section>
-<section id="academy" aria-label="Академия КОМДИР AI" style="display:block;scroll-margin-top:var(--header)"></section>
+<section id="academy" aria-label="Академия КОМДИР AI" class="block kd-band">
+ <div class="micro">ОБУЧЕНИЕ И ВНЕДРЕНИЕ</div><h2>Академия <span>КОМДИР AI</span></h2>
+ <p>Больше 1 800 материалов для отдела продаж. Покажем, как освободить время для переговоров, собрать воронку и обучить новичка на ваших сделках.</p>
+ <a class="primary" href="/?page=academy" style="margin-top:24px">Посмотреть Академию →</a></section>
 <section id="sectors" class="block" tabindex="-1" aria-labelledby="sector-title"></section>
 <section id="solution" hidden tabindex="-1" aria-labelledby="solution-title"></section>
 <section id="cases" class="block" aria-labelledby="cases-heading">
@@ -212,6 +224,180 @@ if(new URLSearchParams(location.search).get('page')==='product'){
     </div>
   </div>
 </dialog>
+<template id="dev-template"><style>
+#kd-about .dv-display [hidden]{display:none!important}
+#kd-about .dv-intro{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:4%;padding:clamp(42px,5vw,82px) 0}
+#kd-about .dv-intro .ka-action{margin-top:1.55em}
+#kd-about .dv-intro h1{font-size:clamp(38px,5.3vw,90px)}
+#kd-about .dv-image{width:100%;display:block;padding:0;position:relative;cursor:zoom-in;border-radius:16px;overflow:hidden;background:white;box-shadow:0 12px 64px #16296035}
+#kd-about .dv-image img{display:block;width:100%;height:auto}
+#kd-about .dv-image:after{content:'⤢';border:1px solid #ffffff44;position:absolute;right:9px;bottom:9px;padding:.18em .43em;color:white;border-radius:10px;background:#102458de;font:24px/1.1 Arial}
+#kd-about .dv-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#9baae840;border:1px solid #9baae833;border-radius:20px;overflow:hidden}
+#kd-about .dv-strip>div{background:#10182c;padding:1.45em}
+#kd-about .dv-strip small{color:#8fafff;letter-spacing:.11em;font-weight:700}
+#kd-about .dv-strip h3{margin:.46em 0;font-size:1.3em;letter-spacing:-.02em}
+#kd-about .dv-strip p,#kd-about .dv-display p{font-size:.98em;margin-top:.5em}
+#kd-about .dv-block{margin:clamp(54px,6vw,108px) auto;scroll-margin-top:106px}
+#kd-about .dv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:1.55em 0}
+#kd-about .dv-tabs button{font:inherit;font-size:.92em;color:#e3eaff;padding:.63em 1em;border-radius:32px;border:1px solid #485876;background:#11182d}
+#kd-about .dv-tabs button:is(:hover,[aria-pressed=true]){background:#225aea;border-color:#629aff;color:white}
+#kd-about .dv-display h3{font-size:clamp(23px,2.2vw,40px)}
+#kd-about .dv-display p{max-width:90ch;margin-bottom:1.45em}
+#kd-about .dv-display img{max-height:76vh;object-fit:contain}
+#kd-about .dv-table{overflow:auto;background:white;color:#142c4a;padding:1em;border-radius:16px}
+#kd-about .dv-table table{font:inherit;font-size:.93em;text-align:left;width:100%;min-width:815px;border-collapse:collapse}
+#kd-about .dv-table :is(th,td){padding:1em;border:1px solid #dfe6f3;vertical-align:top}
+#kd-about .dv-table th{background:#ebf3ff}
+#kd-about .dv-table td{background:#fff4f5}
+#kd-about .dv-table tr:last-child td{background:#fff9ee}
+#kd-about .dv-table b{color:#cf253c}
+#kd-about .dv-table strong{display:block;padding:.4em 0 1em}
+#kd-about .dv-note{margin-top:1em;font-size:.83em;color:#a6b6d0}
+#kd-about .dv-pop{position:fixed;inset:0;width:98vw;height:94dvh;max-width:none;max-height:none;overflow:hidden;margin:auto;padding:0;border:1px solid #bbc9ea;border-radius:12px;background:white}
+#kd-about .dv-pop[open]{display:flex;flex-direction:column}
+#kd-about .dv-pop::backdrop{background:#040916df}
+#kd-about .dv-pop>div:first-child{padding:10px;background:#122448;display:flex;gap:16px;justify-content:flex-end}
+#kd-about .dv-pop button{color:white;padding:.45em 1em;border:1px solid #ffffff66;border-radius:22px;font-size:15px}
+#kd-about .dv-pop>div+div{overflow:auto;flex:1}
+#kd-about .dv-pop img{width:100%;height:100%;object-fit:contain;display:block;max-width:none}
+#kd-about .dv-pop img.zoomed{height:auto;width:max(1450px,130vw)}
+@media(max-width:870px){#kd-about .dv-intro{grid-template-columns:100%;gap:30px}#kd-about .dv-strip{grid-template-columns:repeat(2,1fr)}#kd-about .dv-intro .ka-label{font-size:.72em;letter-spacing:.09em}}
+@media(max-width:580px){#kd-about .dv-strip{grid-template-columns:100%}#kd-about .dv-tabs{gap:6px}#kd-about .dv-tabs button{font-size:13px;padding:8px 10px}#kd-about .dv-intro h1{font-size:10vw}#kd-about .dv-intro .ka-label{line-height:1.5}#kd-about .dv-intro .ka-label:before{display:none}#kd-about .dv-strip>div{padding:1.1em}}
+</style>
+<div class="dv-intro">
+ <div><div class="ka-label">КОМДИР AI для застройщиков</div><h1>От заявки<br><span>до ключей</span></h1>
+ <p>Покупатель посмотрел квартиру, попросил расчёт ипотеки и пропал. Менеджер отметил «дорого». КОМДИР AI сверит запись с разговором и покажет РОПу, что покупатель всё ещё ждёт расчёт.</p>
+ <a href="#reports" class="ka-action">Посмотреть отчёты ↓</a></div>
+ <div><button class="dv-image" aria-label="Увеличить круговой дашборд"><img src="/kd-cb590ee4b0/homes/zones.webp" alt="Контроль продаж по шести ключевым зонам застройщика" width="2050" height="1337"></button><div class="dv-note">Демо по всем ЖК. После 23 из 96 показов менеджеры не назначили следующий контакт.</div></div>
+</div>
+<div class="dv-block" id="reports"><div class="ka-label">Экраны КОМДИР AI</div><h2>Что видит <span>руководитель</span></h2>
+<div class="dv-tabs" role="group" aria-label="Отчёты для застройщиков"></div>
+<div class="dv-display" aria-live="polite"><h3></h3><p></p><button class="dv-image" aria-label="Увеличить отчёт"><img alt=""></button>
+<div class="dv-table" tabindex="0" role="region" aria-label="Проверка отказов по трём квартирам">
+<strong>Отказные сделки · 3 сделки на 27,5 млн ₽</strong>
+<table><thead><tr><th>Квартира</th><th>Отказ в CRM</th><th>Что выяснил КОМДИР AI</th><th>Вероятность возврата и следующий шаг</th></tr></thead><tbody>
+<tr><td>ЖК «Северный»<br>58 м² · 9,3 млн ₽</td><td>Дорого</td><td>Покупатель просил пересчитать платёж со взносом 1,8 млн ₽. Расчёт не отправили.</td><td><b>78%</b> · Отправить два варианта оплаты и согласовать звонок.</td></tr>
+<tr><td>ЖК «Парк»<br>29 м² · 6,4 млн ₽</td><td>Не дозвонились</td><td>Покупатель просил звонить после 19:00. Обе попытки были днём.</td><td><b>72%</b> · Позвонить вечером и подтвердить дату показа.</td></tr>
+<tr><td>ЖК «Речной»<br>74 м² · 11,8 млн ₽</td><td>Выбрал другой ЖК</td><td>Покупатель сравнивает два проекта. Готов рассмотреть корпус, где ключи выдают раньше.</td><td><b>58%</b> · Предложить две квартиры с более ранней выдачей ключей.</td></tr>
+</tbody></table></div></div>
+<div class="dv-note">Демонстрационные данные. Нажмите на снимок, чтобы рассмотреть детали.</div>
+</div>
+<div class="dv-block"><div class="ka-label">Путь покупателя</div><h2>Кто отвечает за <span>следующий шаг</span></h2><br>
+<div class="dv-strip">
+<div><small>01</small><h3>Заявка</h3><p>Покупатель звонит по объявлению ЖК. Менеджер видит пропущенный звонок, РОП — заявки, по которым команда не ответила вовремя.</p></div>
+<div><small>02</small><h3>Подбор и показ</h3><p>Семье нужны две комнаты и окна во двор. КОМДИР AI собирает пожелания из разговора и напоминает отправить подходящие планировки.</p></div>
+<div><small>03</small><h3>Бронь и ипотека</h3><p>Бронь заканчивается завтра. Менеджер проверяет согласие покупателя и уточняет решение банка до снятия квартиры с резерва.</p></div>
+<div><small>04</small><h3>Договор</h3><p>РОП видит, по каким квартирам согласовали условия и что мешает подписать договор. У каждой задачи есть ответственный и срок.</p></div>
+<div><small>05</small><h3>Оплата</h3><p>В прогноз месяца попадают ожидаемые платежи по графику рассрочки. Фактические поступления видны отдельно от суммы договоров.</p></div>
+<div><small>06</small><h3>Приёмка и ключи</h3><p>Если служба приёмки работает в подключённой CRM, в карточке квартиры остаются дата осмотра, замечания, сроки устранения и отметка о передаче ключей.</p></div>
+</div></div>
+<div class="ka-final"><strong>Разберём воронку одного ЖК. Покажем, где покупатели останавливаются между показом и бронью и кому стоит позвонить сегодня.</strong><button class="ka-action" data-apply="demo" data-index="0">Записаться на показ →</button></div>
+<dialog class="dv-pop" aria-label="Увеличенный отчёт"><div><button>Увеличить</button><button>Закрыть ×</button></div><div><img alt=""></div></dialog>
+</template>
+<template id="school-template"><style>
+#kd-about .ac-cover{display:grid;grid-template-columns:1.26fr 1fr;gap:6%;align-items:center;padding:clamp(48px,6.3vw,115px) 0}
+#kd-about .ac-cover .ka-action{margin-top:1.6em}
+#kd-about .ac-cover h1{font-size:clamp(41px,5.25vw,90px)}
+#kd-about .ac-stat{position:relative;background:linear-gradient(130deg,#283fa878,#14234660),repeating-linear-gradient(90deg,transparent 0 55px,#7297ff13 55px 56px),repeating-linear-gradient(0deg,transparent 0 55px,#7297ff13 55px 56px);border:1px solid #6f98fa66;border-radius:26px;padding:9%;box-shadow:0 40px 90px #02103561}
+#kd-about .ac-stat b{display:block;color:white;font-size:clamp(58px,7vw,125px);line-height:1.1;letter-spacing:-.07em}
+#kd-about .ac-stat p{margin:0 0 1.5em;color:#d0defe}
+#kd-about .ac-stat em{display:block;font-style:normal;padding:.74em 0;border-top:1px solid #7487b45c;color:#ecf0ff}
+#kd-about .ac-stat em:before{content:'✓';margin-right:.9em;color:#8db6ff}
+#kd-about .ac-part{margin:0 0 clamp(58px,6.6vw,120px);scroll-margin-top:106px}
+#kd-about .ac-part>p{max-width:81ch}
+#kd-about .ac-part details{border-top:1px solid #6378aa55;padding:1.25em 0}
+#kd-about .ac-part details:first-of-type{margin-top:2em}
+#kd-about .ac-part summary{display:flex;align-items:center;justify-content:space-between;font-size:1.29em;font-weight:600;cursor:pointer;line-height:1.2}
+#kd-about .ac-part summary:after{content:'+';color:#93b3ff;padding-left:1em}
+#kd-about .ac-part details[open] summary:after{content:'−'}
+#kd-about .ac-part details p{max-width:84ch}
+#kd-about .ac-part details b{color:#f3f5ff}
+#kd-about .ac-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:2em}
+#kd-about .ac-plan>div{background:linear-gradient(#171e35,#101529);padding:1.5em 1.15em;border:1px solid #8490c738;border-radius:19px}
+#kd-about .ac-plan h3{margin:.65em 0;font-size:1.25em;letter-spacing:-.02em}
+#kd-about .ac-plan p{font-size:.92em}
+#kd-about .ac-plan small{color:#98b7ff}
+#kd-about .ac-fig{margin:2em 0 0}
+#kd-about .ac-fig figcaption{font-size:.91em;color:#b9c9e6;max-width:86ch;margin-top:1em}
+#kd-about .ac-paper{border-radius:16px;background:white;color:#1a2934;font-family:Georgia,'Times New Roman',serif;padding:2%;font-size:min(1.34vw,22px);line-height:1.32;letter-spacing:0}
+#kd-about .ac-paper>strong{font-size:2.2em;line-height:1.08;display:block;margin-bottom:.5em;color:#0a0a0a}
+#kd-about .ac-compare{display:grid;grid-template-columns:1fr 1fr;gap:3%;margin:1em 0;font-size:.96em}
+#kd-about .ac-compare>div>b{display:block;font-size:1.32em;color:#173850}
+#kd-about .ac-compare>div>strong{font:bold 2em Arial;display:block;color:#006c53;margin:.25em 0 .11em}
+#kd-about .ac-compare>div+div>strong{color:#a75302}
+#kd-about .ac-compare>div>small{font: .85em Arial;display:block;min-height:2.7em}
+#kd-about .ac-sheet{min-height:34em;font:normal .55em/1.2 Arial,sans-serif;margin:0 0 1.25em;display:flex;flex-direction:column;background:#e8eef5;overflow:hidden;color:#0f2239}
+#kd-about .ac-sheet>strong,#kd-about .ac-sheet>div{background:#142c46;color:white;padding:.37em .65em;font-weight:bold}
+#kd-about .ac-sheet>strong{font-size:1.25em}
+#kd-about .ac-sheet>div{display:flex;justify-content:space-around;align-items:center;background:#12634d;font-size:1.16em;padding:.7em}
+#kd-about .ac-sheet table{width:100%;font:inherit;border-collapse:collapse;flex:1}
+#kd-about .ac-sheet :is(td,th){text-align:left;padding:.21em .35em}
+#kd-about .ac-sheet thead{background:#18344c;color:white}
+#kd-about .ac-sheet tr td{background:#e0f3e8}
+#kd-about .ac-sheet tr:is(:first-child,:nth-child(6),:last-child) td{background:#e4ebf3}
+#kd-about .ac-sheet tr:nth-child(n+10) td{background:#ffefd1}
+#kd-about .ac-sheet>div:last-child{background:#e4f2eb;color:#174e3c;font-size:1em}
+#kd-about .ac-sheet.ac-right{display:grid;grid-template-columns:56% 40%;gap:3%;background:#cde2f4;width:92%;padding:.32em}
+#kd-about .ac-right>div{display:block;text-align:center;background:none;padding:0;color:#142536;font-size:.82em}
+#kd-about .ac-right table{font-size:.79em;background:white;border:1px solid #66809a}
+#kd-about .ac-right th{background:white;color:#b6262a}
+#kd-about .ac-right tr td{padding:.1em .3em;border:1px solid #6b819333;background:#fff}
+#kd-about .ac-right tr:nth-child(3n) td{background:#ffb8bc}
+#kd-about .ac-right>div table{font-size:1em;line-height:2.05}
+#kd-about .ac-right>div tr td:first-child{background:var(--ink)}
+#kd-about .ac-pie{display:block;margin:2.8em auto;width:75%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#4cdf31 0 33.67%,#fff154 33.67% 45.36%,#ffc089 45.36% 53.02%,#ff343c 53.02% 83.67%,#ed58e6 83.67%);transform:scaleY(.75);box-shadow:0 .72em 0 #b8a2ac}
+#kd-about .ac-paper>small{color:#43586d}
+#kd-about .ac-enlarge{display:inline-flex;font-weight:bold;color:#a8c7ff;padding:.8em 0}
+#kd-about .ac-view{padding:0;margin:auto;background:#111c3a;width:97vw;height:94dvh;max-width:none;max-height:none;overflow:auto;border:none;position:fixed;inset:0}
+#kd-about .ac-view::backdrop{background:#050a1bdc}
+#kd-about .ac-view button{background:#162755;color:white;display:block;position:sticky;top:0;left:0;padding:14px 24px;z-index:2;border-radius:10px}
+#kd-about .ac-view .ac-paper{width:max(1550px,100%);font-size:max(23px,1.48vw)}
+@media(max-width:940px){#kd-about .ac-cover{grid-template-columns:1fr;gap:30px}#kd-about .ac-plan{grid-template-columns:1fr 1fr}#kd-about .ac-stat{padding:6%}#kd-about .ac-compare{grid-template-columns:1fr;gap:24px}#kd-about .ac-paper{padding:4%;font-size:clamp(14px,2.4vw,20px)}#kd-about .ac-paper>strong{font-size:1.75em}#kd-about .ac-view .ac-compare{grid-template-columns:1fr 1fr}#kd-about .ac-sheet{font-size:2.45vw;min-height:34em}#kd-about .ac-view .ac-sheet{font-size:.55em}}
+@media(max-width:560px){#kd-about .ac-plan{grid-template-columns:1fr}#kd-about .ac-sheet{font-size:1vw}#kd-about .ac-cover h1{font-size:10vw}#kd-about .ac-cover .ka-action{font-size:14px}}
+@media(min-width:561px) and (max-width:940px){#kd-about .ac-sheet{font-size:1vw}}
+</style>
+<div class="ac-cover">
+ <div><div class="ka-label">Мы продажники</div>
+ <h1>Академия<br><span>КОМДИР AI</span></h1>
+ <p class="ka-lead">Учимся строить отдел продаж на сделках вашей компании.</p>
+ <p>Вместе с руководителем распределяем роли, настраиваем воронку и учим команду доводить сделки до оплаты. В Академии у каждого шага есть задание, образец и понятный результат.</p>
+ <a href="#workday" class="ka-action">Посмотреть пример внедрения ↓</a></div>
+ <div class="ac-stat"><b>1 800+</b><p>рабочих материалов из разных отраслей</p><em>Презентации, прайсы и калькуляторы КП</em><em>Сценарии продаж и стандарты работы</em><em>Воронки и инструменты для Битрикс24</em><em>Отчёты и планы адаптации новичков</em></div>
+</div>
+<div class="ac-part" id="workday">
+ <div class="ka-label">Практикум Академии</div>
+ <h2>Сколько времени менеджер <span>продаёт?</span></h2>
+ <p>Утром он ищет договор, днём согласует доставку, вечером вспоминает про покупателя. Начинаем с фотографии рабочего дня. Отмечаем, что отнимает время у продаж, какие задачи можно автоматизировать и кому передать сопровождение заказа.</p>
+ <figure class="ac-fig"><div class="ac-paper">
+ <strong>Рекомендация по структуре отдела продаж</strong>
+ Когда менеджер в течение дня переключается между переговорами, договорами и производством, у него остаётся меньше времени на новых клиентов и закрытие сделок.
+ <div class="ac-compare">
+ <div><b>МОП с фокусом на продажах</b><strong>70%</strong><small>336 из 480 минут на звонки, консультации и переговоры до 15:00.</small>
+ <div class="ac-sheet"><strong>Фото дня менеджера по продажам</strong>
+ <div><span>70% на продажи</span><span>336 минут</span><span>До 15:00 · звонки и переговоры</span></div>
+ <table><thead><tr><th>Начало</th><th>Конец</th><th>Мин.</th><th>Что делает менеджер</th></tr></thead><tbody><tr><td>08:30</td><td>08:54</td><td>24</td><td>Выбрать приоритетные сделки и составить план</td></tr><tr><td>08:54</td><td>09:30</td><td>36</td><td>Ответить на заявки и назначить следующий шаг</td></tr><tr><td>09:30</td><td>10:30</td><td>60</td><td>Пригласить участников вебинара на обучение</td></tr><tr><td>10:30</td><td>11:30</td><td>60</td><td>Позвонить в школы и найти ответственных</td></tr><tr><td>11:30</td><td>12:30</td><td>60</td><td>Провести консультации и подобрать программу</td></tr><tr><td>12:30</td><td>13:00</td><td>30</td><td>Обед</td></tr><tr><td>13:00</td><td>13:50</td><td>50</td><td>Обсудить предложение и ответить на вопросы</td></tr><tr><td>13:50</td><td>14:30</td><td>40</td><td>Связаться с клиентами, отложившими решение</td></tr><tr><td>14:30</td><td>15:00</td><td>30</td><td>Подтвердить регистрацию и сроки оплаты</td></tr><tr><td>15:00</td><td>15:30</td><td>30</td><td>Сверить оплаты, передать данные на зачисление</td></tr><tr><td>15:30</td><td>15:50</td><td>20</td><td>Разобрать вопросы слушателей</td></tr><tr><td>15:50</td><td>16:10</td><td>20</td><td>Обработать почту и чаты</td></tr><tr><td>16:10</td><td>16:30</td><td>20</td><td>Передать вопросы преподавателям</td></tr><tr><td>16:30</td><td>16:40</td><td>10</td><td>Согласовать расписание</td></tr><tr><td>16:40</td><td>17:00</td><td>20</td><td>Проверить задачи и наметить приоритеты</td></tr></tbody></table>
+ <div>Факт · день 1 — 40%　　Факт · день 2 — 54%　　План — 70%</div></div>
+ Менеджер отвечает за предоплаты от новых клиентов. До 15:00 он ведёт переговоры, затем занимается документами и внутренними задачами.</div>
+ <div><b>Многозадачный МОП</b><strong>≈40%</strong><small>167 из 415 минут без перерывов на общение с клиентами.</small>
+ <div class="ac-sheet ac-right"><table><thead><tr><th colspan="2">ФОТО ПЕРВОГО ДНЯ СОТРУДНИКА</th></tr></thead><tbody><tr><td>01</td><td>Проверка почты</td></tr><tr><td>02</td><td>Ответ на заявку</td></tr><tr><td>03</td><td>Подготовка договора</td></tr><tr><td>04</td><td>Проверка оплаты</td></tr><tr><td>05</td><td>Запрос в бухгалтерию</td></tr><tr><td>06</td><td>Звонок слушателю</td></tr><tr><td>07</td><td>Отправка программы</td></tr><tr><td>08</td><td>Обработка писем</td></tr><tr><td>09</td><td>Подготовка счёта</td></tr><tr><td>10</td><td>Уточнение условий</td></tr><tr><td>11</td><td>Вопрос по договору</td></tr><tr><td>12</td><td>Отправка материалов</td></tr><tr><td>13</td><td>Входящий звонок</td></tr><tr><td>14</td><td>Изменения в заявке</td></tr><tr><td>15</td><td>Проверка регистрации</td></tr><tr><td>16</td><td>Консультация</td></tr><tr><td>17</td><td>Заполнение CRM</td></tr><tr><td>18</td><td>Подготовка реестра</td></tr><tr><td>19</td><td>Звонок участнику</td></tr><tr><td>20</td><td>Согласование даты</td></tr><tr><td>21</td><td>Переписка по оплате</td></tr><tr><td>22</td><td>Сверка данных</td></tr><tr><td>23</td><td>Звонок по заявке</td></tr><tr><td>24</td><td>Консультация</td></tr><tr><td>25</td><td>Подготовка документов</td></tr><tr><td>26</td><td>Работа с почтой</td></tr><tr><td>27</td><td>Вопрос по расписанию</td></tr><tr><td>28</td><td>Проверка счёта</td></tr><tr><td>29</td><td>Перенос встречи</td></tr><tr><td>30</td><td>Подготовка отчёта</td></tr><tr><td>31</td><td>План на завтра</td></tr></tbody></table><div><table><thead><tr><th colspan="3">РАСШИФРОВКА ФОТО ДНЯ</th></tr></thead><tbody><tr style="--ink:#4cdf31"><td>Продажи</td><td>167</td><td>33.7%</td></tr><tr style="--ink:#fff154"><td>Подготовка</td><td>58</td><td>11.7%</td></tr><tr style="--ink:#ffc089"><td>Документы</td><td>38</td><td>7.7%</td></tr><tr style="--ink:#ff7770"><td>Сопровождение</td><td>152</td><td>30.6%</td></tr><tr style="--ink:#ed85e6"><td>Перерывы</td><td>81</td><td>16.3%</td></tr><tr style="--ink:white"><td>Всего</td><td>496</td><td>100.0%</td></tr></tbody></table><span class="ac-pie" aria-hidden="true"></span></div></div>
+ Менеджер сам ищет клиентов, продаёт, проверяет договоры, решает вопросы с производством и уточняет сроки доставки.</div>
+ </div><small>Пример из образовательных продаж. Если учесть 81 минуту перерывов, на активные продажи пришлось 33,67% всего дня.</small></div>
+ <button class="ac-enlarge">Увеличить таблицы ↗</button>
+ <figcaption>Фотография рабочего дня менеджера по продажам (МОП). Слева — план распределения времени, справа — пример замера. Задачи в таблицах приведены для иллюстрации. Цель в этом примере — выделить 70% рабочего времени на продажи.</figcaption></figure>
+ <dialog class="ac-view" aria-label="Сравнение рабочего дня менеджеров"><button>Закрыть ×</button></dialog>
+ </div>
+ <div class="ac-part"><div class="ka-label">Что такое Академия КОМДИР AI</div>
+ <h2>От шаблона до <span>работы в CRM</span></h2>
+ <p>Академия — учебный портал и база знаний для собственника, РОПа и менеджеров. Мы собрали больше 1 800 материалов из разных сфер бизнеса. Выбираем нужные, адаптируем под ваш продукт, внедряем в компании и учим команду ими пользоваться.</p>
+ <details open><summary>Как освободить время для продаж?</summary><p><b>Для производства.</b> Пока менеджер вручную пересчитывает заказ и переносит строки в КП, клиент ждёт. Берём калькулятор из Академии, добавляем ваши прайсы, скидки и условия доставки. Менеджер проверяет расчёт и обсуждает предложение с клиентом.</p></details>
+ <details><summary>Как перестать терять клиентов между этапами?</summary><p><b>Для застройщика.</b> Описываем воронку от заявки до выдачи ключей. В Битрикс24 настраиваем обязательные поля, задачи и напоминания. После показа менеджер фиксирует обратную связь и дату следующего контакта. РОП видит, по каким квартирам истекает бронь.</p></details>
+ <details><summary>Как быстрее вывести новичка на план?</summary><p><b>Для отдела B2B.</b> Собираем книгу продаж с презентациями продукта, примерами разговоров, ответами на возражения и критериями квалификации. Новичок проходит задания по порядку, а наставник разбирает его первые звонки по чек-листу.</p></details>
+ <details><summary>Как понять, почему отдел отстаёт от плана?</summary><p><b>Для руководителя.</b> В отчёте «Главные статистики» сравниваем план и факт по лидам, встречам, предложениям, счетам и оплатам. Если КП отправили достаточно, а счетов мало, на планёрке разбираем, как менеджеры защищают предложение.</p></details></div>
+ <div class="ac-part"><div class="ka-label">Программа внедрения</div><h2>Четыре этапа <span>для команды</span></h2>
+ <p>На портале у каждой недели есть цель, список задач, сроки и ответственные. Открываете задание, берёте образец, применяете его в отделе и разбираете результат с наставником.</p>
+ <div class="ac-plan"><div><small>01</small><h3>Гравитация</h3><p>Определяем целевого клиента, распределяем роли и замеряем, на что уходит рабочий день.</p></div><div><small>02</small><h3>Активация</h3><p>Настраиваем этапы в CRM, запускаем отчёт по главным показателям и первую планёрку.</p></div><div><small>03</small><h3>Ускорение</h3><p>Разбираем потери в воронке, внедряем калькуляторы и отрабатываем переговоры на реальных сделках.</p></div><div><small>04</small><h3>Стабилизация</h3><p>Закрепляем правила в книге продаж и собираем программу обучения для следующего сотрудника.</p></div></div></div>
+ <div class="ka-final"><strong>Покажем Академию на вашей задаче и подберём материалы для первой недели работы.</strong><button class="ka-action" data-apply="academy" data-index="-1">Записаться на показ Академии →</button></div>
+</template>
 <template id="ka-template"><style>
 #kd-about{background:radial-gradient(ellipse 52% 650px at 79% 245px,#192a6b80,transparent 90%),#080b17;color:#f8faff;font-family:Arial,Helvetica,sans-serif;isolation:isolate;overflow:clip;line-height:1.45;letter-spacing:-.012em;font-size:clamp(16px,1.22vw,21px)}
 #kd-about .ka-width{width:min(88%,1460px);margin:auto}
@@ -376,11 +562,102 @@ if(new URLSearchParams(location.search).get('page')==='product'){
 <script>
 if(document.documentElement.classList.contains('kd-product')){
  document.body.append(document.getElementById('ka-template').content);
+ if(kdView==='academy'){
+  const main=document.querySelector('#kd-about [role=main]');
+  main.replaceChildren(document.getElementById('school-template').content);
+  const cta=document.querySelector('.ka-head [data-apply]');
+  cta.dataset.apply='academy';cta.textContent='Показ Академии →';
+  const big=main.querySelector('.ac-view');
+  big.append(main.querySelector('.ac-paper').cloneNode(true));
+  main.querySelector('.ac-enlarge').onclick=()=>big.showModal();
+  big.querySelector('button').onclick=()=>big.close();
+ }
+ if(kdView==='developers'){
+  document.querySelector('#kd-about [role=main]').replaceChildren(document.getElementById('dev-template').content);
+  document.querySelectorAll('#kd-about [data-apply]').forEach(x=>x.dataset.index='0');
+  const screens=[
+ ['refusals','Отказы','Какие отказы стоит перепроверить','КОМДИР AI сопоставляет причину отказа с разговором. РОП видит, по каким квартирам ещё можно вернуть покупателя в диалог.'],
+ ['zones','Ключевые зоны','Где отстаём от плана','Из 420 заявок квалификацию прошли 252. Менеджеры провели 96 показов при плане 100, а до брони дошли 42 покупателя при плане 60. На планёрке стоит разобрать звонки после показа.'],
+ ['owner','Все ЖК','Какой проект требует внимания','Собственник сравнивает договоры, поступления и прогноз по проектам. Из общей суммы можно перейти к конкретному ЖК.'],
+ ['feedback','Показы','Почему после показа не бронируют','По обратной связи покупателей руководитель видит, что помешало принять решение и какой вопрос менеджер оставил без ответа.'],
+ ['tour','Презентация квартир','Как менеджер объясняет выгоду','Клиенту с ребёнком важна тишина. На разборе РОП проверяет, объяснил ли менеджер, куда выходят окна и как устроен двор.'],
+ ['objections','Возражения','На каком этапе возникает сомнение','Если покупателя смущает ежемесячный платёж, менеджер может сравнить два варианта взноса и предложить повторный звонок.'],
+ ['tasks','План РОПа','Что проверить до конца дня','РОП видит сделки без следующего контакта, расчёты ипотеки и истекающие брони. У каждой задачи есть срок и ответственный.'],
+ ['call','Звонок','С чего начать разговор','Перед звонком менеджер видит бюджет семьи, требования к квартире и договорённости после показа. Можно сразу обсудить подходящие варианты.'],
+ ['plan','Оплаты','Сколько денег поступит в этом месяце','Команда заключила 24 договора на 186 млн ₽. Из них 142 млн ₽ уже поступили, по 28 млн ₽ подтвердили срок, по 16 млн ₽ его предстоит уточнить.'],
+ ['assistant','ИИ-помощник','Какие брони требуют внимания','Задайте вопрос по конкретному ЖК. Из ответа можно перейти к сделкам и распределить задачи между менеджерами.']
+ ];
+ const tabs=document.querySelector('.dv-tabs'), display=document.querySelector('.dv-display'), photo=display.querySelector('img'), popup=document.querySelector('.dv-pop'), zoom=popup.querySelector('img');
+ function choose(n){
+  const [file,name,title,desc]=screens[n];
+  [...tabs.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+  display.querySelector('h3').textContent=title;
+  display.querySelector('p').textContent=desc;
+  display.querySelector('.dv-table').hidden=n!==0;
+  photo.parentElement.hidden=n===0;
+  if(n){photo.alt=title;photo.src='/kd-cb590ee4b0/homes/'+file+'.webp'}
+ }
+ screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>choose(i);tabs.append(b)});
+ choose(Math.max(0,screens.findIndex(e=>e[0]===new URLSearchParams(location.search).get('report'))));
+ const [toggleSize,closeBox]=popup.querySelectorAll('button');
+ document.querySelectorAll('.dv-image').forEach(el=>el.onclick=()=>{
+  const img=el.querySelector('img');zoom.src=img.src;zoom.alt=img.alt;zoom.className='';toggleSize.textContent='Увеличить';popup.showModal();
+ });
+ toggleSize.onclick=()=>{toggleSize.textContent=zoom.classList.toggle('zoomed')?'Уместить':'Увеличить'};
+ closeBox.onclick=()=>popup.close();
+
+ }
 }
 </script>
 <script src="/kd-cb590ee4b0/solutions.js"></script><script>/* The carousel still calls this hook when its card changes. */ window.renderScenario = function() {};</script><script src="/kd-cb590ee4b0/app.js"></script><script src="/kd-cb590ee4b0/markets.js"></script><script src="/kd-cb590ee4b0/guide.js"></script><script src="/kd-cb590ee4b0/journey.js"></script><script src="/kd-cb590ee4b0/reviews.js"></script>
 <script src="/kd-cb590ee4b0/tour.js"></script>
-<script src="/kd-cb590ee4b0/cta.js"></script><script src="/kd-cb590ee4b0/engage.js"></script><script src="/kd-cb590ee4b0/academy.js"></script><script>
+<script src="/kd-cb590ee4b0/cta.js"></script><script>(()=>{
+ const assistant=document.createElement('aside');
+ assistant.className='help-pavel';
+ assistant.setAttribute('aria-label','Связь с Павлом');
+ assistant.hidden=true;
+ assistant.innerHTML=`<button class="avatar" aria-label="Задать вопрос Павлу" aria-expanded="false" aria-controls="pavel-prompt"><img src="/kd-cb590ee4b0/pavel.png" alt=""></button>
+ <div id="pavel-prompt" hidden><button class="fold" aria-label="Свернуть">×</button><strong>Павел Гутарев</strong><small>Сооснователь КОМДИР AI</small>
+ <p>Чем помочь вашему отделу продаж?</p>
+ <button data-apply="demo" data-index="-1">Записаться на онлайн-показ →</button>
+ <button data-apply="trial" data-index="-1">Запросить демодоступ →</button>
+ <button data-apply="meeting" data-index="-1">Разобрать сделку →</button></div>`;
+ document.body.append(assistant);
+ const prompt=assistant.querySelector('#pavel-prompt'),face=assistant.querySelector('.avatar');
+ let shown=false,ready=false;
+ function toggle(on){
+  shown=true;prompt.hidden=!on;
+  face.setAttribute('aria-expanded',String(on));
+ }
+ function reveal(){
+  if(!prompt.hidden && scrollY<100)toggle(false);
+  const bounds=document.querySelector('#demo').getBoundingClientRect();
+  const school=document.querySelector("#academy").getBoundingClientRect();
+  assistant.hidden=(school.top<innerHeight&&school.bottom>0)||scrollY<innerHeight*.7||(innerWidth<800&&bounds.top<innerHeight&&bounds.bottom>0);
+  if(!assistant.hidden&&ready&&!shown&&document.visibilityState==='visible'&&
+    !document.querySelector('dialog[open],form:focus-within')&&!document.querySelector('#demo').shadowRoot?.querySelector('dialog[open]')&&
+    !location.hash&&document.querySelector('.stage').getBoundingClientRect().bottom<0)toggle(true);
+ }
+ face.onclick=()=>toggle(prompt.hidden);
+ assistant.querySelector('.fold').onclick=()=>{toggle(false);face.focus({preventScroll:true})};
+ document.addEventListener('click',e=>{if(!prompt.hidden&&(!assistant.contains(e.target)||e.target.closest('[data-apply]')))toggle(false)},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prompt.hidden)toggle(false)});
+ window.addEventListener('scroll',reveal,{passive:true});
+ setTimeout(()=>{ready=true;reveal()},24000);reveal();
+ function legacy(){
+  const target=({'#founders':'#team','#experience':'#cases','#launch':'#start','#approach':'#why','#clarity':'#demo','#video-carousel':'#cases','#universe':'.stage','#product':'#demo','#contact':'.end'})[location.hash];
+  if(target)document.querySelector(target)?.scrollIntoView();
+ }
+ window.addEventListener('hashchange',legacy);window.addEventListener('load',legacy);
+})();
+</script><script>
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-view="academy"],[href="#academy"]'))return;
+  e.preventDefault();e.stopImmediatePropagation();location.assign('/?page=academy');
+ },true);
+ function legacySchool(){if(location.hash==='#academy'&&!kdView)location.replace('/?page=academy')}
+ legacySchool();window.addEventListener('hashchange',legacySchool);
+</script><script>
 // Finish the selected slide even if the browser stops painting animation frames.
 (() => {
   if (typeof go !== 'function' || typeof settle !== 'function') return;
@@ -402,9 +679,11 @@ if(document.documentElement.classList.contains('kd-product')){
 (() => {
  const source=document.querySelector('.bar nav a[href="/?page=product"]');
  if(!source || document.getElementById('kd-about')) return;
+ document.querySelector('.kd-links [data-view="list"]')?.remove();
  document.querySelector('.kd-links')?.prepend(source.cloneNode(true));
  document.addEventListener('click',event=>{
   if(!event.target.closest('[data-view="menu"]'))return;
+  document.querySelector('dialog .body [data-view="list"]')?.remove();
   const first=document.querySelector('dialog .body .item');
   if(!first || first.parentNode.querySelector('a[href="/?page=product"]'))return;
   const link=source.cloneNode(true);
@@ -418,6 +697,20 @@ if(document.documentElement.classList.contains('kd-product')){
 (() => {
  if (document.getElementById('kd-about')) return;
  const topics = [
+  {
+   art:7, problem:'Звёздный менеджер ушёл', caption:'КОМДИР AI · Обучение новичков',
+   risks:[
+    ['Уход сильного менеджера','Менеджер ушёл. Только он знал, что обещал клиентам и кому пора звонить.','Передача дел','КОМДИР AI заполняет CRM. Новичок видит, о чём договорились и что делать дальше.',0],
+    ['Долгий выход на план','Новичок выучил каталог, но не может объяснить, за что клиенту стоит платить.','Подсказки по продукту','ИИ подбирает аргументы под задачу клиента. Новичок быстрее выходит на план.',1]
+   ],
+   headline:'Как передать сделки и быстрее вывести новичка на план',
+   summary:'Оцифровываем путь от заявки до оплаты. Для каждого этапа фиксируем вопросы, критерии перехода и следующий шаг. КОМДИР AI заполняет CRM по разговорам и подсказывает, как объяснить выгоду именно вашего продукта.',
+   sampleTitle:'Что сказать клиенту вместо списка характеристик',
+   example:'Семья выбирает шкаф для узкой прихожей. Вместо «у нас раздвижная система» новичок объясняет, что двери сдвигаются вдоль шкафа. Проход останется свободным, даже когда кто-то достаёт пальто.',
+   result:'После звонка в CRM остаются размеры, пожелания и обещание прислать расчёт к пятнице. Другой менеджер может продолжить разговор с этого места. РОП видит, где новичку ещё нужна помощь.',
+   group:4, screen:'voice', label:'Посмотреть разбор звонка'
+  },
+
   {
    art:9, problem:'На план не хватает сделок', caption:'КОМДИР AI · План-факт по сделкам',
    risks:[
@@ -436,16 +729,11 @@ if(document.documentElement.classList.contains('kd-product')){
    group:0, screen:'pay', label:'Открыть прогноз поступлений'
   },
   {
-   art:6, problem:'Покупатель не дозвонился', caption:'КОМДИР AI · Контроль звонков',
+   art:6, problem:'От заявки до ключей', caption:'КОМДИР AI для застройщиков',
    risks:[
-    ['Пропущенный звонок','Покупатель хотел записаться на показ. К вечеру ему так и не перезвонили.','Контроль звонков','КОМДИР AI напомнит менеджеру о звонке и покажет РОПу просрочку.',0],
-    ['Нет контакта','Менеджер набрал номер один раз. Клиент не ответил, а задачу уже закрыли.','Повторный контакт','КОМДИР AI выделит заявки без разговора и подскажет, кому позвонить ещё раз.',1]
-   ],
-   headline:'С кем из покупателей так и не поговорили?',
-   summary:'КОМДИР AI сопоставляет входящие обращения, попытки дозвона и состоявшиеся разговоры. Менеджер видит, кто всё ещё ждёт ответа.',
-   example:'Покупатель позвонил в салон насчёт замера кухни. Менеджер перезвонил во время совещания клиента и не дозвонился. Система выделит эту заявку для повторного звонка.',
-   result:'На планёрке РОП видит обращения без ответа, назначает ответственных и проверяет, с кем команда установила контакт.',
-   group:4, screen:'quality', label:'Открыть проверку CRM'
+    ['После звонка','Покупатель оставил заявку на показ. К вечеру ему так и не перезвонили.','Контроль заявок','КОМДИР AI напомнит менеджеру о звонке и покажет РОПу просрочку.',0],
+    ['Срок брони','Бронь истекает завтра. Покупатель всё ещё ждёт расчёт ипотеки.','Контроль брони','КОМДИР AI выделит бронь и напомнит согласовать платёж с покупателем.',1]
+   ]
   },
   {
    art:8, problem:'Ручная работа съедает время', caption:'КОМДИР AI · Свыше 50 калькуляторов',
@@ -533,7 +821,10 @@ if(document.documentElement.classList.contains('kd-product')){
  statusOverlay=function(){
   updateOverlay();
   const t=topics.find(topic=>topic.art===data[active].art);
-  if(t)more.setAttribute('aria-label','Подробнее — '+t.problem);
+  if(t){
+   more.setAttribute('aria-label','Подробнее — '+t.problem);
+   notice.setAttribute('aria-label',t.caption+' · '+t.risks[example][0]);
+  }
  };
  for (const topic of topics) {
   const idx=data.findIndex(row=>row.art===topic.art);
@@ -546,6 +837,11 @@ if(document.documentElement.classList.contains('kd-product')){
   card.setAttribute('aria-label',problem+'. '+caption);
  }
  more.onclick = function(event){
+  const art=data[active].art;
+  if(art===6||art===0){
+   if(!journey&&!drag&&!more.disabled)location.assign('/?page=developers'+(art===0?'&report=feedback':''));
+   return;
+  }
   const topic=topics.find(t=>t.art===data[active].art);
   if(!topic)return detail.call(this,event);
   if(journey||drag||more.disabled)return;
@@ -588,7 +884,12 @@ if(document.documentElement.classList.contains('kd-product')){
  };
 
  // The public service catalogue retains its original indices and links.
- const order = data.map((row,i)=>i).filter(i=>data[i].art!==7);
+ const order = data.map((row,i)=>i);
+ const star=data.findIndex(x=>x.art===7);
+ cards[star].querySelector('img').src='/kd-cb590ee4b0/covers/workspace.avif';
+ 
+
+ 
  cards.forEach((card,i)=>{if(!order.includes(i))card.remove()});
  const count=order.length;
  const mod=i=>((i%count)+count)%count;
@@ -661,9 +962,259 @@ chooseCard = function(i){
   try{return openSection(idx,...args)}
   finally{catalogueIndex=null}
  };
- data.find(row=>row.art===7).problem='Передача заказа в производство';
+
+ const currentShow=show;
+ show=function(view,...args){
+  if(view!=='bitlist'&&view!=='list')return currentShow(view,...args);
+  const old=data.map(x=>x.problem);
+  try{
+   data[star].problem='Передача заказа в производство';
+   data.find(x=>x.art===6).problem='Воронка продаж застройщика';
+   data.find(x=>x.art===9).problem='Согласование цен для B2B';
+   return currentShow(view,...args);
+  }finally{data.forEach((v,i)=>v.problem=old[i])}
+ };
  focusCard(0);
  render();
 })();
 </script>
+<style>
+#price h2,#academy h2{text-align:left;margin:12px 0}
+#price .cost strong{display:block;color:white;font-size:clamp(23px,2vw,34px);line-height:1.13}
+#price .cost p{margin:12px 0 24px}
+#price .cost button{border-radius:50px}
+#academy p{max-width:62ch;line-height:1.5;color:#c5d0e7}
+</style><script>
+(()=>{
+ const price=document.createElement('section');
+ price.id='price';price.className='block kd-band kd-pricing';
+ price.innerHTML=`<div><div class="micro">КОМДИР AI</div><h2>Как узнать <span>цену?</span></h2>
+ <p>Оставьте заявку. Мы свяжемся с вами, уточним размер команды, с какой CRM вы работаете и какие задачи хотите решить.</p></div>
+ <div class="cost"><strong>Рассчитаем стоимость для вашего отдела</strong><p>Покажем, что входит в настройку и сколько будет стоить ежемесячная подписка.</p><button class="primary" data-inquiry="estimate">Оставить заявку →</button></div>`;
+ document.querySelector('#faq').before(price);
+ document.querySelectorAll('a[href="#price"]').forEach(a=>a.textContent='Узнать цену');
+ const partnership='<button type="button" class="kd-partner" data-inquiry="consult">Обсудить сотрудничество <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>';
+ document.querySelector('.kd-signature').insertAdjacentHTML('beforeend',partnership);
+ document.querySelector('.ka-foot')?.insertAdjacentHTML('afterbegin',partnership);
+ const inquiry={
+  consult:['Обсудить сотрудничество','Расскажите о вашей компании на коротком звонке. Обсудим совместный проект, партнёрство или внедрение КОМДИР AI. Оставьте контакты, и мы с вами свяжемся.'],
+  estimate:['Узнать стоимость КОМДИР AI','Оставьте контакты. Уточним задачи отдела и подготовим расчёт настройки и подписки.']
+ };
+ document.addEventListener('click',e=>{
+  const action=e.target.closest('[data-inquiry]')?.dataset.inquiry;
+  if(!inquiry[action])return;
+  const [title,desc]=inquiry[action];
+  const body=modal.querySelector('.body');
+  body.innerHTML=heading(title)+'<p>'+desc+'</p>'+leadForm(-1,action,true);
+  body.querySelector('form').dataset.service=title;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;body.querySelector('input').focus({preventScroll:true});
+ });
+})();
+</script>
+<style>
+body .kd-partner{display:inline-flex;align-items:center;justify-content:center;gap:.55em;background:linear-gradient(112deg,#0964fb,#5053fb);color:white;box-shadow:0 10px 24px #2551ed38;border-radius:48px;padding:.95em 1.36em;font-size:clamp(14px,1.05vw,19px);font-weight:600;line-height:1.28;text-align:center;max-width:100%}
+.kd-partner .icon{height:1.16em;width:1.16em;flex:none}
+.kd-signature .kd-partner{margin-top:22px}
+body .kd-partner:hover{filter:brightness(1.16)}
+#kd-about .ka-foot{height:auto;flex-wrap:wrap;gap:18px}
+</style>
+<style>
+#why .micro,#start .micro{display:inline-flex;font-size:12px;line-height:1.35;letter-spacing:.13em;background:#ffffff09;border:1px solid #ffffff28;border-radius:26px;padding:8px 14px}
+#why .kd-columns article{border-radius:22px;background:linear-gradient(145deg,#16182b,#0d1020);transition:background .22s}
+#why .kd-columns article:hover{background:#1c213b}
+#why .kd-columns .icon{width:44px;height:44px;border-radius:12px;border:1px solid #768df44a;background:#8694ff09;padding:10px;margin-bottom:24px}
+#why .kd-columns h3{font-size:clamp(20px,1.52vw,28px)}
+#why .kd-columns p{color:#b4bbd1;font-size:clamp(16px,1.07vw,19px)}
+#why blockquote{margin:clamp(22px,3vw,60px) auto 0;border-radius:24px;background:radial-gradient(ellipse at 98% 20%,#2c387f91,transparent 58%),linear-gradient(113deg,#121a42,#10142a);border:1px solid #657af54a;padding:clamp(24px,3.8vw,60px);text-align:left;font-size:clamp(20px,1.95vw,34px);line-height:1.32;color:#e3e7fb;letter-spacing:-.02em}
+#why blockquote:before{content:'“';font:76px/.8 Georgia;color:#879aff;display:block;height:.5em}
+#why blockquote strong{color:white}
+#start.kd-trial{position:relative;display:block;text-align:left;background:radial-gradient(ellipse at 48% 119%,#384ac39c,transparent 62%),radial-gradient(ellipse at 100% 0,#45276975,transparent 70%),linear-gradient(135deg,#141c47,#0e1225);border-radius:clamp(23px,3vw,46px);padding:clamp(26px,5vw,88px)}
+#start.kd-trial h3{color:white;font-size:clamp(33px,4.1vw,76px);letter-spacing:-.049em;line-height:1.04;max-width:17em;margin:12px 0 0}
+#start.kd-trial h3 span{color:#99b4ff}
+#start.kd-trial p{max-width:60ch;margin:1.3em 0 2em}
+#start.kd-trial .kd-actions{flex-direction:row}
+#start.kd-trial button,#why .kd-actions button,.kd-try{border-radius:56px;padding:.95em 1.4em;font-size:clamp(15px,1.13vw,20px)}
+#why .kd-actions{margin-top:24px}
+.kd-try{background:#233977;color:white;display:inline-flex;align-items:center;margin-left:10px;margin-top:12px}
+#academy{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+#academy h2,#academy p{text-align:left}
+@media(max-width:600px){.kd-try{margin:14px 0 0}#start .micro{font-size:10px}#why .kd-actions button{width:100%}}
+</style>
+<script>
+(()=>{
+ const why=document.querySelector('#why');
+ const trial=document.getElementById('start');
+ const content=[
+ ['M3 19V5H21V19ZM3 10H21M9 10V19','Сначала считаем план','Переводим план в число оплат, предложений и встреч. Если сделок не хватает, РОП видит, сколько новых клиентов нужно привлечь.'],
+ ['M12 2V8M5 8H19V15M5 8V15M2 15H8V21H2ZM16 15H22V21H16Z','Работаем в вашей CRM','Подключаем Битрикс24 или amoCRM и телефонию. Менеджер продолжает вести сделки в знакомой системе.'],
+ ['M4 20V4M4 20H21M7 15L12 10L15 13L21 6M16 6H21V11','Учитываем вашу отрасль','У застройщика проверяем срок брони, на производстве — готовность расчёта, в опте — дату повторной закупки.'],
+ ['M3 4H21V17H11L6 21V17H3ZM7 9H17M7 13H13','Проверяем причины отказа','Менеджер указал «дорого», а клиент просил другой график платежей. КОМДИР AI покажет расхождение и предложит вернуться к разговору.'],
+ ['M9 4H4V21H20V4H15M9 2H15V7H9ZM8 13L11 16L17 10','Даём РОПу план на день','Кому помочь с переговорами, какой счёт проверить и с каким клиентом пора связаться. У каждого действия есть ответственный.'],
+ ['M2 4Q8 2 12 6Q16 2 22 4V20Q16 18 12 22Q8 18 2 20ZM12 6V22','Оставляем знания команде','В Академии КОМДИР AI больше 1 800 материалов. Вместе с РОПом подбираем шаблоны, настраиваем их под продукт и обучаем менеджеров.']
+ ];
+ why.querySelector('h2').innerHTML='От плана продаж <span>до действий команды</span>';
+ why.querySelector('.kd-columns').innerHTML=content.map(([path,h,p])=>'<article><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg><h3>'+h+'</h3><p>'+p+'</p></article>').join('');
+ why.insertAdjacentHTML('beforeend','<blockquote>Мы сами руководили отделами продаж. Знаем, как проходит планёрка, когда до конца месяца пять дней, а половина оплат под вопросом. <strong>КОМДИР AI показывает, кому позвонить сегодня, что пообещал менеджер и где пора подключиться руководителю.</strong><div class="kd-actions">'+leadButton('trial','Попробовать КОМДИР AI',-1)+'</div></blockquote>');
+ trial.innerHTML='<div class="micro">Бесплатный тест-драйв · 14 дней</div><h3>Проверьте <span>КОМДИР AI</span><br>на своих сделках</h3><p>Выберем одну воронку. Найдём клиентов, которые ждут расчёт, звонок или ответ по счёту. Через две недели вместе проверим, сколько покупателей вернулись к переговорам и какие сделки дошли до оплаты.</p><div class="kd-actions">'+leadButton('trial','Запросить тест-драйв',-1)+leadButton('demo','Сначала посмотреть демо',-1)+'</div>';
+ if(['product','developers'].includes(kdView)){
+  document.querySelector('.ka-final').insertAdjacentHTML('beforeend','<button class="kd-try" data-apply="trial" data-index="'+(kdView==='developers'?0:-1)+'">Запросить тест-драйв →</button>');
+ }
+})();
+</script>
+
+<style>
+body #price button.primary,body #academy a.primary{color:#fff;background:#1057ec;display:inline-flex;align-items:center;border-radius:48px;padding:.95em 1.4em;font-size:clamp(15px,1.12vw,20px)}
+body #price button.primary:hover,body #academy a.primary:hover{background:#1846c6}
+body{overflow-x:clip}
+</style>
+<style>
+body .help-pavel{bottom:calc(68px + env(safe-area-inset-bottom))}
+#pavel-prompt{max-height:calc(100dvh - 106px);overflow:auto}
+@media(max-width:620px){body .help-pavel{bottom:calc(60px + env(safe-area-inset-bottom))}}
+@media(max-height:500px){body .help-pavel{bottom:20px}#pavel-prompt{max-height:calc(100dvh - 44px)}}
+</style>
+<template id="kd-geography"><svg class="st-map" role="img" aria-label="География продаж по регионам" style="height:auto;max-height:none;max-width:none;stroke:white;stroke-width:1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 520" stroke="#fff" stroke-width="1.1" stroke-linejoin="round">
+<polygon fill="#b7d4ed" points="566,135 560,140 557,149 552,150 551,153 531,153 529,156 521,156 511,162 505,162 501,166 501,172 497,173 496,177 486,176 482,173 476,174 472,189 477,191 478,201 471,197 469,190 462,190 458,195 454,196 457,204 455,203 455,206 451,205 449,203 449,195 454,190 455,182 453,181 446,192 438,195 438,208 428,220 431,227 435,226 443,230 443,233 445,233 443,239 441,240 442,237 439,230 432,231 428,234 428,240 424,246 420,247 416,252 411,252 403,256 396,251 396,249 391,248 390,241 402,246 415,240 422,232 422,221 424,221 425,214 433,204 435,192 441,187 444,181 444,178 438,172 435,172 436,170 443,170 442,166 437,166 435,170 429,171 421,183 416,185 412,184 410,186 409,195 401,202 404,207 404,219 401,219 399,222 394,221 395,217 392,212 392,207 388,204 387,212 383,216 385,221 382,225 372,230 365,229 358,231 356,235 351,234 351,241 350,235 340,238 337,236 331,237 325,246 320,247 314,252 310,261 307,263 307,268 304,267 300,270 288,261 274,261 267,255 267,251 259,249 258,258 263,261 263,264 253,270 254,275 247,281 246,287 242,290 241,295 235,298 235,302 237,307 244,310 245,315 250,316 255,323 261,323 261,325 259,326 259,333 254,336 246,336 245,330 239,329 238,333 240,338 253,341 253,344 248,348 241,348 231,363 238,367 239,373 242,372 243,368 248,367 254,371 253,368 250,367 254,357 258,357 260,362 270,363 271,358 266,355 266,351 269,346 275,344 275,335 284,334 289,339 300,339 297,348 300,353 305,356 306,362 309,363 310,368 314,370 315,374 324,380 324,374 326,374 327,369 331,367 331,364 336,361 341,361 340,354 336,354 336,349 339,343 345,338 348,338 349,346 368,351 373,347 377,347 384,339 390,339 399,325 410,328 414,333 423,334 424,337 430,339 445,336 444,351 446,353 450,352 459,355 462,363 466,364 466,368 462,369 459,376 466,380 466,384 457,392 460,405 454,409 454,413 456,417 460,419 467,418 467,422 471,428 469,433 471,442 466,448 459,452 459,456 469,463 481,465 489,461 492,455 499,451 499,446 516,446 517,439 533,451 537,450 538,452 542,452 546,448 550,448 552,455 556,455 556,457 563,462 569,462 570,466 575,469 575,473 584,475 587,469 594,467 597,461 613,448 619,435 614,432 614,420 616,416 614,405 617,405 622,400 630,401 632,396 635,396 637,399 644,398 644,400 648,401 657,399 658,394 662,391 666,391 666,395 673,396 677,393 677,389 675,389 672,384 672,377 673,375 681,375 682,372 676,362 671,361 668,363 660,353 652,353 647,361 643,363 643,368 638,370 637,373 631,368 629,372 622,372 619,376 611,374 611,362 615,348 609,345 609,335 605,333 606,324 603,321 597,320 600,318 598,314 586,313 586,319 585,321 583,320 584,313 588,312 591,306 579,306 577,303 583,291 580,288 580,280 578,278 580,270 577,265 575,265 575,262 578,261 580,257 579,242 576,234 583,228 590,226 595,216 603,210 603,207 602,201 599,199 600,195 597,192 597,185 594,185 593,189 586,194 582,194 582,191 588,187 593,178 604,169 607,162 603,160 602,153 598,147 584,146 579,149 578,143 575,143 576,138 573,135 566,135"/>
+<polygon fill="#6d9e91" points="788,130 780,136 774,146 774,150 770,153 762,151 758,156 758,152 750,153 752,148 746,148 740,151 739,156 741,161 737,166 732,162 733,158 728,161 731,156 727,156 727,154 713,159 715,161 722,158 716,161 717,166 711,169 713,174 716,172 717,178 721,177 722,180 716,182 716,188 706,186 703,189 704,192 697,192 693,188 693,206 684,203 674,192 670,191 673,190 677,192 677,189 670,186 672,180 667,178 663,178 662,181 651,179 650,185 652,186 652,191 647,191 646,193 642,191 640,194 629,192 629,187 614,188 612,191 609,191 607,187 599,189 601,198 605,204 605,212 597,217 592,229 587,229 578,235 582,242 583,253 578,265 581,266 582,270 581,279 586,290 585,295 589,298 589,300 581,298 580,302 587,306 593,304 597,309 597,313 600,313 602,319 607,323 607,332 611,332 609,341 612,346 617,347 612,363 613,367 611,371 613,373 618,375 620,371 626,371 630,366 633,366 634,369 637,370 641,368 642,362 646,360 651,351 659,351 666,356 667,361 675,359 679,362 686,376 686,382 690,384 692,390 696,388 706,388 722,390 728,393 746,394 754,389 760,390 763,385 772,382 770,375 772,367 767,364 769,355 763,352 763,350 766,349 766,334 774,328 779,328 780,322 787,321 791,312 793,312 789,301 786,299 786,291 790,288 789,273 791,271 796,271 797,273 806,272 808,268 815,268 815,256 813,256 806,247 805,235 813,232 811,228 812,224 817,224 818,220 825,221 825,218 830,214 831,210 825,205 826,199 822,196 824,193 822,187 838,178 838,172 833,165 824,166 818,159 821,150 830,140 825,134 814,131 814,135 821,139 824,144 821,145 821,142 818,139 815,140 812,136 803,139 798,131 788,130"/>
+<polygon fill="#f5d690" points="823,262 816,267 815,271 809,270 806,274 799,275 791,273 792,287 788,291 788,299 791,301 795,312 788,322 782,323 781,329 773,330 768,333 767,336 767,352 770,354 768,363 774,367 772,371 774,383 763,387 761,391 754,391 746,396 739,394 729,395 724,392 698,389 694,392 694,396 698,398 697,400 693,397 689,387 684,384 683,378 674,378 675,384 679,388 679,392 681,392 681,397 665,397 665,399 669,403 668,407 670,411 676,413 676,415 678,413 680,414 678,415 680,418 679,422 685,420 685,417 691,417 691,414 704,411 704,409 710,405 714,411 716,424 720,431 732,426 738,428 747,426 756,432 781,461 797,460 800,463 806,463 811,454 817,451 817,448 826,448 829,452 843,449 843,457 847,461 844,466 846,473 851,464 861,465 867,462 866,457 871,453 871,449 865,449 863,445 868,439 871,439 871,442 875,442 876,446 879,447 882,434 876,418 872,415 867,406 865,390 858,385 857,379 841,372 835,377 837,383 831,390 828,386 822,386 821,379 817,379 813,382 807,382 805,380 814,358 815,342 822,329 821,322 826,306 841,295 846,294 847,290 853,290 854,287 853,284 848,285 847,281 844,280 835,282 833,280 836,274 834,268 830,264 823,262"/>
+<polygon fill="#c9dfe9" points="241,145 238,148 239,157 236,160 232,160 229,153 223,153 223,156 220,157 217,162 219,169 215,171 213,176 207,177 204,173 195,170 183,176 181,180 171,182 170,184 170,193 176,194 176,201 188,207 188,216 192,218 190,223 179,226 177,230 185,231 191,240 191,244 197,245 203,243 207,249 216,247 210,249 211,252 214,250 214,260 204,260 203,265 209,265 215,269 215,271 216,267 222,268 223,264 226,263 237,266 239,261 245,258 243,252 250,253 250,255 254,255 253,258 255,258 257,249 262,248 263,250 268,250 268,254 273,256 274,259 282,261 289,260 297,267 302,268 306,265 312,253 324,245 326,240 334,234 342,236 346,233 355,233 360,229 371,229 376,225 382,224 383,220 381,216 384,214 384,211 379,211 376,215 370,214 365,218 355,218 331,201 319,188 311,189 297,186 294,182 288,183 283,167 278,167 277,156 257,154 255,160 249,165 244,155 245,146 241,145"/>
+<polygon fill="#87b2a6" points="862,61 857,68 852,69 853,72 849,74 847,72 847,76 845,76 846,79 843,83 838,84 839,88 831,95 833,97 841,96 842,98 838,99 844,99 844,101 847,105 846,109 843,111 843,108 839,107 839,109 834,112 832,106 835,105 835,101 840,100 834,100 830,97 830,100 833,101 829,101 826,108 829,112 829,116 825,119 825,122 821,122 821,124 818,123 818,126 816,126 818,130 827,132 828,136 832,139 820,156 820,158 824,160 823,163 826,164 824,166 835,164 837,169 844,169 846,173 866,171 875,168 875,164 880,158 891,153 893,148 898,148 902,144 910,143 914,145 917,152 924,149 928,151 932,148 933,142 936,141 936,134 939,131 947,134 947,131 950,130 949,116 945,114 951,113 958,108 958,101 956,102 952,98 946,98 946,100 942,102 940,102 939,99 935,99 939,97 934,96 929,96 930,99 926,102 914,98 912,100 912,112 909,115 908,112 911,108 909,100 914,96 921,95 923,92 923,88 921,88 922,81 894,73 893,70 887,69 882,65 877,65 869,61 864,63 864,61 862,61"/>
+<polygon fill="#e5b6bc" points="938,134 938,141 935,143 935,147 931,153 915,154 912,146 902,147 897,151 893,151 892,155 887,156 885,160 880,161 878,166 885,170 884,174 889,179 892,179 895,187 901,188 906,179 911,179 909,185 914,192 920,196 922,204 919,213 921,216 922,236 925,246 924,257 919,262 919,265 924,268 924,280 928,287 939,300 972,321 978,327 985,329 986,312 978,299 986,290 980,288 974,281 975,273 979,271 982,266 980,263 971,261 965,251 966,248 971,249 972,245 968,242 959,241 956,233 951,233 949,237 944,236 939,227 939,219 931,212 933,205 938,203 937,192 939,191 941,196 945,197 942,185 946,176 948,174 960,175 955,168 951,134 938,134"/>
+<polygon fill="#a5c7e3" points="660,395 658,401 650,403 633,399 631,403 618,405 617,409 619,414 615,422 615,430 621,432 621,435 615,448 599,460 598,465 594,469 587,471 586,476 578,477 574,475 573,469 570,468 567,463 562,464 559,459 552,457 548,450 540,454 540,457 537,457 534,462 537,470 545,475 549,475 549,479 551,480 558,478 561,491 564,493 613,493 613,490 619,486 614,483 618,478 618,472 622,469 628,471 633,467 639,468 648,457 660,451 662,444 658,440 658,437 670,424 676,423 677,421 677,418 673,414 669,414 662,395 660,395"/>
+<polygon fill="#b7d4ed" points="891,183 891,187 872,188 872,191 869,191 869,197 866,197 866,206 863,206 863,209 857,209 857,212 854,212 853,216 838,218 838,225 835,225 835,227 826,229 818,227 822,222 819,222 817,227 813,226 815,231 817,230 815,234 817,236 823,236 820,239 815,239 817,241 811,240 811,238 814,238 812,235 807,236 807,240 809,240 807,241 807,246 812,248 812,245 814,244 811,251 817,256 817,264 825,260 825,262 829,261 829,263 832,263 831,265 836,267 835,269 838,273 836,277 834,277 835,281 844,278 850,285 860,285 860,275 862,273 869,272 872,268 880,269 873,275 874,277 879,277 881,272 886,270 886,263 891,262 894,258 894,255 890,255 886,258 883,254 883,236 882,230 879,227 887,213 893,211 892,206 898,207 897,209 901,216 908,217 909,202 907,201 908,199 903,198 903,196 898,197 898,194 902,194 902,191 894,189 891,183"/>
+<polygon fill="#6d9e91" points="705,408 704,411 691,414 691,417 685,417 685,420 682,420 682,422 678,421 677,425 672,425 673,427 669,428 669,430 672,429 673,434 667,436 663,434 660,437 664,444 662,451 658,453 655,457 648,459 639,470 633,469 629,472 622,471 617,481 621,487 614,493 658,493 658,491 668,483 672,483 676,486 681,486 686,483 692,487 697,487 701,480 708,476 706,469 710,460 709,456 714,453 713,447 708,446 707,442 713,434 719,432 717,426 713,424 712,409 705,408"/>
+<polygon fill="#f5d690" points="400,327 400,333 397,332 393,336 393,341 383,341 382,346 374,350 373,361 375,367 395,376 399,386 406,386 407,389 412,390 419,388 419,400 423,398 433,399 440,397 441,394 448,396 452,394 456,397 454,392 459,389 459,385 464,384 464,381 458,378 459,370 465,366 460,363 460,358 452,354 444,355 443,352 440,351 444,346 442,338 436,338 429,342 427,339 422,338 422,336 412,335 410,330 400,327"/>
+<polygon fill="#c9dfe9" points="138,286 128,289 126,295 121,295 117,290 110,289 110,292 105,295 108,306 101,312 96,313 93,324 104,329 103,331 108,331 107,329 127,331 131,337 135,336 135,330 143,328 144,326 148,328 148,337 150,338 154,336 155,332 175,333 176,328 167,310 170,304 164,306 166,309 161,307 161,304 155,300 150,300 145,293 142,293 138,286"/>
+<polygon fill="#87b2a6" points="238,101 231,109 226,107 227,109 217,116 215,122 208,122 208,125 206,124 206,131 202,133 203,135 192,136 193,134 190,134 191,136 189,136 187,133 182,133 182,149 184,152 182,164 187,166 186,163 188,161 189,169 194,169 193,166 197,166 201,171 207,172 207,175 213,173 216,169 214,166 216,166 218,156 222,154 222,151 231,151 232,149 229,140 234,138 238,130 241,131 245,129 248,124 247,120 241,115 241,104 239,104 240,102 238,101"/>
+<polygon fill="#e5b6bc" points="262,76 262,78 260,78 261,80 256,83 253,94 240,96 238,101 244,108 242,113 245,115 248,115 253,107 255,133 257,134 255,137 262,146 261,148 271,150 287,142 288,130 285,137 286,105 284,104 284,100 279,99 283,98 281,96 282,86 279,82 275,82 275,81 281,82 281,80 262,76"/>
+<polygon fill="#a5c7e3" points="374,372 375,376 371,378 370,381 363,382 358,389 358,400 361,402 366,401 366,405 361,407 364,416 371,414 372,416 380,417 382,414 388,414 394,411 395,416 401,420 401,424 403,425 409,420 414,421 425,418 427,404 426,400 417,402 418,390 406,391 404,387 396,386 395,379 393,379 391,375 374,372"/>
+<polygon fill="#b7d4ed" points="390,415 381,420 367,418 375,448 374,455 384,453 379,453 379,451 380,449 385,449 390,457 388,460 397,461 394,457 398,459 405,457 405,460 408,460 410,463 412,461 412,459 410,459 412,453 421,452 426,446 431,448 433,442 437,441 435,437 437,433 434,431 433,425 426,420 409,422 409,424 402,427 399,421 390,415"/>
+<polygon fill="#6d9e91" points="301,145 299,152 295,154 292,153 289,157 290,160 288,161 291,163 291,167 285,166 289,181 294,180 298,184 317,185 321,187 328,196 356,216 365,216 368,212 375,213 378,210 385,209 386,197 384,195 386,194 382,190 377,190 375,186 371,186 369,197 366,196 363,199 358,199 358,194 360,194 360,196 362,194 360,188 357,191 350,191 345,184 346,181 343,181 344,184 342,184 342,182 338,182 338,184 334,183 334,179 343,178 343,175 340,175 341,173 328,176 327,173 329,172 327,171 311,171 308,169 309,167 305,169 307,172 303,171 301,174 299,174 298,171 294,172 295,160 300,157 307,157 309,152 307,151 307,146 301,145"/>
+<polygon fill="#f5d690" points="104,230 98,234 97,232 92,232 82,236 81,240 84,242 82,248 87,250 91,256 96,257 101,263 107,259 113,264 113,268 117,273 121,273 122,264 129,264 130,261 132,261 130,260 131,258 133,260 135,259 137,264 143,263 145,267 157,262 156,250 153,248 152,242 145,237 134,238 131,237 130,232 119,233 116,236 113,231 104,230"/>
+<polygon fill="#c9dfe9" points="877,170 873,173 863,173 859,176 855,174 852,174 850,176 840,174 840,180 829,185 829,187 827,187 829,188 829,192 827,191 825,194 825,196 829,199 828,205 834,208 833,215 829,217 829,223 823,225 820,223 818,227 823,227 823,229 835,227 835,225 838,225 838,218 853,216 854,212 857,212 857,209 863,209 863,206 866,206 866,197 869,197 869,191 872,191 872,188 891,187 892,182 883,176 882,171 877,170"/>
+<polygon fill="#87b2a6" points="920,26 918,29 911,29 911,34 907,37 908,42 912,40 914,45 904,44 896,46 897,44 894,44 892,48 890,47 890,50 886,49 884,53 878,53 879,56 875,55 875,58 872,58 873,61 892,66 893,69 905,73 908,67 912,68 910,70 911,72 912,70 924,70 924,62 933,60 930,59 931,57 938,60 939,58 937,57 943,52 946,54 951,51 950,41 947,41 947,39 943,41 943,38 939,37 933,39 933,35 937,31 937,27 923,28 920,26"/>
+<polygon fill="#e5b6bc" points="92,292 86,293 81,298 83,303 72,303 73,297 67,295 66,307 64,307 65,304 61,300 57,300 57,307 54,304 48,304 45,307 40,302 38,310 41,320 41,337 45,338 45,340 54,337 55,341 61,341 61,336 65,334 64,327 66,324 70,325 70,322 71,325 75,327 82,326 85,332 85,338 98,336 100,332 97,332 92,325 92,319 94,313 103,309 107,304 104,301 104,296 92,292"/>
+<polygon fill="#a5c7e3" points="235,309 230,313 220,313 220,319 212,319 210,322 210,331 214,333 211,341 211,349 217,349 216,354 214,354 213,363 219,362 221,367 225,367 226,364 230,362 230,359 235,356 235,353 240,347 247,347 251,344 250,342 246,342 246,340 239,340 238,336 236,336 236,329 242,326 249,335 257,332 258,326 249,318 242,316 241,309 235,309"/>
+<polygon fill="#b7d4ed" points="532,452 532,455 526,455 520,462 508,463 507,467 499,467 499,469 489,471 486,471 486,465 484,465 485,467 483,466 473,466 462,461 465,463 465,466 463,466 460,471 462,475 459,475 456,480 463,480 464,482 467,480 466,476 470,474 475,476 475,478 485,479 487,483 491,481 490,483 496,486 495,491 499,493 527,493 527,489 524,486 524,478 526,474 534,468 531,462 534,461 535,456 538,454 537,452 532,452"/>
+<polygon fill="#6d9e91" points="102,330 103,334 97,337 97,339 92,338 88,340 90,341 88,347 93,350 91,354 91,356 93,356 92,362 89,363 89,365 83,366 82,371 81,369 79,370 79,368 75,368 75,370 72,369 74,373 70,375 69,380 71,384 68,387 72,394 72,404 75,408 86,407 89,387 96,382 96,375 93,372 92,374 88,374 87,380 85,379 87,375 86,374 84,374 83,370 86,369 86,371 88,371 96,366 99,370 104,370 109,367 105,365 105,362 109,361 107,355 116,355 115,349 117,345 115,343 116,335 114,331 108,332 102,330"/>
+<polygon fill="#f5d690" points="435,443 432,449 426,448 422,453 413,454 411,456 413,463 410,464 410,467 416,470 417,476 421,479 425,480 426,478 430,478 431,485 434,489 440,490 442,487 452,488 455,482 463,482 463,480 456,480 457,478 455,478 456,474 453,468 456,468 458,476 462,475 460,471 462,467 465,466 465,463 462,461 457,464 454,462 451,462 451,464 450,462 444,462 441,460 441,457 447,449 435,443"/>
+<polygon fill="#c9dfe9" points="206,321 205,324 198,323 198,325 190,328 191,331 189,333 182,332 179,333 179,335 186,339 188,345 191,345 193,357 196,358 196,366 198,368 206,367 208,369 206,372 215,373 210,374 211,376 217,374 218,387 220,384 220,386 225,389 227,387 231,393 238,394 237,392 240,388 243,389 243,386 242,384 240,386 234,379 233,374 237,367 227,365 222,369 218,364 212,364 210,362 212,359 211,353 214,353 215,350 208,349 210,336 207,333 208,326 206,321"/>
+<polygon fill="#87b2a6" points="416,113 407,116 402,114 400,119 396,119 396,121 391,123 383,123 382,128 370,131 365,137 359,136 356,140 358,143 356,149 361,162 364,163 366,167 370,167 368,156 372,147 379,140 398,133 399,130 403,131 405,128 417,126 453,128 458,123 454,118 439,120 434,119 431,115 416,113"/>
+<polygon fill="#e5b6bc" points="165,237 161,245 160,243 157,245 160,239 154,239 154,247 156,247 160,253 158,261 163,263 165,275 176,273 179,276 177,281 179,286 186,286 187,283 193,280 196,281 196,274 192,270 186,269 189,260 195,258 197,261 200,261 203,257 211,258 212,255 203,248 203,245 187,246 186,248 178,247 175,250 170,250 174,249 174,246 165,237"/>
+<polygon fill="#a5c7e3" points="129,178 127,184 122,186 124,195 120,187 116,184 104,190 96,213 114,209 116,213 128,214 136,209 133,200 129,198 134,198 135,203 141,205 144,203 146,194 153,193 154,185 145,186 144,183 136,181 133,178 130,180 129,178"/>
+<polygon fill="#b7d4ed" points="868,442 865,447 872,448 872,454 868,457 866,464 850,467 850,471 847,474 846,493 875,492 879,475 879,457 881,458 882,467 882,450 880,452 875,444 868,442"/>
+<polygon fill="#6d9e91" points="858,364 859,368 860,366 862,367 863,372 859,376 864,380 866,389 871,392 872,395 875,394 879,397 881,404 892,416 894,425 900,428 902,436 906,439 905,441 908,441 908,449 911,449 913,454 918,456 919,455 918,443 926,444 926,442 921,437 917,438 914,434 908,433 904,429 899,417 901,410 909,410 911,412 913,412 913,410 902,405 881,386 875,383 872,374 864,369 861,364 858,364"/>
+<polygon fill="#f5d690" points="344,342 339,349 341,350 341,347 344,348 344,352 341,353 344,361 341,364 336,364 332,370 329,371 328,376 330,380 333,381 345,381 348,387 355,384 353,385 353,388 355,388 354,386 362,379 360,372 363,371 367,373 367,368 372,368 370,360 372,353 352,351 345,346 344,342"/>
+<polygon fill="#c9dfe9" points="166,129 167,150 163,153 161,150 162,142 159,142 155,138 149,139 147,143 149,149 146,158 158,168 170,172 172,168 176,169 180,163 181,139 179,133 166,129"/>
+<polygon fill="#87b2a6" points="442,397 443,403 441,404 428,401 431,411 427,418 433,422 436,426 436,431 440,433 438,435 439,444 450,449 453,446 451,440 455,437 454,433 456,431 456,427 452,427 455,417 450,409 456,407 458,403 453,398 448,399 442,397"/>
+<polygon fill="#e5b6bc" points="142,139 133,147 127,147 123,153 118,154 119,156 117,156 114,162 111,162 111,174 115,177 115,183 117,182 118,185 121,185 121,188 127,184 126,178 129,180 130,172 134,171 132,173 133,175 136,172 136,167 141,167 142,165 140,160 145,157 147,152 146,140 142,139"/>
+<polygon fill="#a5c7e3" points="175,202 166,207 164,215 159,219 157,214 145,211 143,206 138,207 135,211 130,213 130,216 134,218 135,223 146,220 145,223 147,226 151,226 155,222 158,222 161,226 168,225 170,227 177,227 182,223 188,223 190,218 186,215 186,206 175,202"/>
+<polygon fill="#b7d4ed" points="545,91 544,93 538,94 535,98 533,112 537,112 539,118 543,119 545,123 551,126 555,125 555,133 573,130 575,127 574,120 570,119 566,113 560,114 559,118 557,118 558,109 552,102 552,96 545,91"/>
+<polygon fill="#6d9e91" points="66,327 67,334 63,336 65,346 63,352 73,358 76,367 81,368 84,363 86,363 85,366 89,365 88,363 91,363 92,358 86,349 86,340 84,340 82,331 79,329 79,333 76,333 73,328 66,327"/>
+<polygon fill="#f5d690" points="327,374 327,380 325,380 326,382 324,387 321,388 321,392 327,392 330,396 338,396 338,398 334,398 338,400 338,402 333,404 334,407 339,406 340,408 345,408 353,405 356,400 356,388 358,384 354,386 355,388 353,388 353,385 355,384 348,387 345,381 330,380 327,374"/>
+<polygon fill="#c9dfe9" points="174,303 169,312 178,331 184,329 187,325 194,324 194,322 204,315 204,309 200,305 186,307 184,304 174,303"/>
+<polygon fill="#87b2a6" points="244,254 245,258 241,259 237,266 226,263 223,264 222,268 216,267 216,271 214,269 213,273 214,275 216,274 216,276 214,277 213,289 221,285 222,276 230,276 231,278 233,276 233,273 239,271 245,278 252,275 251,270 259,266 261,261 256,261 255,258 253,258 254,256 246,257 249,254 244,254"/>
+<polygon fill="#e5b6bc" points="105,262 102,264 98,276 95,277 95,280 91,283 92,288 97,293 108,292 109,287 118,288 119,291 124,294 126,291 122,286 122,282 117,279 118,275 113,272 111,265 105,262"/>
+<polygon fill="#a5c7e3" points="205,281 202,285 195,284 198,290 195,290 196,295 194,299 198,304 201,303 205,306 205,311 208,313 208,317 211,318 216,314 215,309 224,310 226,306 222,304 223,299 217,299 212,295 210,288 211,282 206,283 205,281"/>
+<polygon fill="#b7d4ed" points="236,272 235,274 233,273 234,276 230,280 224,279 222,285 218,286 215,292 217,297 224,297 227,300 224,302 227,305 232,304 233,297 240,295 240,291 244,288 246,283 247,278 245,278 245,276 243,277 241,273 236,272"/>
+<polygon fill="#6d9e91" points="126,333 117,333 117,343 119,344 119,348 117,349 118,355 116,357 110,357 110,365 115,371 121,371 121,373 122,371 129,372 127,366 130,365 133,354 135,356 135,353 125,348 125,345 130,344 126,333"/>
+<polygon fill="#f5d690" points="719,115 718,120 714,119 711,121 711,127 709,127 707,123 699,123 697,125 696,122 693,122 695,123 691,124 693,131 689,131 685,128 681,129 679,134 682,138 681,143 685,142 687,145 684,144 684,146 693,147 693,141 699,136 703,136 707,131 710,132 710,128 720,128 720,126 715,125 726,123 728,116 719,115"/>
+<polygon fill="#c9dfe9" points="154,183 153,193 146,194 144,203 141,205 146,205 146,209 153,209 151,211 157,212 160,216 163,214 162,210 165,209 165,206 175,200 176,195 171,196 171,194 165,193 164,189 159,190 156,185 157,183 154,183"/>
+<polygon fill="#87b2a6" points="279,336 276,347 271,348 268,352 272,355 275,353 275,357 273,357 274,365 281,364 283,360 289,359 290,362 293,359 297,359 297,356 294,356 296,350 294,345 296,341 292,343 292,341 288,341 284,337 279,336"/>
+<polygon fill="#e5b6bc" points="517,447 511,450 504,450 502,454 499,453 495,457 496,460 494,460 497,463 494,466 486,465 486,471 499,469 499,467 507,467 508,463 520,462 526,455 533,454 532,452 528,452 524,447 521,449 517,447"/>
+<polygon fill="#a5c7e3" points="465,419 455,423 455,426 459,427 458,433 456,434 457,437 453,439 455,446 444,454 443,459 445,461 449,459 458,460 458,451 465,447 470,441 468,439 468,426 466,422 464,423 465,419"/>
+<polygon fill="#b7d4ed" points="88,205 88,208 85,207 85,209 83,209 79,213 79,217 85,218 90,225 88,232 96,233 99,231 99,228 102,228 102,230 105,229 104,223 107,221 107,212 101,211 100,213 94,213 94,211 90,211 88,205"/>
+<polygon fill="#6d9e91" points="145,273 146,275 141,284 141,289 147,291 150,298 155,298 161,302 165,297 167,287 162,285 160,281 156,283 153,274 145,273"/>
+<polygon fill="#f5d690" points="130,261 128,264 130,269 128,271 123,270 123,273 120,274 119,277 119,279 124,282 126,289 128,289 129,286 133,287 136,284 140,284 143,274 141,270 144,269 144,266 142,268 142,265 136,265 135,261 130,261"/>
+<polygon fill="#c9dfe9" points="112,211 109,213 108,229 113,229 116,233 126,230 131,231 133,229 135,226 132,223 133,219 129,218 128,215 115,215 112,211"/>
+<polygon fill="#87b2a6" points="168,286 169,289 167,291 168,297 161,303 162,307 171,304 173,301 177,302 177,300 185,303 187,306 195,303 193,294 188,295 189,293 184,289 179,290 179,288 170,288 170,286 168,286"/>
+<polygon fill="#e5b6bc" points="142,160 141,167 137,168 133,174 136,178 141,180 145,178 143,181 153,183 157,181 159,176 163,176 160,170 156,168 152,169 154,166 142,160"/>
+<polygon fill="#a5c7e3" points="68,273 68,278 61,277 61,281 59,280 60,286 54,288 54,291 61,295 60,300 67,294 74,297 75,286 78,285 80,281 78,277 76,277 77,275 70,275 68,273"/>
+<polygon fill="#b7d4ed" points="296,349 294,356 297,356 297,359 293,359 290,362 289,359 283,360 281,364 274,366 277,368 283,366 282,368 290,370 293,368 299,370 298,373 302,374 311,372 311,370 308,369 308,364 304,362 304,357 300,357 298,350 296,349"/>
+<polygon fill="#6d9e91" points="825,450 823,452 824,454 816,455 814,460 811,460 809,463 812,467 812,471 815,473 827,469 830,458 834,458 841,453 828,454 825,450"/>
+<polygon fill="#f5d690" points="19,267 18,277 20,271 21,278 16,281 16,284 19,285 19,287 23,286 26,290 30,290 31,293 29,292 29,294 32,294 36,300 39,299 39,295 32,291 35,279 32,270 27,272 25,269 19,267"/>
+<polygon fill="#c9dfe9" points="80,251 79,256 81,256 82,262 88,266 87,274 85,273 85,275 86,277 87,275 90,277 88,280 90,287 90,282 96,276 100,264 95,258 90,257 87,252 80,251"/>
+<polygon fill="#87b2a6" points="70,109 70,114 77,131 79,133 85,132 87,129 86,117 82,115 79,116 78,110 70,109"/>
+<polygon fill="#e5b6bc" points="174,229 171,234 168,232 167,234 168,238 175,246 185,247 190,243 190,241 188,241 189,238 184,232 179,233 180,231 177,229 174,229"/>
+<polygon fill="#a5c7e3" points="198,263 190,262 189,267 197,271 198,279 208,278 209,280 213,280 211,270 205,267 202,268 198,263"/>
+<polygon fill="#b7d4ed" points="140,222 141,224 134,230 139,230 138,232 140,232 143,228 147,228 142,232 145,236 146,232 151,230 147,238 154,237 162,230 158,223 149,227 147,225 145,226 146,223 140,222"/>
+<polygon fill="#6d9e91" points="844,36 837,36 837,38 835,37 833,39 834,43 831,44 832,50 834,49 833,52 837,54 836,56 838,57 841,55 841,47 844,44 844,36"/>
+<polygon fill="#f5d690" points="162,172 163,176 159,176 155,182 158,183 157,185 160,188 165,188 169,192 170,187 168,184 170,179 167,177 167,173 162,172"/>
+<polygon fill="#c9dfe9" points="204,316 203,319 201,318 201,320 196,321 193,326 190,325 185,330 178,331 178,336 186,341 179,333 189,333 191,331 190,328 198,325 198,323 205,324 209,319 204,316"/>
+<polygon fill="#87b2a6" points="162,273 163,279 160,280 164,281 163,284 172,286 174,282 176,283 177,278 175,274 170,275 168,278 162,273"/>
+<polygon fill="#e5b6bc" points="701,144 704,145 705,150 707,150 706,157 716,157 716,155 713,154 719,151 713,147 717,146 701,144"/>
+<polygon fill="#a5c7e3" points="54,341 48,342 49,350 51,349 52,354 57,351 61,352 62,342 55,344 54,341"/>
+<polygon fill="#b7d4ed" points="934,18 930,22 928,19 919,26 923,28 939,26 939,20 937,21 937,19 934,18"/>
+<polygon fill="#6d9e91" points="203,279 204,281 189,284 189,287 186,288 188,292 195,294 195,290 198,290 195,284 202,285 205,281 206,283 210,283 209,279 203,279"/>
+<polygon fill="#f5d690" points="459,64 457,68 461,72 468,72 471,75 477,73 476,68 471,70 467,69 465,65 459,64"/>
+<polygon fill="#c9dfe9" points="235,305 227,306 225,311 217,311 218,315 212,319 220,319 220,313 222,312 230,313 235,309 241,309 235,307 235,305"/>
+<polygon fill="#87b2a6" points="59,364 58,369 66,373 67,376 72,373 70,372 71,369 69,365 59,364"/>
+<polygon fill="#e5b6bc" points="441,394 439,399 428,401 441,404 443,403 442,397 448,399 453,398 459,405 458,400 456,400 453,395 452,397 447,397 441,394"/>
+<polygon fill="#a5c7e3" points="372,365 372,368 367,368 367,373 363,371 360,372 362,378 360,381 369,378 367,374 369,375 373,370 372,365"/>
+<polygon fill="#b7d4ed" points="448,53 447,55 450,60 458,62 461,53 455,53 455,55 448,53"/>
+<polygon fill="#6d9e91" points="423,36 424,40 430,42 429,44 432,48 439,50 439,44 435,44 430,38 423,36"/>
+<polygon fill="#f5d690" points="963,445 960,447 958,460 952,460 953,463 963,460 966,457 966,455 962,457 962,451 964,449 968,450 968,448 963,448 963,445"/>
+<polygon fill="#c9dfe9" points="323,153 319,161 324,163 331,162 332,157 327,157 327,155 323,153"/>
+<polygon fill="#87b2a6" points="372,452 372,455 375,457 384,455 384,458 391,463 406,462 404,460 388,460 384,453 374,455 372,452"/>
+<polygon fill="#e5b6bc" points="58,354 55,359 57,358 59,362 71,363 71,359 63,360 64,356 58,354"/>
+<polygon fill="#a5c7e3" points="838,451 841,453 834,458 830,458 827,469 822,471 823,473 831,467 830,462 833,462 833,460 842,454 842,451 838,451"/>
+<polygon fill="#b7d4ed" points="159,263 153,267 155,274 160,268 163,269 162,264 159,263"/>
+<polygon fill="#6d9e91" points="143,228 140,232 138,232 139,230 134,230 132,234 136,237 141,235 141,233 147,229 143,228"/>
+<polygon fill="#f5d690" points="961,434 960,444 955,445 959,446 959,449 962,444 964,445 964,441 966,441 967,438 966,434 963,434 963,437 961,434"/>
+<polygon fill="#c9dfe9" points="954,446 952,457 953,461 955,458 957,460 958,459 957,455 959,455 958,447 956,447 957,449 955,450 954,446"/>
+<polygon fill="#87b2a6" points="496,454 492,461 486,464 487,466 494,466 497,463 494,461 498,455 496,454"/>
+<polygon fill="#e5b6bc" points="284,100 284,104 286,105 285,121 286,130 287,110 289,119 289,108 284,100"/>
+<polygon fill="#a5c7e3" points="200,368 196,370 197,372 204,372 207,376 213,378 215,382 213,376 207,374 205,370 199,370 200,368"/>
+<polygon fill="#b7d4ed" points="818,450 815,455 811,456 811,460 814,460 816,455 824,454 823,452 825,450 818,450"/>
+<polygon fill="#6d9e91" points="399,325 398,328 395,329 397,331 393,333 394,335 397,332 400,333 400,327 411,331 411,329 399,325"/>
+<polygon fill="#f5d690" points="160,268 156,276 163,279 161,273 162,268 160,268"/>
+<polygon fill="#c9dfe9" points="968,423 968,427 963,428 965,431 962,432 962,434 967,432 968,435 969,428 972,428 972,423 970,427 968,423"/>
+<polygon fill="#87b2a6" points="980,406 980,410 977,411 977,413 975,410 975,417 977,419 974,419 973,416 973,420 978,420 981,413 980,406"/>
+<polygon fill="#e5b6bc" points="279,82 282,86 281,96 283,97 279,99 284,100 283,88 284,91 286,91 285,86 279,82"/>
+<polygon fill="#a5c7e3" points="375,177 375,179 371,178 371,181 369,181 371,182 370,186 371,184 377,185 375,177"/>
+<polygon fill="#b7d4ed" points="984,386 983,395 987,398 988,390 985,389 988,389 988,386 984,386"/>
+<polygon fill="#6d9e91" points="815,234 812,235 812,237 814,237 811,238 812,241 817,241 815,239 823,237 815,234"/>
+<polygon fill="#f5d690" points="746,145 744,148 752,147 753,150 756,151 766,150 769,152 769,150 764,148 754,149 753,146 746,145"/>
+<polygon fill="#c9dfe9" points="125,264 122,268 122,273 123,270 128,271 130,269 128,264 125,264"/>
+<polygon fill="#87b2a6" points="983,336 983,340 981,339 980,342 981,348 983,345 985,346 984,341 986,338 983,336"/>
+<polygon fill="#e5b6bc" points="145,269 144,276 146,275 145,273 148,273 150,275 153,274 154,278 154,273 145,269"/>
+<polygon fill="#a5c7e3" points="533,471 532,474 551,481 551,479 542,477 533,471"/>
+<polygon fill="#b7d4ed" points="95,368 86,371 86,373 94,373 95,368"/>
+<polygon fill="#6d9e91" points="695,186 690,187 691,202 689,201 687,202 693,204 691,188 695,186"/>
+<polygon fill="#f5d690" points="903,441 907,451 914,457 919,457 919,455 915,456 912,454 908,450 905,441 903,441"/>
+<polygon fill="#c9dfe9" points="446,64 446,68 454,68 453,65 446,64"/>
+<polygon fill="#87b2a6" points="436,56 436,59 440,58 442,62 446,61 443,56 436,56"/>
+<polygon fill="#e5b6bc" points="393,413 380,419 377,417 373,418 381,420 390,415 394,417 393,413"/>
+<polygon fill="#a5c7e3" points="374,370 370,376 370,380 375,376 374,372 382,372 374,370"/>
+<polygon fill="#b7d4ed" points="54,324 53,328 49,329 47,333 58,329 54,324"/>
+<polygon fill="#6d9e91" points="165,228 169,234 174,230 174,229 165,228"/>
+<polygon fill="#f5d690" points="827,472 818,476 814,476 812,473 810,473 810,475 813,477 822,477 828,474 827,472"/>
+<polygon fill="#c9dfe9" points="575,127 576,132 583,132 583,128 578,129 575,127"/>
+<polygon fill="#87b2a6" points="946,212 945,217 949,221 950,214 946,212"/>
+<polygon fill="#e5b6bc" points="905,413 902,415 903,421 904,415 910,416 915,415 905,413"/>
+<polygon fill="#a5c7e3" points="515,449 501,449 499,453 502,454 504,450 515,449"/>
+<polygon fill="#b7d4ed" points="469,474 469,476 466,476 467,480 475,478 475,476 469,474"/>
+<polygon fill="#6d9e91" points="366,421 370,438 372,439 369,423 366,421"/>
+<polygon fill="#f5d690" points="825,370 818,372 820,375 825,374 825,370"/>
+<polygon fill="#c9dfe9" points="713,180 710,184 703,185 705,187 712,187 711,184 714,181 717,182 713,180"/>
+<polygon fill="#87b2a6" points="191,347 190,352 192,357 189,362 195,358 193,357 191,347"/>
+<polygon fill="#e5b6bc" points="1008,230 1003,233 1010,234 1014,232 1014,230 1008,230"/>
+<polygon fill="#a5c7e3" points="882,169 876,170 868,173 879,170 880,172 882,171 883,174 884,171 882,169"/>
+</svg>
+</template>
+<script>
+(()=>{
+ const root=document.getElementById('demo').shadowRoot;
+ const src=document.getElementById('kd-geography').content.firstElementChild;
+ function embed(){
+  root.querySelectorAll('img.st-map').forEach(el=>el.replaceWith(src.cloneNode(true)));
+ }
+ if(root){
+  new MutationObserver(embed).observe(root,{childList:true,subtree:true});
+  embed();
+ }
+})();
+</script>
+<style>.light{overflow-x:clip}</style>
 </body></html>
