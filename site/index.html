@@ -2553,10 +2553,73 @@ body:has(.ac-log[open]){overflow:hidden}
 </div>
 </template>
 <script>
+// The trial page can render before the shared lead form scripts arrive.
+let mountTrialForm;
 if(document.documentElement.classList.contains('kd-product')){
  document.body.append(document.getElementById('ka-template').content);
  if(kdView==='trial'){
-   document.querySelector('#kd-about [role=main]').replaceChildren();
+   const main=document.querySelector('#kd-about [role=main]');
+   main.innerHTML=`
+   <div class="join">
+    <div class="join-tabs" role="group" aria-label="Выберите формат">
+      <button type="button" data-choice="trial">Тест-драйв</button>
+      <button type="button" data-choice="demo">Демо-презентация</button>
+    </div>
+    <div class="join-copy" aria-live="polite">
+      <h1></h1>
+      <p></p>
+    </div>
+    <div class="join-box">
+      <h2></h2>
+      <p class="join-loading" role="status">Загружаем форму… <a href="/?page=company#company-contacts" style="color:#add0ff;text-decoration:underline">Контакты</a></p>
+    </div>
+    <div class="join-details">
+     <ul></ul>
+     <div class="join-by"><img alt="" width="50" height="50" src="/kd-cb590ee4b0/pavel.png"><div><b>Павел Гутарев</b><small>Сооснователь КОМДИР AI · 16+ лет в продажах</small></div></div>
+    </div>
+   </div>`;
+   let form;
+   const tabs=main.querySelector('.join-tabs');
+   let submit;
+   function display(mode){
+    const trial=mode==='trial';
+    if(form?.querySelector('.sent'))return;
+    for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.choice===mode));
+    main.querySelector('h1').innerHTML=trial?'КОМДИР AI<br><span>14 дней бесплатно</span>':'Как работает<br><span>КОМДИР AI</span>';
+    main.querySelector('.join-copy p').textContent=trial?'Выберем одну воронку и найдём сделки, где покупатель ждёт расчёт, звонок или счёт. За две недели проверим, кого удалось вернуть к переговорам и кто оплатил заказ.':'На онлайн-встрече покажем, как из плана выручки получаются задачи на сегодня. Вы увидите, какие сделки близки к оплате и где менеджеру нужна помощь руководителя.';
+    main.querySelector('.join-details ul').innerHTML=(trial?[
+     'Вместе с РОПом определим, какие сделки проверить и как оценить результат.',
+     'Менеджеры получат список клиентов и конкретные задачи на день.',
+     'В конце теста сравним число повторных контактов, возобновлённых сделок и оплат.'
+    ]:[
+     'Согласуем план продаж и посмотрим, сколько для него нужно лидов, предложений и договоров.',
+     'Откроем рабочий день РОПа и личный план менеджера.',
+     'Проверим прогноз на примере сделки. Для показа доступ к вашей CRM не нужен.'
+    ]).map(t=>'<li>'+t+'</li>').join('');
+    main.querySelector('.join-box h2').textContent=trial?'Заявка на тест-драйв':'Запись на презентацию';
+    if(!form)return;
+    submit.innerHTML=(trial?'Запросить тест-драйв':'Записаться на демо')+' '+arrow;
+    form.dataset.action=mode;
+   }
+   const currentMode=()=>new URLSearchParams(location.search).get('format')==='demo'?'demo':'trial';
+   display(currentMode());
+   mountTrialForm=()=>{
+    const loading=main.querySelector('.join-loading');
+    loading.outerHTML=leadForm(-1,'trial');
+    form=main.querySelector('form');
+    submit=form.querySelector('button');
+    display(currentMode());
+   };
+   tabs.addEventListener('click',event=>{
+    const mode=event.target.closest('button')?.dataset.choice;
+    if(!mode||submit?.disabled||currentMode()===mode)return;
+    if(form){
+     delete form.dataset.id;
+     form.querySelector('.reply').textContent='';
+    }
+    display(mode);
+    history.replaceState(null,'',mode==='demo'?'/?page=trial&format=demo':'/?page=trial');
+   });
    document.querySelector('.ka-head [data-apply]').outerHTML='<a class="ka-action" href="/#demo">Как это работает?</a>';
  }
  if(kdView==='company'){
@@ -4087,58 +4150,7 @@ body .help-pavel{bottom:calc(68px + env(safe-area-inset-bottom))}
   });
   report.observe(f,{childList:true,subtree:true});
  },true);
- if(kdView!=='trial')return;
- const main=document.querySelector('#kd-about [role=main]');
- main.innerHTML=`
- <div class="join">
-  <div class="join-tabs" role="group" aria-label="Выберите формат">
-    <button type="button" data-choice="trial">Тест-драйв</button>
-    <button type="button" data-choice="demo">Демо-презентация</button>
-  </div>
-  <div class="join-copy" aria-live="polite">
-    <h1></h1>
-    <p></p>
-  </div>
-  <div class="join-box">
-    <h2></h2>
-    ${leadForm(-1,'trial')}
-  </div>
-  <div class="join-details">
-   <ul></ul>
-   <div class="join-by"><img alt="" width="50" height="50" src="/kd-cb590ee4b0/pavel.png"><div><b>Павел Гутарев</b><small>Сооснователь КОМДИР AI · 16+ лет в продажах</small></div></div>
-  </div>
- </div>`;
- const form=main.querySelector('form');
- const tabs=main.querySelector('.join-tabs');
- const submit=form.querySelector('button');
- function display(mode){
-  const trial=mode==='trial';
-  if(form.querySelector('.sent'))return;
-  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.choice===mode));
-  main.querySelector('h1').innerHTML=trial?'КОМДИР AI<br><span>14 дней бесплатно</span>':'Как работает<br><span>КОМДИР AI</span>';
-  main.querySelector('.join-copy p').textContent=trial?'Выберем одну воронку и найдём сделки, где покупатель ждёт расчёт, звонок или счёт. За две недели проверим, кого удалось вернуть к переговорам и кто оплатил заказ.':'На онлайн-встрече покажем, как из плана выручки получаются задачи на сегодня. Вы увидите, какие сделки близки к оплате и где менеджеру нужна помощь руководителя.';
-  main.querySelector('.join-details ul').innerHTML=(trial?[
-   'Вместе с РОПом определим, какие сделки проверить и как оценить результат.',
-   'Менеджеры получат список клиентов и конкретные задачи на день.',
-   'В конце теста сравним число повторных контактов, возобновлённых сделок и оплат.'
-  ]:[
-   'Согласуем план продаж и посмотрим, сколько для него нужно лидов, предложений и договоров.',
-   'Откроем рабочий день РОПа и личный план менеджера.',
-   'Проверим прогноз на примере сделки. Для показа доступ к вашей CRM не нужен.'
-  ]).map(t=>'<li>'+t+'</li>').join('');
-  main.querySelector('.join-box h2').textContent=trial?'Заявка на тест-драйв':'Запись на презентацию';
-  submit.innerHTML=(trial?'Запросить тест-драйв':'Записаться на демо')+' '+arrow;
-  form.dataset.action=mode;
- }
- display(new URLSearchParams(location.search).get('format')==='demo'?'demo':'trial');
- tabs.addEventListener('click',event=>{
-  const mode=event.target.closest('button')?.dataset.choice;
-  if(!mode||submit.disabled||form.dataset.action===mode)return;
-  delete form.dataset.id;
-  form.querySelector('.reply').textContent='';
-  display(mode);
-  history.replaceState(null,'',mode==='demo'?'/?page=trial&format=demo':'/?page=trial');
- });
+ if(kdView==='trial')mountTrialForm();
 })();
 </script>
 
