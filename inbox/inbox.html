@@ -120,6 +120,26 @@ dialog form button{width:100%}
  dialog{padding:18px}
 }
 @media(max-width:365px){.wrap{width:calc(100% - 22px)}.foot a svg{display:none}#filters button{font-size:13px;padding:10px}.device{flex-wrap:wrap}#number{font-size:17px}.numbox{padding:10px}dt{font-size:12px}dd{font-size:13px}.cap{font-size:12px}#lock .panel{padding:19px}.info dl{gap:4px}.foot select,.foot a{font-size:14px}}
+
+.reach{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reach .max{background:linear-gradient(115deg,#0659dc,#6137da);color:white;border-color:transparent}
+.reach .tg{color:#00689e;background:#f0f9ff;border-color:#cfe8f9}
+.reach .write{color:var(--blue);background:#eff5ff;border-color:#d6e5ff}
+.write[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+.drafts{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.drafts section{display:flex;gap:18px;align-items:center;padding:15px 0}
+.drafts section+section{border-top:1px solid var(--line)}
+.drafts p{color:var(--text);margin-top:4px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;user-select:text}
+.drafts strong{font-size:14px;color:#1c54ae}
+.drafts section div{flex:1}
+.drafts small,.maxnote{display:block;color:var(--sub)}
+.maxnote{margin-top:10px}
+@media(max-width:850px){
+ .foot .reach{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .reach>*{padding:9px 4px;font-size:14px!important}
+ .foot select{width:100%}
+ .drafts section{display:grid;gap:9px}
+}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" hidden>
@@ -275,6 +295,66 @@ function chime(){
 function pretty(n){
  return n.replace(/^(?:\+?7|8)(\d{3})(\d{3})(\d\d)(\d\d)$/,'+7 $1 $2-$3-$4')
 }
+
+function draftsFor(x){
+ const name=x.name.trim().split(/\s+/)[0];
+ const hello=(/^[а-яёa-z-]+$/i.test(name)?name+', добрый день!':'Добрый день!')+' Павел Гутарев, сооснователь КОМДИР AI.';
+ const topic=/демо|презентац/i.test(x.action)?'на демонстрацию КОМДИР AI':
+ /тест/i.test(x.action)?'на тест-драйв КОМДИР AI':
+ /диагност/i.test(x.action)?'на диагностику':
+ /академ/i.test(x.action)?'по Академии КОМДИР AI':
+ /консульт/i.test(x.action)?'на консультацию':'с сайта КОМДИР AI';
+ const intro=hello+' Получил вашу заявку '+topic+'.\n\n';
+ const crm=/битрикс/i.test(x.crm)?'Битрикс24':/amo/i.test(x.crm)?'amoCRM':'';
+ const detail=crm?'Вижу, у вас '+crm+'. ':'';
+ const focus=/демо|тест|презентац/i.test(x.action)?'Что вам интереснее посмотреть — прогноз оплат или план звонков на день?':'Какую задачу хотите решить в первую очередь — увеличить число продаж или навести порядок в работе команды?';
+ return [
+ ['Сразу к звонку',intro+'Давайте созвонимся на 10 минут. Вы расскажете, что сейчас происходит в отделе продаж. Я подскажу, с чего бы начал на вашем месте. Когда вам удобно?'],
+ ['Уточнить задачу',intro+detail+focus+' Давайте обсудим голосом. Вам удобнее сегодня или завтра?'],
+ ['Разобрать сделку',intro+'Давайте возьмём одну сделку, где клиент получил расчёт и пропал. Вместе посмотрим, что сделал менеджер и с каким вопросом стоит вернуться к клиенту. В какое время вам удобно созвониться на 15 минут?']
+ ];
+}
+function addContactTools(box,foot,x,call){
+ const tools=make('div',null,'reach'),panel=make('div',null,'drafts');
+ const write=make('button','Что написать','write');
+ const note=make('small',null,'maxnote');
+ note.hidden=true;
+ const phone=x.phone.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
+ function link(label,url,cls){
+  const a=make('a',label,'button '+cls);
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';
+  return a
+ }
+ const max=link('MAX · поиск','https://web.max.ru/','max');
+ max.title='Скопировать номер и открыть MAX. Вставьте номер в поиск.';
+ max.setAttribute('aria-label',max.title);
+ max.onclick=async()=>{
+  note.hidden=false;
+  try{
+   await navigator.clipboard.writeText(x.phone);
+   note.textContent='Номер скопирован. Вставьте его в поиск MAX и сверьте имя перед отправкой.';
+  }catch{note.textContent='Скопируйте номер рядом с именем и вставьте в поиск MAX.'}
+ };
+ const tg=link('Telegram','https://t.me/+'+phone,'tg');
+ tg.title='Открыть по номеру, если разрешено настройками клиента';
+ panel.hidden=true;
+ write.setAttribute('aria-expanded','false');
+ write.onclick=()=>{
+  panel.hidden=!panel.hidden;
+  write.setAttribute('aria-expanded',String(!panel.hidden));
+  write.textContent=panel.hidden?'Что написать':'Свернуть ↑';
+ };
+ panel.append(make('small','MAX — вставьте скопированный номер в поиск. Telegram откроет чат, если клиент разрешил поиск по номеру. Перед отправкой сверьте имя.'));
+ for(const [title,msg] of draftsFor(x)){
+  const section=make('section'),body=make('div'),p=make('p',msg),cp=make('button','Скопировать');
+  cp.prepend(icon('copy'));
+  cp.onclick=()=>copy(msg);
+  body.append(make('strong',title),p);section.append(body,cp);panel.append(section)
+ }
+ tools.append(write,max);
+ if(/^[1-9]\d{6,14}$/.test(phone))tools.append(tg);
+ tools.append(call);foot.append(tools);box.append(foot,note,panel)
+}
 function card(x){
  const box=make('article'),top=make('div',null,'row'),body=make('div',null,'info'),foot=make('div',null,'foot');
  const date=new Date(x.submitted_at.replace(' ','T')+'Z');
@@ -306,7 +386,7 @@ function card(x){
    }catch(err){select.value=x.state;tell(err.message)}
    finally{select.disabled=false;busy=false;schedule()}
   };
-  foot.append(select,call);box.append(foot)
+  foot.append(select);addContactTools(box,foot,x,call)
  }
  return box
 }
@@ -332,7 +412,12 @@ function render(){
  const tests=match.filter(x=>x.test).length;
  $('matches').textContent=names[picked]+' · '+(match.length-tests)+(tests?' · тест '+tests:'');
  const shown=match.sort((a,b)=>Number(a.test)-Number(b.test)).slice(0,seen);
- $('cards').replaceChildren(...shown.map(card));show('empty',!match.length);show('older',match.length>seen);
+ const opened=new Set([...$('cards').children].filter(c=>c.querySelector('.write[aria-expanded=true]')).map(c=>c.dataset.lead));
+ $('cards').replaceChildren(...shown.map(x=>{
+  const c=card(x);c.dataset.lead=x.id;
+  if(opened.has(String(x.id)))c.querySelector('.write')?.click();
+  return c
+ }));show('empty',!match.length);show('older',match.length>seen);
  $('empty').querySelector('h2').textContent=items.length?'Совпадений нет':'Заявок пока нет';
  $('empty').querySelector('p').textContent=items.length?'Попробуйте другой запрос или фильтр.':'Новые обращения появятся здесь автоматически.';
  show('reset',items.length>0)
