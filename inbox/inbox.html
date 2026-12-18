@@ -124,7 +124,7 @@ dialog form button{width:100%}
 .reach{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .reach .max{background:linear-gradient(115deg,#0659dc,#6137da);color:white;border-color:transparent}
 .reach .tg{color:#00689e;background:#f0f9ff;border-color:#cfe8f9}
-.reach .write{color:var(--blue);background:#eff5ff;border-color:#d6e5ff}
+.reach .greet,.reach .write{color:var(--blue);background:#eff5ff;border-color:#d6e5ff}
 .write[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--blue)}
 .drafts{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .drafts section{display:flex;gap:18px;align-items:center;padding:15px 0}
@@ -137,6 +137,7 @@ dialog form button{width:100%}
 @media(max-width:850px){
  .foot .reach{width:100%;display:grid;grid-template-columns:1fr 1fr}
  .reach>*{padding:9px 4px;font-size:14px!important}
+ .reach .greet{grid-column:1/-1}
  .foot select{width:100%}
  .drafts section{display:grid;gap:9px}
 }
@@ -297,7 +298,7 @@ function pretty(n){
 }
 
 function draftsFor(x){
- const name=x.name.trim().split(/\s+/)[0];
+ const name=String(x.name || '').trim().split(/\s+/)[0];
  const hello=(/^[а-яёa-z-]+$/i.test(name)?name+', добрый день!':'Добрый день!')+' Павел Гутарев, сооснователь КОМДИР AI.';
  const topic=/демо|презентац/i.test(x.action)?'на демонстрацию КОМДИР AI':
  /тест/i.test(x.action)?'на тест-драйв КОМДИР AI':
@@ -309,6 +310,7 @@ function draftsFor(x){
  const detail=crm?'Вижу, у вас '+crm+'. ':'';
  const focus=/демо|тест|презентац/i.test(x.action)?'Что вам интереснее посмотреть — прогноз оплат или план звонков на день?':'Какую задачу хотите решить в первую очередь — увеличить число продаж или навести порядок в работе команды?';
  return [
+ ['Приветствие',intro+'Как вам удобнее обсудить заявку — здесь или по телефону?'],
  ['Сразу к звонку',intro+'Давайте созвонимся на 10 минут. Вы расскажете, что сейчас происходит в отделе продаж. Я подскажу, с чего бы начал на вашем месте. Когда вам удобно?'],
  ['Уточнить задачу',intro+detail+focus+' Давайте обсудим голосом. Вам удобнее сегодня или завтра?'],
  ['Разобрать сделку',intro+'Давайте возьмём одну сделку, где клиент получил расчёт и пропал. Вместе посмотрим, что сделал менеджер и с каким вопросом стоит вернуться к клиенту. В какое время вам удобно созвониться на 15 минут?']
@@ -317,6 +319,19 @@ function draftsFor(x){
 function addContactTools(box,foot,x,call){
  const tools=make('div',null,'reach'),panel=make('div',null,'drafts');
  const write=make('button','Что написать','write');
+ const drafts=draftsFor(x);
+ const greet=make('button','Скопировать приветствие','greet');
+ greet.prepend(icon('copy'));
+ greet.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(drafts[0][1]);
+   toast('Приветствие скопировано. Вставьте его в чат с клиентом.');
+  }catch{
+   if(panel.hidden)write.click();
+   panel.querySelector('p').focus();
+   toast('Выделите и скопируйте приветствие вручную.');
+  }
+ };
  const note=make('small',null,'maxnote');
  note.hidden=true;
  const phone=x.phone.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
@@ -345,13 +360,14 @@ function addContactTools(box,foot,x,call){
   write.textContent=panel.hidden?'Что написать':'Свернуть ↑';
  };
  panel.append(make('small','MAX — вставьте скопированный номер в поиск. Telegram откроет чат, если клиент разрешил поиск по номеру. Перед отправкой сверьте имя.'));
- for(const [title,msg] of draftsFor(x)){
+ for(const [title,msg] of drafts){
   const section=make('section'),body=make('div'),p=make('p',msg),cp=make('button','Скопировать');
   cp.prepend(icon('copy'));
   cp.onclick=()=>copy(msg);
+  p.tabIndex=-1;
   body.append(make('strong',title),p);section.append(body,cp);panel.append(section)
  }
- tools.append(write,max);
+ tools.append(greet,write,max);
  if(/^[1-9]\d{6,14}$/.test(phone))tools.append(tg);
  tools.append(call);foot.append(tools);box.append(foot,note,panel)
 }
