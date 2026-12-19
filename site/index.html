@@ -4353,8 +4353,25 @@ document.addEventListener('click',event=>{
   }
  };
 
+const requestSource=(()=>{
+ try{
+  const utm=(new URLSearchParams(location.search).get('utm_source')||'').trim().toLowerCase();
+  if(["telegram", "tgchannel", "vk", "vkgroup", "setka", "tenchat", "max", "instagram", "linkedin", "threads"].includes(utm))return utm;
+  if(!document.referrer)return;
+  const url=new URL(document.referrer);
+  if(!['https:','http:'].includes(url.protocol))return;
+  for(const [key,domains] of Object.entries({"telegram": ["t.me", "telegram.me", "telegram.org"], "vk": ["vk.com", "vk.ru", "vk.cc"], "setka": ["setka.ru"], "tenchat": ["tenchat.ru"], "max": ["max.ru"], "instagram": ["instagram.com"], "linkedin": ["linkedin.com", "lnkd.in"], "threads": ["threads.net", "threads.com"]})){
+   if(domains.some(d=>url.hostname===d||url.hostname.endsWith('.'+d)))return key;
+  }
+ }catch{}
+})();
  function addComposer(form){
   if(!form.querySelector('.direct-lead'))form.insertAdjacentHTML('afterbegin',directMessageForm());
+  if(requestSource&&!form.querySelector('input[name="source"]')){
+   const field=document.createElement('input');
+   field.type='hidden';field.name='source';field.value=requestSource;
+   form.append(field);
+  }
  }
  const previousLeadForm=leadForm;
  leadForm=function(...args){
@@ -4372,7 +4389,10 @@ document.addEventListener('click',event=>{
   if(join){
    join.insertAdjacentHTML('beforeend',`<aside class="newyear-trial" data-december-offer><div class="newyear-date"><span aria-hidden="true">✦</span> До 31 декабря</div><h3>Новогодние подарки участникам тест-драйва</h3><ul><li>5 курсов обучения команды от Павла Гутарева</li><li>Полное ТЗ на CRM под вашу компанию</li><li>Персональная стратегическая сессия с собственником</li></ul><div class="newyear-value"><span>Рыночная стоимость комплекса</span><strong>156 000–340 000 ₽</strong><b>В декабре — в подарок!</b></div></aside>`);
    const offer=join.querySelector('.newyear-trial');
-   const syncOffer=()=>{offer.hidden=document.querySelector('.join-tabs [data-choice="trial"]')?.getAttribute('aria-pressed')!=='true';};
+   const syncOffer=()=>{
+    offer.hidden=document.querySelector('.join-tabs [data-choice="trial"]')?.getAttribute('aria-pressed')!=='true';
+    document.querySelectorAll('.join-box .direct-lead[open]').forEach(refreshDirectMessage);
+   };
    document.querySelector('.join-tabs').addEventListener('click',syncOffer);
    syncOffer();
   }
